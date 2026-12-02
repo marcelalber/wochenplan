@@ -1,0 +1,3107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wochenplan – Gesund, vegetarisch &amp; flexibel</title>
+  <style>
+    :root {
+      --bg-page: #f7f6f2;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1efe9;
+      --bg-hover: #eae6dc;
+      --text-main: #1b221e;
+      --text-secondary: #535d57;
+      --text-muted: #7c8680;
+      --border: #e3dfd4;
+      --border-strong: #cfc9ba;
+      --primary: #1f5c43;
+      --primary-hover: #174733;
+      --primary-soft: #e8f3ee;
+      --primary-border: #bddbc9;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(27, 34, 30, 0.05);
+      --shadow-md: 0 10px 28px rgba(27, 34, 30, 0.09);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease, box-shadow 0.16s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .app-shell {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* HEADER & STEUERLEISTE */
+    .topbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topbar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .primary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 2px 6px rgba(31, 92, 67, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 6px 10px;
+    }
+
+    .control-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stepper-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stepper-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .stepper-val {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .segmented {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+    }
+
+    .seg-btn {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-main);
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .toggle-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .status-banner {
+      display: none;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-banner.visible {
+      display: block;
+    }
+
+    /* KÜHLSCHRANK-LEISTE */
+    .fridge-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fridge-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 320px;
+    }
+
+    .fridge-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .fridge-form {
+      display: flex;
+      gap: 6px;
+      flex: 1 1 240px;
+      max-width: 420px;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .chip.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .chip button {
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1;
+      opacity: 0.75;
+      padding: 0 2px;
+    }
+
+    .chip button:hover {
+      opacity: 1;
+    }
+
+    /* 2-SPALTEN HAUPTLAYOUT */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* WOCHENPLAN KARTEN */
+    .week-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .day-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .day-card.inactive-mode {
+      background: var(--bg-subtle);
+      border-style: dashed;
+    }
+
+    .day-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .day-left-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .day-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      min-width: 86px;
+    }
+
+    .rhythm-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+    }
+
+    .rhythm-btn.cook {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .rhythm-btn.leftovers {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+      color: var(--amber-text);
+    }
+
+    .rhythm-btn.out {
+      background: #e5e7eb;
+      border-color: #d1d5db;
+      color: #374151;
+    }
+
+    .day-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .icon-btn.fav-active {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+
+    .recipe-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.32;
+    }
+
+    .recipe-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .badge.veg {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge.veggie {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .badge.fish {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .badge.meat {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge.fridge-hit {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .badge.double-portions {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* EINKAUFSLISTE (RECHTE SPALTE) */
+    .shopping-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .shopping-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shopping-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shopping-title-row h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .shopping-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .add-shop-form {
+      display: flex;
+      gap: 6px;
+    }
+
+    .aisle-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .aisle-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 4px 0 2px;
+    }
+
+    .shop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+    }
+
+    .shop-item:hover {
+      border-color: var(--border);
+    }
+
+    .shop-item.checked {
+      opacity: 0.55;
+    }
+
+    .shop-item.checked .shop-name {
+      text-decoration: line-through;
+    }
+
+    .shop-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .shop-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .shop-name {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .shop-amount {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 23, 0.52);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .detail-section {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .detail-section h3 {
+      margin: 0 0 8px;
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-page);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1 1 150px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .gen-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER & STEUERLEISTE -->
+    <header class="topbar">
+      <div class="topbar-head">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🥗</div>
+          <div>
+            <h1>Wochenplan – Gesund, vegetarisch &amp; flexibel</h1>
+            <p>Abwechslungsreiche Wochenplanung mit Anti-Wiederholungsschutz &amp; automatischer Einkaufsliste</p>
+          </div>
+        </div>
+        <div class="primary-actions">
+          <button type="button" class="btn-secondary" id="btnOpenModal">⚙️ Einstellungen &amp; Ideen</button>
+          <button type="button" class="btn-primary" id="btnGenerateWeek">✨ Neuer Wochenplan</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="control-group">
+          <span class="control-label">👥 Personen:</span>
+          <div class="stepper">
+            <button type="button" class="stepper-btn" id="btnServingsMinus" aria-label="Weniger Personen">−</button>
+            <span class="stepper-val" id="servingsValue">2</span>
+            <button type="button" class="stepper-btn" id="btnServingsPlus" aria-label="Mehr Personen">+</button>
+          </div>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Ernährungs-Modus">
+          <button type="button" class="seg-btn" data-diet="veg">🌱 Rein vegetarisch</button>
+          <button type="button" class="seg-btn active" data-diet="flex">🌿 Flexitarisch</button>
+          <button type="button" class="seg-btn" data-diet="balanced">🍽️ Ausgewogen (Fleisch &amp; Fisch)</button>
+        </div>
+
+        <button type="button" class="toggle-pill" id="btnToggleMax30">⏱️ Unter der Woche max. 30 Min.</button>
+        <button type="button" class="toggle-pill" id="btnToggleOnlyFav">❤️ Nur Favoriten</button>
+      </div>
+
+      <div class="status-banner" id="statusBanner" role="status"></div>
+    </header>
+
+    <!-- "WAS MUSS WEG?" KÜHLSCHRANKLEISTE -->
+    <section class="fridge-bar" aria-label="Kühlschrank-Reste">
+      <div class="fridge-left">
+        <span class="fridge-title">🧊 Was muss weg?</span>
+        <form class="fridge-form" id="fridgeForm">
+          <input
+            type="text"
+            class="text-input"
+            id="fridgeInput"
+            placeholder="Zutat eintippen, z. B. Zucchini, Feta, Kichererbsen..."
+            aria-label="Vorhandene Zutat"
+          />
+          <button type="submit" class="btn-secondary">Einplanen</button>
+        </form>
+        <div class="chip-list" id="fridgeChips"></div>
+      </div>
+    </section>
+
+    <!-- 2-SPALTEN HAUPTBEREICH -->
+    <main class="main-grid">
+      <!-- LINKS: 7-TAGE WOCHENPLAN -->
+      <section aria-label="Wochenplan Montag bis Sonntag">
+        <div class="section-header">
+          <div>
+            <h2>Dein Wochenplan (Mo – So)</h2>
+            <span class="section-sub">Klicke auf den Rhythmus-Badge pro Tag, um zwischen Frisch kochen, Resten oder Auswärts zu wechseln.</span>
+          </div>
+        </div>
+        <div class="week-list" id="weekList"></div>
+      </section>
+
+      <!-- RECHTS: EINKAUFSLISTE -->
+      <aside class="shopping-panel" aria-label="Einkaufsliste">
+        <div class="shopping-top">
+          <div class="shopping-title-row">
+            <h2>🛒 Einkaufsliste</h2>
+            <span class="section-sub" id="shoppingCounter">0 Artikel</span>
+          </div>
+          <div class="shopping-tools">
+            <button type="button" class="toggle-pill" id="btnTogglePantry">🧂 Vorratsschrank ausblenden</button>
+            <button type="button" class="btn-secondary" id="btnCopyList">📋 Kopieren</button>
+            <button type="button" class="btn-secondary" id="btnClearChecks">↺ Reset</button>
+          </div>
+          <form class="add-shop-form" id="customShopForm">
+            <input
+              type="text"
+              class="text-input"
+              id="customShopInput"
+              placeholder="Eigenen Artikel ergänzen (z. B. Hafermilch)..."
+              aria-label="Eigenen Artikel hinzufügen"
+            />
+            <button type="submit" class="btn-secondary">+</button>
+          </form>
+        </div>
+
+        <div id="shoppingListBody"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL 1: REZEPT-DETAILS -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="detailTitle">Rezepttitel</h2>
+          <div class="badge-row" id="detailBadges" style="margin-top: 6px;"></div>
+        </div>
+        <button type="button" class="close-btn" id="btnCloseDetail" aria-label="Schliessen">×</button>
+      </div>
+      <p id="detailDesc" style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;"></p>
+      <div class="detail-section">
+        <h3 id="detailIngredientsHeading">Zutaten</h3>
+        <ul class="detail-list" id="detailIngredients"></ul>
+      </div>
+      <div class="detail-section">
+        <h3>Zubereitung</h3>
+        <ol class="detail-list" id="detailSteps"></ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: EINSTELLUNGEN & IDEEN (3 TABS) -->
+  <div class="modal-backdrop" id="prefsModal" role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="prefsTitle">Einstellungen &amp; kreative Rezeptideen</h2>
+          <p style="margin: 3px 0 0; font-size: 0.84rem; color: var(--text-secondary);">
+            Verwalte No-Go-Zutaten, speichere eigene Lieblingsgerichte oder generiere komplett neue Rezepte.
+          </p>
+        </div>
+        <button type="button" class="close-btn" id="btnCloseModal" aria-label="Schliessen">×</button>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tabPrefs">🚫 Vorlieben &amp; Verlauf</button>
+        <button type="button" class="tab-btn" data-tab="tabCustom">✍️ Eigenes Rezept</button>
+        <button type="button" class="tab-btn" data-tab="tabGenerator">🎲 Kreativer Generator</button>
+      </div>
+
+      <!-- TAB A: VORLIEBEN & NO-GO-ZUTATEN -->
+      <div class="tab-content active" id="tabPrefs">
+        <div class="detail-section">
+          <h3>No-Go-Zutaten ausschliessen</h3>
+          <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
+            Rezepte mit diesen Zutaten werden bei neuen Plänen und beim Tauschen automatisch übersprungen.
+          </p>
+          <form style="display: flex; gap: 8px;" id="noGoForm">
+            <input
+              type="text"
+              class="text-input"
+              id="noGoInput"
+              placeholder="z. B. Pilze, Koriander, Oliven, Sellerie..."
+              aria-label="No-Go-Zutat"
+            />
+            <button type="submit" class="btn-secondary">Ausschliessen</button>
+          </form>
+          <div class="chip-list" id="noGoChips" style="margin-top: 10px;"></div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Wiederholungsschutz &amp; Verlauf</h3>
+          <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
+            Merke dir die aktuelle Woche als gekocht, damit diese Gerichte in den nächsten Wochen seltener vorgeschlagen werden.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <button type="button" class="btn-primary" id="btnMarkWeekCooked">📌 Aktuelle Woche als gekocht merken</button>
+            <button type="button" class="btn-secondary" id="btnResetHistory">Verlauf zurücksetzen</button>
+          </div>
+          <p id="historySummary" style="margin: 10px 0 0; font-size: 0.82rem; color: var(--text-secondary);"></p>
+        </div>
+      </div>
+
+      <!-- TAB B: EIGENES REZEPT HINZUFÜGEN -->
+      <div class="tab-content" id="tabCustom">
+        <form class="detail-section" id="customRecipeForm">
+          <h3>Eigenes Rezept hinzufügen (Basis für 2 Personen)</h3>
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="customTitle">Rezepttitel *</label>
+              <input type="text" class="text-input" id="customTitle" required placeholder="z. B. Kürbis-Linsen-Curry" />
+            </div>
+            <div>
+              <label class="field-label" for="customCategory">Kategorie</label>
+              <select class="select-input" id="customCategory">
+                <option value="Vegetarisch">Vegetarisch</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Fisch">Fisch</option>
+                <option value="Fleisch">Fleisch</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="customTime">Zubereitungszeit (Min.)</label>
+              <input type="number" class="text-input" id="customTime" min="5" max="180" value="25" />
+            </div>
+            <div>
+              <label class="field-label" for="customCuisine">Küchenstil / Richtung</label>
+              <input type="text" class="text-input" id="customCuisine" placeholder="z. B. Mediterran, Asiatisch, Alpin" />
+            </div>
+          </div>
+
+          <div style="margin-top: 10px;">
+            <label class="field-label" for="customDesc">Kurzbeschreibung</label>
+            <input type="text" class="text-input" id="customDesc" placeholder="Kurzer Appetizer zum Gericht..." />
+          </div>
+
+          <div style="margin-top: 10px;">
+            <label class="field-label" for="customIngredients">
+              Zutaten (eine pro Zeile: Menge | Einheit | Name | Kategorie)
+            </label>
+            <textarea
+              class="textarea-input"
+              id="customIngredients"
+              rows="4"
+              placeholder="250 | g | Hokkaido-Kürbis | Gemüse &amp; Kräuter&#10;150 | g | Rote Linsen | Vorrat&#10;200 | ml | Kokosmilch | Vorrat&#10;1 | EL | Olivenöl | Vorratsschrank"
+            ></textarea>
+          </div>
+
+          <div style="margin-top: 10px;">
+            <label class="field-label" for="customSteps">Zubereitungsschritte (ein Schritt pro Zeile)</label>
+            <textarea
+              class="textarea-input"
+              id="customSteps"
+              rows="3"
+              placeholder="Kürbis würfeln und in Öl kurz anrösten.&#10;Linsen und Kokosmilch zugeben und 15 Minuten köcheln lassen."
+            ></textarea>
+          </div>
+
+          <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+            <button type="submit" class="btn-primary">💾 Rezept speichern</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB C: KREATIVER REZEPT-GENERATOR -->
+      <div class="tab-content" id="tabGenerator">
+        <div class="detail-section">
+          <h3>Kreativer Rezept-Generator</h3>
+          <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
+            Kombiniert Sättigungsbasis, Hauptzutat, Gemüse, Aroma/Gewürz und Zubereitungsart zu einem brandneuen Rezept – passend zu eurem Ernährungsmodus und ohne eure No-Go-Zutaten.
+          </p>
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="genWishInput">Wunsch-Zutat (optional)</label>
+              <input type="text" class="text-input" id="genWishInput" placeholder="z. B. Brokkoli, Halloumi, Lachs, Süsskartoffel" />
+            </div>
+            <div>
+              <label class="field-label" for="genCatSelect">Gewünschte Kategorie</label>
+              <select class="select-input" id="genCatSelect">
+                <option value="auto">Passend zum aktuellen Ernährungsmodus</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Vegetarisch">Vegetarisch</option>
+                <option value="Fisch">Fisch</option>
+                <option value="Fleisch">Fleisch</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+            <button type="button" class="btn-primary" id="btnRunGenerator">🎲 Neues Rezept kombinieren</button>
+            <button type="button" class="btn-secondary" id="btnSaveGenRecipe" style="display: none;">➕ In Sammlung übernehmen</button>
+          </div>
+
+          <div class="gen-box" id="genOutput" style="display: none; margin-top: 12px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DAYS = [
+        { key: 'Mo', label: 'Montag', isWeekend: false },
+        { key: 'Di', label: 'Dienstag', isWeekend: false },
+        { key: 'Mi', label: 'Mittwoch', isWeekend: false },
+        { key: 'Do', label: 'Donnerstag', isWeekend: false },
+        { key: 'Fr', label: 'Freitag', isWeekend: false },
+        { key: 'Sa', label: 'Samstag', isWeekend: true },
+        { key: 'So', label: 'Sonntag', isWeekend: true }
+      ];
+
+      const AISLE_ORDER = [
+        'Gemüse & Kräuter',
+        'Kühlregal & Milchprodukte',
+        'Vorrat',
+        'Fleisch & Fisch',
+        'Vorratsschrank',
+        'Sonstiges'
+      ];
+
+      // 40 abwechslungsreiche Rezepte (Basis für 2 Personen)
+      const INITIAL_RECIPES = [
+        {
+          id: 'r01',
+          title: 'Mediterrane Zucchini-Feta-Pfanne mit Couscous',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'Couscous',
+          time: 22,
+          description: 'Knackige Zucchini, Cherrytomaten und cremiger Feta auf lockerem Zitronen-Couscous.',
+          ingredients: [
+            { name: 'Zucchini', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Cherrytomaten', amount: 180, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Bio-Zitrone', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Feta', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Vollkorn-Couscous', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Couscous mit heisser Gemüsebrühe übergiessen und 5 Minuten zugedeckt quellen lassen.',
+            'Zucchini in Halbmonde schneiden, Tomaten halbieren und in Olivenöl 7 Minuten kräftig anbraten.',
+            'Couscous auflockern, mit Gemüse anrichten, Feta darüber bröckeln und mit Zitronensaft verfeinern.'
+          ]
+        },
+        {
+          id: 'r02',
+          title: 'Aromatisches Rotlinsen-Dal mit Babyspinat',
+          category: 'Vegan',
+          cuisine: 'Orientalisch',
+          group: 'Hülsenfrüchte',
+          time: 25,
+          description: 'Wärmende rote Linsen in cremiger Kokos-Curry-Sauce mit frischem Babyspinat und Basmatireis.',
+          ingredients: [
+            { name: 'Babyspinat', amount: 120, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Rote Linsen', amount: 180, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Kokosmilch', amount: 250, unit: 'ml', aisle: 'Vorrat' },
+            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Currypulver & Öl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Basmatireis nach Packungsanleitung garen.',
+            'Zwiebel würfeln, in Öl glasig dünsten und Currypulver kurz mitrösten.',
+            'Rote Linsen, Kokosmilch und 200 ml Wasser zugeben, 15 Minuten köcheln lassen und zum Schluss den Spinat unterheben.'
+          ]
+        },
+        {
+          id: 'r03',
+          title: 'Würzige Shakshuka mit Feta & Vollkornbrot',
+          category: 'Vegetarisch',
+          cuisine: 'Orientalisch',
+          group: 'Eier',
+          time: 25,
+          description: 'In fruchtiger Paprika-Tomaten-Sauce pochierte Eier mit Feta, Kreuzkümmel und geröstetem Brot.',
+          ingredients: [
+            { name: 'Rote Paprika', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Eier', amount: 4, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Feta', amount: 80, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Gehackte Tomaten', amount: 400, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Vollkornbrot', amount: 4, unit: 'Scheiben', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Paprika und Zwiebel würfeln und in Olivenöl 5 Minuten anbraten.',
+            'Tomaten und Kreuzkümmel einrühren und 8 Minuten sanft einköcheln lassen.',
+            'Vier Mulden formen, Eier hineinschlagen, Feta darüber streuen und zugedeckt stocken lassen.'
+          ]
+        },
+        {
+          id: 'r04',
+          title: 'Vollkorn-Penne mit Brokkoli-Walnuss-Pesto',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'Pasta',
+          time: 20,
+          description: 'Sämiges grünes Pesto aus Brokkoli, gerösteten Walnüssen und Parmesan auf Vollkorn-Pasta.',
+          ingredients: [
+            { name: 'Brokkoli', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Parmesan', amount: 45, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Vollkorn-Penne', amount: 220, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Walnüsse', amount: 40, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl', amount: 3, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Pasta kochen und Brokkoliröschen in den letzten 4 Minuten mitgaren.',
+            'Gegarten Brokkoli, Walnüsse, Parmesan und Olivenöl cremig mixen.',
+            'Alles mit etwas Nudelkochwasser vermengen und frisch pfeffern.'
+          ]
+        },
+        {
+          id: 'r05',
+          title: 'Knuspriger Sesam-Tofu mit Brokkoli & Jasminreis',
+          category: 'Vegan',
+          cuisine: 'Asiatisch',
+          group: 'Reis',
+          time: 25,
+          description: 'Goldbraun gebratene Tofuwürfel in Soja-Sesam-Glasur mit knackigem Brokkoli und Duftreis.',
+          ingredients: [
+            { name: 'Brokkoli', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Naturtofu', amount: 260, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Jasminreis', amount: 150, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Sesamsamen', amount: 2, unit: 'EL', aisle: 'Vorrat' },
+            { name: 'Sojasauce & Sesamöl', amount: 3, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Jasminreis garen. Tofuwürfel trocken tupfen und in etwas Öl rundherum knusprig anbraten.',
+            'Brokkoli bissfest dünsten, Tofu zugeben und mit Sojasauce und Sesamöl glasieren.',
+            'Mit Sesam und Frühlingszwiebeln garniert auf dem Reis anrichten.'
+          ]
+        },
+        {
+          id: 'r06',
+          title: 'Süsskartoffel-Schwarzbohnen-Tacos mit Avocado',
+          category: 'Vegan',
+          cuisine: 'Mexikanisch',
+          group: 'Tortillas',
+          time: 28,
+          description: 'Geröstete Süsskartoffelwürfel und schwarze Bohnen in warmen Tortillas mit Limetten-Avocado.',
+          ingredients: [
+            { name: 'Süsskartoffeln', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Avocado', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Schwarze Bohnen', amount: 240, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Vollkorn-Tortillas', amount: 6, unit: 'Stk.', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Paprikapulver', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Süsskartoffelwürfel mit Öl und Paprikapulver mischen und bei 200 °C ca. 20 Minuten rösten.',
+            'Schwarze Bohnen kurz erwärmen und Avocado mit Limettensaft und Salz zerdrücken.',
+            'Warme Tortillas mit Avocado, Süsskartoffeln und Bohnen füllen.'
+          ]
+        },
+        {
+          id: 'r07',
+          title: 'Zitronen-Ricotta-Spaghetti mit gebratener Zucchini',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'Pasta',
+          time: 20,
+          description: 'Leichte, cremige Pasta mit Zitronen-Ricotta, goldbraunen Zucchinischeiben und frischen Kräutern.',
+          ingredients: [
+            { name: 'Zucchini', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Ricotta', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Vollkorn-Spaghetti', amount: 220, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Spaghetti bissfest kochen; eine kleine Tasse Kochwasser auffangen.',
+            'Zucchini in dünne Scheiben schneiden und in Olivenöl goldbraun braten.',
+            'Ricotta mit Zitronenabrieb, Zitronensaft und etwas Kochwasser glatt rühren und unter die Pasta heben.'
+          ]
+        },
+        {
+          id: 'r08',
+          title: 'Kichererbsen-Masala mit warmem Vollkorn-Naan',
+          category: 'Vegan',
+          cuisine: 'Orientalisch',
+          group: 'Hülsenfrüchte',
+          time: 25,
+          description: 'Aromatische Tomaten-Kokos-Sauce mit Kichererbsen und Garam Masala, serviert mit Vollkorn-Naan.',
+          ingredients: [
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kichererbsen', amount: 300, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Passierte Tomaten', amount: 300, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Kokosmilch', amount: 150, unit: 'ml', aisle: 'Vorrat' },
+            { name: 'Vollkorn-Naan', amount: 2, unit: 'Stk.', aisle: 'Vorrat' },
+            { name: 'Rapsöl & Garam Masala', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Zwiebel fein hacken, in Öl anbraten und Garam Masala kurz mitrösten.',
+            'Kichererbsen und passierte Tomaten zugeben und 12 Minuten köcheln lassen.',
+            'Kokosmilch einrühren, abschmecken und mit warmem Naan servieren.'
+          ]
+        },
+        {
+          id: 'r09',
+          title: 'Erdnuss-Nudel-Bowl mit Edamame & Karotten',
+          category: 'Vegan',
+          cuisine: 'Asiatisch',
+          group: 'Pasta',
+          time: 20,
+          description: 'Vollkorn-Nudeln in cremiger Erdnuss-Limetten-Sauce mit Edamame, knackigen Karotten und Gurke.',
+          ingredients: [
+            { name: 'Karotten', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Edamame (TK)', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Vollkorn-Nudeln', amount: 180, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Erdnussmus', amount: 3, unit: 'EL', aisle: 'Vorrat' },
+            { name: 'Sojasauce & Sesamöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Nudeln kochen und Edamame in den letzten 3 Minuten mitgaren.',
+            'Erdnussmus, Sojasauce, Limettensaft, Sesamöl und etwas warmes Wasser glatt rühren.',
+            'Karotten und Gurke in feine Streifen schneiden und alles in Bowls anrichten.'
+          ]
+        },
+        {
+          id: 'r10',
+          title: 'Buntes Ofengemüse mit Feta, Karotten & Kichererbsen',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'Ofengemüse',
+          time: 30,
+          description: 'Geröstete Zucchini, Karotten und Paprika vom Blech mit cremig gebackenem Feta.',
+          ingredients: [
+            { name: 'Zucchini', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Karotten', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Rote Paprika', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Feta', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Kichererbsen', amount: 180, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Gemüse und Kichererbsen auf einem Backblech verteilen und mit Olivenöl und Oregano mischen.',
+            'Feta in die Mitte legen und bei 200 °C ca. 25 Minuten backen.',
+            'Feta leicht zerdrücken und direkt servieren.'
+          ]
+        },
+        {
+          id: 'r11',
+          title: 'Cremiges Champignon-Risotto mit Petersilie',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'Reis',
+          time: 35,
+          description: 'Sämiges Risotto mit kräftig angebratenen Champignons, frischer Petersilie und Parmesan.',
+          ingredients: [
+            { name: 'Braune Champignons', amount: 280, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Petersilie', amount: 0.5, unit: 'Bund', aisle: 'Gemüse & Kräuter' },
+            { name: 'Parmesan', amount: 50, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Risottoreis', amount: 180, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Champignons in Scheiben schneiden, kräftig anbraten und beiseitestellen.',
+            'Zwiebel und Risottoreis andünsten, nach und nach heisse Gemüsebrühe unter Rühren einarbeiten (ca. 20 Min.).',
+            'Pilze, Parmesan und gehackte Petersilie unterheben.'
+          ]
+        },
+        {
+          id: 'r12',
+          title: 'Ofen-Frittata mit Kartoffeln, Erbsen & Blattsalat',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'Eier',
+          time: 30,
+          description: 'Saftige Eier-Kartoffel-Frittata mit süssen Erbsen, Bergkäse und knackigem Blattsalat.',
+          ingredients: [
+            { name: 'Kartoffeln', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Blattsalat', amount: 100, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Eier', amount: 5, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Bergkäse', amount: 50, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Erbsen (TK)', amount: 100, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Feine Kartoffelscheiben in Olivenöl 10 Minuten anbraten, Erbsen kurz mitgaren.',
+            'Verquirlte Eier mit Bergkäse darüber giessen und bei 180 °C ca. 10 Minuten fertig stocken lassen.',
+            'Mit angemachtem Blattsalat servieren.'
+          ]
+        },
+        {
+          id: 'r13',
+          title: 'Herzhafte Linsen-Bolognese auf Vollkorn-Spaghetti',
+          category: 'Vegan',
+          cuisine: 'Mediterran',
+          group: 'Pasta',
+          time: 28,
+          description: 'Vollmundige Bolognese aus braunen Linsen, Karotten und Tomaten auf Vollkorn-Spaghetti.',
+          ingredients: [
+            { name: 'Karotten', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Braune Linsen', amount: 180, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Passierte Tomaten', amount: 350, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Vollkorn-Spaghetti', amount: 220, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Spaghetti in Salzwasser bissfest kochen.',
+            'Zwiebel und fein gewürfelte Karotten anbraten, Linsen und Tomaten zugeben und 15 Minuten köcheln lassen.',
+            'Mit Oregano, Salz und Pfeffer abschmecken und zur Pasta servieren.'
+          ]
+        },
+        {
+          id: 'r14',
+          title: 'Hüttenkäse-Spinat-Pfanne mit Röstkartoffeln',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'Kartoffeln',
+          time: 25,
+          description: 'Goldbraune Bratkartoffeln mit jungem Spinat und cremigem, proteinreichem Hüttenkäse.',
+          ingredients: [
+            { name: 'Kartoffeln', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Babyspinat', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Hüttenkäse', amount: 200, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Rapsöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Kartoffeln würfeln und in Rapsöl ca. 15 Minuten knusprig braten.',
+            'Babyspinat zugeben und kurz zusammenfallen lassen.',
+            'Hüttenkäse direkt darauf anrichten und frisch pfeffern.'
+          ]
+        },
+        {
+          id: 'r15',
+          title: 'Kichererbsen-Gurken-Bowl mit Quinoa & Tahini',
+          category: 'Vegan',
+          cuisine: 'Orientalisch',
+          group: 'Quinoa',
+          time: 18,
+          description: 'Frische Bowl mit Gurke, Cherrytomaten, Kichererbsen, Quinoa und cremigem Tahini-Zitronen-Dressing.',
+          ingredients: [
+            { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Cherrytomaten', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Tahini', amount: 2, unit: 'EL', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Zitronensaft', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Quinoa abspülen und in der doppelten Menge Salzwasser 15 Minuten garen.',
+            'Gurke und Tomaten würfeln und mit Kichererbsen mischen.',
+            'Tahini mit Zitronensaft, Olivenöl und etwas Wasser glatt rühren und über die Bowl träufeln.'
+          ]
+        },
+        {
+          id: 'r16',
+          title: 'Gnocchi-Pfanne mit Cherrytomaten & Mozzarella',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'Kartoffeln',
+          time: 20,
+          description: 'Knusprig gebratene Gnocchi mit saftigen Cherrytomaten, Basilikum und geschmolzenem Mozzarella.',
+          ingredients: [
+            { name: 'Cherrytomaten', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Frisches Basilikum', amount: 1, unit: 'Topf', aisle: 'Gemüse & Kräuter' },
+            { name: 'Mozzarella', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Gnocchi (Kühlregal)', amount: 400, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Gnocchi in Olivenöl 6–8 Minuten goldbraun braten.',
+            'Cherrytomaten zugeben und kurz mitbraten, bis sie leicht aufplatzen.',
+            'Mozzarella in Stücken unterziehen und mit frischem Basilikum servieren.'
+          ]
+        },
+        {
+          id: 'r17',
+          title: 'Zitronen-Lachsfilet mit Kartoffeln & Brokkoli',
+          category: 'Fisch',
+          cuisine: 'Nordisch',
+          group: 'Fisch',
+          time: 30,
+          description: 'Zartes Lachsfilet vom Blech mit goldbraunen Kartoffeln, Brokkoli und frischen Zitronenscheiben.',
+          ingredients: [
+            { name: 'Kartoffeln', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Brokkoli', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Lachsfilet', amount: 280, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Halbierte Kartoffeln mit Olivenöl und Salz bei 200 °C ca. 15 Minuten vorbacken.',
+            'Brokkoliröschen und Lachsfilets mit Zitronenscheiben aufs Blech geben und 12–14 Minuten fertig garen.'
+          ]
+        },
+        {
+          id: 'r18',
+          title: 'Forellenfilet mit Gurkensalat & Salzkartoffeln',
+          category: 'Fisch',
+          cuisine: 'Alpin',
+          group: 'Fisch',
+          time: 28,
+          description: 'Auf der Haut knusprig gebratenes Forellenfilet mit Salzkartoffeln und Joghurt-Gurkensalat.',
+          ingredients: [
+            { name: 'Kartoffeln', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Salatgurke', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Naturjoghurt', amount: 120, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Forellenfilets', amount: 280, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Kartoffeln in Salzwasser garen und Gurke fein hobeln und mit Joghurt anmachen.',
+            'Forellenfilets auf der Hautseite 4 Minuten knusprig braten, wenden und kurz fertig ziehen lassen.'
+          ]
+        },
+        {
+          id: 'r19',
+          title: 'Kabeljau auf Tomaten-Spinat-Gemüse mit Reis',
+          category: 'Fisch',
+          cuisine: 'Mediterran',
+          group: 'Fisch',
+          time: 25,
+          description: 'Saftiges Kabeljaufilet auf geschmortem Spinat und Cherrytomaten mit duftendem Basmatireis.',
+          ingredients: [
+            { name: 'Babyspinat', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Cherrytomaten', amount: 200, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kabeljaufilet', amount: 280, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Basmatireis garen. Tomaten und Spinat in einer Pfanne mit Olivenöl kurz anbraten.',
+            'Kabeljaufilets einlegen, würzen und zugedeckt ca. 8–10 Minuten gar ziehen lassen.'
+          ]
+        },
+        {
+          id: 'r20',
+          title: 'Zitronen-Kräuter-Poulet mit Quinoa & Gurke',
+          category: 'Fleisch',
+          cuisine: 'Mediterran',
+          group: 'Geflügel',
+          time: 25,
+          description: 'Saftig gebratene Pouletbruststreifen auf Quinoa mit Gurke, Cherrytomaten und Zitronendressing.',
+          ingredients: [
+            { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Cherrytomaten', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Pouletbrustfilet', amount: 260, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Quinoa 15 Minuten garen.',
+            'Pouletstreifen in Olivenöl goldbraun braten und würzen.',
+            'Mit gewürfelter Gurke, Tomaten, Quinoa und Zitronensaft anrichten.'
+          ]
+        },
+        {
+          id: 'r21',
+          title: 'Rindsstreifen-Wok mit Paprika, Zucchini & Reis',
+          category: 'Fleisch',
+          cuisine: 'Asiatisch',
+          group: 'Rind',
+          time: 20,
+          description: 'Kurz gebratene Rindsstreifen mit knackiger Paprika, Zucchini und duftendem Jasminreis.',
+          ingredients: [
+            { name: 'Rote Paprika', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zucchini', amount: 200, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Rindsgeschnetzeltes', amount: 240, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Sojasauce & Rapsöl', amount: 3, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Jasminreis kochen. Rindsstreifen in heissem Öl 2 Minuten scharf anbraten und beiseitestellen.',
+            'Paprika und Zucchini bissfest braten, Fleisch zugeben und mit Sojasauce ablöschen.'
+          ]
+        },
+        {
+          id: 'r22',
+          title: 'Poulet-Karotten-Pfanne mit Zitronen-Couscous',
+          category: 'Fleisch',
+          cuisine: 'Orientalisch',
+          group: 'Geflügel',
+          time: 22,
+          description: 'Milde Pouletwürfel mit süssen Karotten und lockerem Couscous – ideal für schnelle Abende.',
+          ingredients: [
+            { name: 'Karotten', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Pouletbrustfilet', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Vollkorn-Couscous', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Paprikapulver', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Couscous mit heisser Brühe quellen lassen.',
+            'Pouletwürfel und Karottenscheiben in Olivenöl 8–10 Minuten braten, würzen und mit Couscous servieren.'
+          ]
+        },
+        {
+          id: 'r23',
+          title: 'Rinds-Hackbällchen in Tomatensauce mit Vollkorn-Pasta',
+          category: 'Fleisch',
+          cuisine: 'Mediterran',
+          group: 'Rind',
+          time: 30,
+          description: 'Saftige Rinds-Hackbällchen in fruchtiger Tomatensauce mit Vollkorn-Penne.',
+          ingredients: [
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Rindshackfleisch', amount: 260, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Passierte Tomaten', amount: 350, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Vollkorn-Penne', amount: 220, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Pasta kochen. Aus dem Hackfleisch kleine Bällchen formen und in Olivenöl anbraten.',
+            'Zwiebel und passierte Tomaten zugeben und 12 Minuten sanft köcheln lassen.'
+          ]
+        },
+        {
+          id: 'r24',
+          title: 'Geröstete Blumenkohl-Kichererbsen-Bowl mit Reis',
+          category: 'Vegan',
+          cuisine: 'Orientalisch',
+          group: 'Ofengemüse',
+          time: 30,
+          description: 'Würziger Blumenkohl und Kichererbsen aus dem Ofen auf lockerem Basmatireis.',
+          ingredients: [
+            { name: 'Blumenkohl', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Basmatireis garen. Blumenkohlröschen und Kichererbsen mit Öl und Kreuzkümmel bei 200 °C ca. 22 Minuten rösten.',
+            'Zusammen mit dem Reis in Bowls anrichten.'
+          ]
+        },
+        {
+          id: 'r25',
+          title: 'Halloumi-Pfirsich-Salat mit Rucola & Walnüssen',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'Käse & Salat',
+          time: 20,
+          description: 'Goldbraun gegrillter Halloumi mit Pfirsichspalten, Rucola, Walnüssen und Vollkornbaguette.',
+          ingredients: [
+            { name: 'Rucola', amount: 100, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Pfirsiche (oder Nektarinen)', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Halloumi', amount: 200, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Walnüsse', amount: 35, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Vollkornbaguette', amount: 0.5, unit: 'Stk.', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Balsamico', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Halloumi und Pfirsichspalten in einer Pfanne mit Olivenöl je 2–3 Minuten anbraten.',
+            'Rucola mit Balsamico, Olivenöl, Salz und Pfeffer anmachen und mit Halloumi, Pfirsich und Walnüssen anrichten.'
+          ]
+        },
+        {
+          id: 'r26',
+          title: 'Bunte Bibimbap-Bowl mit Spiegelei & Karotten',
+          category: 'Vegetarisch',
+          cuisine: 'Asiatisch',
+          group: 'Reis',
+          time: 28,
+          description: 'Koreanisch inspirierte Reis-Bowl mit geschwenktem Spinat, Karottenstreifen, Gurke und Spiegelei.',
+          ingredients: [
+            { name: 'Karotten', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Babyspinat', amount: 120, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Eier', amount: 2, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Jasminreis', amount: 150, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Sojasauce & Sesamöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Jasminreis garen. Karotten stiften und kurz in Sesamöl anbraten, Spinat ebenfalls kurz schwenken.',
+            'Zwei Spiegeleier braten und alles auf dem Reis anrichten und mit Sojasauce beträufeln.'
+          ]
+        },
+        {
+          id: 'r27',
+          title: 'Kürbis-Kokos-Laksa mit Reisnudeln & Limette',
+          category: 'Vegan',
+          cuisine: 'Asiatisch',
+          group: 'Suppe & Curry',
+          time: 30,
+          description: 'Duftende, cremige Kokos-Curry-Suppe mit Hokkaido-Kürbis, Reisnudeln und frischer Limette.',
+          ingredients: [
+            { name: 'Hokkaido-Kürbis', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kokosmilch', amount: 250, unit: 'ml', aisle: 'Vorrat' },
+            { name: 'Reisnudeln', amount: 150, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Rote Currypaste & Öl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Kürbis würfeln und in Öl mit Currypaste 3 Minuten anrösten.',
+            'Mit Kokosmilch und 350 ml Gemüsebrühe 12 Minuten weich köcheln.',
+            'Reisnudeln in der Brühe 4 Minuten ziehen lassen und mit Limettensaft und Frühlingszwiebeln servieren.'
+          ]
+        },
+        {
+          id: 'r28',
+          title: 'Auberginen-Miso-Glaze mit Edamame & Sesamreis',
+          category: 'Vegan',
+          cuisine: 'Asiatisch',
+          group: 'Ofengemüse',
+          time: 32,
+          description: 'Karamellisierte Auberginenhälften mit würziger Miso-Glasur, Edamame und Sesamreis.',
+          ingredients: [
+            { name: 'Auberginen', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Edamame (TK)', amount: 140, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Jasminreis', amount: 150, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Misopaste', amount: 2, unit: 'EL', aisle: 'Vorrat' },
+            { name: 'Sesamöl & Ahornsirup', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Auberginen halbieren, rautenförmig einritzen und bei 200 °C ca. 20 Minuten backen.',
+            'Misopaste mit Ahornsirup, Sesamöl und etwas Wasser verrühren, Auberginen bestreichen und 5 Minuten überbacken.',
+            'Mit gegartem Reis, Edamame und Frühlingszwiebeln servieren.'
+          ]
+        },
+        {
+          id: 'r29',
+          title: 'Schweizer Rösti-Gemüse-Pfanne mit Spiegelei',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'Kartoffeln',
+          time: 30,
+          description: 'Knusprige Kartoffelrösti mit Lauch, geriebenem Gruyère und goldgelbem Spiegelei.',
+          ingredients: [
+            { name: 'Kartoffeln (festkochend)', amount: 400, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Lauch', amount: 1, unit: 'Stange', aisle: 'Gemüse & Kräuter' },
+            { name: 'Eier', amount: 2, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Gruyère (gerieben)', amount: 40, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Rapsöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Kartoffeln grob raffeln, Lauch in feine Ringe schneiden und beides in Rapsöl 12–15 Minuten knusprig braten.',
+            'Gruyère über die Rösti streuen und kurz schmelzen lassen; Spiegeleier separat braten und darauf anrichten.'
+          ]
+        },
+        {
+          id: 'r30',
+          title: 'Zitronen-Gnocchi mit grünen Bohnen & Pinienkernen',
+          category: 'Vegan',
+          cuisine: 'Mediterran',
+          group: 'Kartoffeln',
+          time: 22,
+          description: 'Knusprig gebratene Gnocchi mit knackigen grünen Bohnen, Zitronenschale und Pinienkernen.',
+          ingredients: [
+            { name: 'Grüne Bohnen', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Gnocchi (Kühlregal)', amount: 400, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Pinienkerne', amount: 30, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Grüne Bohnen 6 Minuten in Salzwasser bissfest blanchieren.',
+            'Gnocchi in Olivenöl goldbraun braten, Bohnen und Pinienkerne kurz mitschwenken und mit Zitrone abschmecken.'
+          ]
+        },
+        {
+          id: 'r31',
+          title: 'Lachs-Avocado-Bowl im Ceviche-Stil mit Reis',
+          category: 'Fisch',
+          cuisine: 'Mexikanisch',
+          group: 'Fisch',
+          time: 22,
+          description: 'In Limettensaft marinierte Lachswürfel auf warmem Jasminreis mit Avocado und Gurke.',
+          ingredients: [
+            { name: 'Avocado', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Limette', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Lachsfilet (Sashimi-Qualität)', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl', amount: 1, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Jasminreis garen und leicht abkühlen lassen.',
+            'Lachs klein würfeln, 10 Minuten in Limettensaft, Olivenöl und Salz marinieren und mit Avocado und Gurke anrichten.'
+          ]
+        },
+        {
+          id: 'r32',
+          title: 'Poulet-Satay-Spiesse mit Erdnusssauce & Gurke',
+          category: 'Fleisch',
+          cuisine: 'Asiatisch',
+          group: 'Geflügel',
+          time: 28,
+          description: 'Zarte Poulet-Spiesse aus der Pfanne mit würziger Erdnusssauce, Reis und Gurkensalat.',
+          ingredients: [
+            { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Pouletbrustfilet', amount: 260, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Erdnussmus', amount: 3, unit: 'EL', aisle: 'Vorrat' },
+            { name: 'Sojasauce & Rapsöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Reis garen. Poulet in Streifen auf Spiesse stecken und in Rapsöl 7–8 Minuten braten.',
+            'Erdnussmus mit Sojasauce, Limettensaft und warmem Wasser zu einer Sauce rühren und mit Gurke servieren.'
+          ]
+        },
+        {
+          id: 'r33',
+          title: 'Belugalinsen-Salat mit Randen & Ziegenfrischkäse',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'Hülsenfrüchte',
+          time: 25,
+          description: 'Lauwarmer Salat aus schwarzen Belugalinsen, gekochten Randen, Ziegenfrischkäse und Baumnüssen.',
+          ingredients: [
+            { name: 'Randen (vorgekocht)', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Rucola', amount: 80, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Ziegenfrischkäse', amount: 120, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Belugalinsen', amount: 150, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Walnüsse', amount: 30, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Apfelessig', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Belugalinsen ca. 20 Minuten bissfest garen und abgiessen.',
+            'Randen würfeln, mit Linsen, Rucola, Apfelessig und Olivenöl mischen und Ziegenfrischkäse darüber bröckeln.'
+          ]
+        },
+        {
+          id: 'r34',
+          title: 'Mexikanische Quesadillas mit schwarzen Bohnen & Mais',
+          category: 'Vegetarisch',
+          cuisine: 'Mexikanisch',
+          group: 'Tortillas',
+          time: 20,
+          description: 'Knusprig gebratene Vollkorn-Tortillas gefüllt mit schwarzen Bohnen, Mais, Reibkäse und Avocado.',
+          ingredients: [
+            { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Avocado', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Reibkäse', amount: 100, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Schwarze Bohnen', amount: 200, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Mais (Dose)', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Vollkorn-Tortillas', amount: 4, unit: 'Stk.', aisle: 'Vorrat' },
+            { name: 'Rapsöl', amount: 1, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Bohnen, Mais, Frühlingszwiebeln und Reibkäse auf zwei Tortillas verteilen und zuklappen.',
+            'In einer Pfanne von beiden Seiten je 3 Minuten knusprig braten, vierteln und mit Avocado servieren.'
+          ]
+        },
+        {
+          id: 'r35',
+          title: 'Falafel-Bowl mit Hummus, Petersilien-Bulgur & Gurke',
+          category: 'Vegan',
+          cuisine: 'Orientalisch',
+          group: 'Couscous',
+          time: 25,
+          description: 'Knusprige Falafel mit frischem Taboulé-Bulgur, Hummus, Salatgurke und Cherrytomaten.',
+          ingredients: [
+            { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Cherrytomaten', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Petersilie', amount: 0.5, unit: 'Bund', aisle: 'Gemüse & Kräuter' },
+            { name: 'Falafel (Kühlregal)', amount: 240, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Hummus', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Bulgur', amount: 120, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Zitronensaft', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Falafel in der Pfanne oder im Ofen knusprig backen.',
+            'Bulgur quellen lassen und mit gehackter Petersilie, Zitronensaft, Olivenöl, Gurke und Tomaten mischen.'
+          ]
+        },
+        {
+          id: 'r36',
+          title: 'Grünes Thai-Curry mit Tofu, Zuckerschoten & Reis',
+          category: 'Vegan',
+          cuisine: 'Asiatisch',
+          group: 'Suppe & Curry',
+          time: 25,
+          description: 'Cremiges grünes Kokos-Curry mit goldbraunen Tofuwürfeln, knackigen Zuckerschoten und Duftreis.',
+          ingredients: [
+            { name: 'Zuckerschoten', amount: 180, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zucchini', amount: 200, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Naturtofu', amount: 220, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Kokosmilch', amount: 250, unit: 'ml', aisle: 'Vorrat' },
+            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Grüne Currypaste & Öl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Jasminreis garen. Tofuwürfel in etwas Öl goldbraun anbraten.',
+            'Grüne Currypaste kurz mitrösten, Kokosmilch angiessen und Zucchini sowie Zuckerschoten 6 Minuten bissfest garen.'
+          ]
+        },
+        {
+          id: 'r37',
+          title: 'Cremige Polenta mit geschmorten Thymian-Pilzen',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'Polenta',
+          time: 30,
+          description: 'Warme Maispolenta mit Parmesan und aromatischen Thymian-Champignons.',
+          ingredients: [
+            { name: 'Braune Champignons', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Parmesan', amount: 45, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Polenta (Maisgriess)', amount: 160, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Thymian', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Polenta in 650 ml Gemüsebrühe unter Rühren ca. 10 Minuten cremig garen und Parmesan unterziehen.',
+            'Champignons und Zwiebel in Olivenöl mit Thymian kräftig anbraten und auf der Polenta anrichten.'
+          ]
+        },
+        {
+          id: 'r38',
+          title: 'Ratatouille-Kichererbsen-Topf mit Vollkornbaguette',
+          category: 'Vegan',
+          cuisine: 'Mediterran',
+          group: 'Hülsenfrüchte',
+          time: 30,
+          description: 'Geschmortes französisches Sommergemüse aus Aubergine, Zucchini und Paprika mit Kichererbsen.',
+          ingredients: [
+            { name: 'Aubergine', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zucchini', amount: 200, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Rote Paprika', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Gehackte Tomaten', amount: 300, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Vollkornbaguette', amount: 0.5, unit: 'Stk.', aisle: 'Vorrat' },
+            { name: 'Olivenöl & Kräuter', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Gemüse würfeln und in Olivenöl 6 Minuten anbraten.',
+            'Tomaten, Kichererbsen und Kräuter zugeben, 15 Minuten schmoren lassen und mit Baguette servieren.'
+          ]
+        },
+        {
+          id: 'r39',
+          title: 'Truten-Geschnetzeltes an Senf-Rahmsauce mit Spätzli',
+          category: 'Fleisch',
+          cuisine: 'Alpin',
+          group: 'Geflügel',
+          time: 25,
+          description: 'Zartes Trutengeschnetzeltes in milder Senf-Rahmsauce mit goldbraunen Spätzli und Erbsen.',
+          ingredients: [
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Spätzli (Kühlregal)', amount: 350, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Halbrahm', amount: 150, unit: 'ml', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Erbsen (TK)', amount: 120, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Trutengeschnetzeltes', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Rapsöl & Senf', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Trutengeschnetzeltes in Rapsöl 4 Minuten anbraten, Zwiebel kurz mitdünsten.',
+            'Mit etwas Brühe, Halbrahm und Senf ablöschen, Erbsen zugeben und 5 Minuten köcheln; Spätzli separat anbraten.'
+          ]
+        },
+        {
+          id: 'r40',
+          title: 'Fajita-Pfanne mit Poulet, Paprika & schwarzen Bohnen',
+          category: 'Fleisch',
+          cuisine: 'Mexikanisch',
+          group: 'Tortillas',
+          time: 25,
+          description: 'Würzige Pouletstreifen mit gebratenen Paprikastreifen, schwarzen Bohnen und warmen Tortillas.',
+          ingredients: [
+            { name: 'Rote Paprika', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Pouletbrustfilet', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Schwarze Bohnen', amount: 180, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Vollkorn-Tortillas', amount: 4, unit: 'Stk.', aisle: 'Vorrat' },
+            { name: 'Rapsöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          ],
+          steps: [
+            'Poulet, Paprika und Zwiebel in Streifen schneiden und in Rapsöl mit Kreuzkümmel 8 Minuten kräftig anbraten.',
+            'Schwarze Bohnen kurz mitwärmen, mit Limettensaft abschmecken und in erwärmte Tortillas füllen.'
+          ]
+        }
+      ];
+
+      // Speicher mit sicherem In-Memory-Fallback
+      const STORAGE_KEY = 'wochenplan_clean_state_v1';
+      let memoryStore = {};
+
+      function readStorage() {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            const raw = window.localStorage.getItem(STORAGE_KEY);
+            if (raw) return JSON.parse(raw);
+          }
+        } catch (e) {
+          // Fallback auf memoryStore
+        }
+        return memoryStore[STORAGE_KEY] || null;
+      }
+
+      function writeStorage(data) {
+        memoryStore[STORAGE_KEY] = data;
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          }
+        } catch (e) {
+          // Ignorieren, falls Sandbox localStorage blockiert
+        }
+      }
+
+      function createDefaultState() {
+        return {
+          servings: 2,
+          dietMode: 'flex', // 'veg' | 'flex' | 'balanced'
+          max30Weekday: false,
+          onlyFavorites: false,
+          hidePantry: false,
+          fridgeItems: [],
+          noGoItems: [],
+          favorites: ['r01', 'r02', 'r25'],
+          customRecipes: [],
+          lastUsed: {},
+          cookedWeeksCount: 0,
+          dayRhythms: {
+            Mo: 'cook',
+            Di: 'cook',
+            Mi: 'cook',
+            Do: 'cook',
+            Fr: 'cook',
+            Sa: 'cook',
+            So: 'cook'
+          },
+          weekPlan: {},
+          checkedItems: {},
+          customShopItems: []
+        };
+      }
+
+      let state = (function initState() {
+        const defaults = createDefaultState();
+        const saved = readStorage();
+        if (!saved || typeof saved !== 'object') return defaults;
+        return {
+          ...defaults,
+          ...saved,
+          dayRhythms: { ...defaults.dayRhythms, ...(saved.dayRhythms || {}) },
+          fridgeItems: Array.isArray(saved.fridgeItems) ? saved.fridgeItems : [],
+          noGoItems: Array.isArray(saved.noGoItems) ? saved.noGoItems : [],
+          favorites: Array.isArray(saved.favorites) ? saved.favorites : defaults.favorites,
+          customRecipes: Array.isArray(saved.customRecipes) ? saved.customRecipes : [],
+          lastUsed: saved.lastUsed && typeof saved.lastUsed === 'object' ? saved.lastUsed : {},
+          weekPlan: saved.weekPlan && typeof saved.weekPlan === 'object' ? saved.weekPlan : {},
+          checkedItems: saved.checkedItems && typeof saved.checkedItems === 'object' ? saved.checkedItems : {},
+          customShopItems: Array.isArray(saved.customShopItems) ? saved.customShopItems : []
+        };
+      })();
+
+      let lastGeneratedRecipe = null;
+
+      function saveState() {
+        writeStorage(state);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatAmount(num) {
+        if (!num || !Number.isFinite(num)) return '';
+        const rounded = Math.round(num * 10) / 10;
+        return Number.isInteger(rounded) ? String(rounded) : String(rounded).replace('.', ',');
+      }
+
+      function getAllRecipes() {
+        return [...state.customRecipes, ...INITIAL_RECIPES];
+      }
+
+      function findRecipeById(id) {
+        if (!id) return null;
+        return getAllRecipes().find((r) => r.id === id) || null;
+      }
+
+      function isAnimalCategory(cat) {
+        return cat === 'Fisch' || cat === 'Fleisch';
+      }
+
+      function matchesNoGo(recipe) {
+        if (!state.noGoItems.length) return false;
+        const haystack = [
+          recipe.title,
+          recipe.description,
+          ...(recipe.ingredients || []).map((i) => i.name)
+        ]
+          .join(' ')
+          .toLowerCase();
+        return state.noGoItems.some((term) => {
+          const clean = term.trim().toLowerCase();
+          return clean && haystack.includes(clean);
+        });
+      }
+
+      function getFridgeHits(recipe) {
+        if (!state.fridgeItems.length || !recipe) return [];
+        const hits = [];
+        state.fridgeItems.forEach((f) => {
+          const clean = f.trim().toLowerCase();
+          if (!clean) return;
+          const found = (recipe.ingredients || []).some((ing) =>
+            ing.name.toLowerCase().includes(clean)
+          );
+          if (found) hits.push(f);
+        });
+        return hits;
+      }
+
+      function showBanner(msg) {
+        const el = document.getElementById('statusBanner');
+        el.textContent = msg;
+        el.classList.add('visible');
+        window.clearTimeout(showBanner._timer);
+        showBanner._timer = window.setTimeout(() => {
+          el.classList.remove('visible');
+        }, 3200);
+      }
+
+      // Gewichtete Rezeptauswahl mit Anti-Wiederholungs-Logik
+      function pickRecipeWeighted(candidates, prevRecipe) {
+        if (!candidates.length) return null;
+        const now = Date.now();
+        const weighted = candidates.map((rec) => {
+          let score = 16;
+          const lastTs = Number(state.lastUsed[rec.id] || 0);
+          if (!lastTs) {
+            score += 14; // Noch nie genutzt
+          } else {
+            const daysAgo = (now - lastTs) / (1000 * 60 * 60 * 24);
+            if (daysAgo > 20) score += 10;
+            else if (daysAgo > 7) score += 4;
+            else score -= 10;
+          }
+
+          if (state.favorites.includes(rec.id)) score += 7;
+
+          const fridgeHits = getFridgeHits(rec);
+          if (fridgeHits.length) score += fridgeHits.length * 24;
+
+          if (prevRecipe) {
+            if (rec.group && prevRecipe.group && rec.group === prevRecipe.group) score -= 12;
+            if (rec.cuisine && prevRecipe.cuisine && rec.cuisine === prevRecipe.cuisine) score -= 8;
+          }
+
+          return { rec, score: Math.max(1, score) };
+        });
+
+        const total = weighted.reduce((acc, item) => acc + item.score, 0);
+        let r = Math.random() * total;
+        for (let i = 0; i < weighted.length; i += 1) {
+          r -= weighted[i].score;
+          if (r <= 0) return weighted[i].rec;
+        }
+        return weighted[weighted.length - 1].rec;
+      }
+
+      function getFilteredPool() {
+        const all = getAllRecipes();
+        let pool = all.filter((rec) => {
+          if (matchesNoGo(rec)) return false;
+          if (state.dietMode === 'veg' && isAnimalCategory(rec.category)) return false;
+          if (state.onlyFavorites && !state.favorites.includes(rec.id)) return false;
+          return true;
+        });
+
+        if (!pool.length && state.onlyFavorites) {
+          pool = all.filter((rec) => {
+            if (matchesNoGo(rec)) return false;
+            if (state.dietMode === 'veg' && isAnimalCategory(rec.category)) return false;
+            return true;
+          });
+        }
+        if (!pool.length) {
+          pool = all.filter((rec) => !(state.dietMode === 'veg' && isAnimalCategory(rec.category)));
+        }
+        return pool.length ? pool : all;
+      }
+
+      function generateWeekPlan() {
+        const pool = getFilteredPool();
+        const maxAnimal = state.dietMode === 'veg' ? 0 : state.dietMode === 'flex' ? 2 : 4;
+        let animalUsed = 0;
+        const usedIds = new Set();
+        let prevRecipe = null;
+        const nextPlan = {};
+
+        DAYS.forEach((day) => {
+          const rhythm = state.dayRhythms[day.key] || 'cook';
+          if (rhythm !== 'cook') {
+            nextPlan[day.key] = null;
+            return;
+          }
+
+          let candidates = pool.filter((r) => !usedIds.has(r.id));
+          if (!candidates.length) candidates = pool.slice();
+
+          if (!day.isWeekend && state.max30Weekday) {
+            const quick = candidates.filter((r) => Number(r.time) <= 30);
+            if (quick.length) candidates = quick;
+          }
+
+          if (animalUsed >= maxAnimal) {
+            const plant = candidates.filter((r) => !isAnimalCategory(r.category));
+            if (plant.length) candidates = plant;
+          }
+
+          if (prevRecipe) {
+            const noSameGroup = candidates.filter((r) => !r.group || r.group !== prevRecipe.group);
+            if (noSameGroup.length) candidates = noSameGroup;
+
+            const noSameCuisine = candidates.filter((r) => !r.cuisine || r.cuisine !== prevRecipe.cuisine);
+            if (noSameCuisine.length) candidates = noSameCuisine;
+          }
+
+          const picked = pickRecipeWeighted(candidates, prevRecipe) || candidates[0];
+          if (picked) {
+            nextPlan[day.key] = picked.id;
+            usedIds.add(picked.id);
+            prevRecipe = picked;
+            if (isAnimalCategory(picked.category)) animalUsed += 1;
+            state.lastUsed[picked.id] = Date.now();
+          } else {
+            nextPlan[day.key] = null;
+          }
+        });
+
+        state.weekPlan = nextPlan;
+        state.checkedItems = {};
+        saveState();
+        renderAll();
+      }
+
+      function swapDayRecipe(dayKey) {
+        const idx = DAYS.findIndex((d) => d.key === dayKey);
+        if (idx === -1) return;
+        const day = DAYS[idx];
+        const pool = getFilteredPool();
+        const currentId = state.weekPlan[dayKey];
+
+        const otherIds = new Set(
+          DAYS.filter((d) => d.key !== dayKey)
+            .map((d) => state.weekPlan[d.key])
+            .filter(Boolean)
+        );
+
+        const prevRec = idx > 0 ? findRecipeById(state.weekPlan[DAYS[idx - 1].key]) : null;
+        const nextRec = idx < DAYS.length - 1 ? findRecipeById(state.weekPlan[DAYS[idx + 1].key]) : null;
+
+        const maxAnimal = state.dietMode === 'veg' ? 0 : state.dietMode === 'flex' ? 2 : 4;
+        const currentAnimals = DAYS.reduce((sum, d) => {
+          if (d.key === dayKey) return sum;
+          const r = findRecipeById(state.weekPlan[d.key]);
+          return sum + (r && isAnimalCategory(r.category) ? 1 : 0);
+        }, 0);
+
+        let candidates = pool.filter((r) => {
+          if (r.id === currentId || otherIds.has(r.id)) return false;
+          if (currentAnimals >= maxAnimal && isAnimalCategory(r.category)) return false;
+          return true;
+        });
+
+        if (!day.isWeekend && state.max30Weekday) {
+          const quick = candidates.filter((r) => Number(r.time) <= 30);
+          if (quick.length) candidates = quick;
+        }
+
+        const distinctNeighbors = candidates.filter((r) => {
+          if (prevRec && r.group && r.group === prevRec.group) return false;
+          if (nextRec && r.group && r.group === nextRec.group) return false;
+          return true;
+        });
+        if (distinctNeighbors.length) candidates = distinctNeighbors;
+
+        if (!candidates.length) {
+          candidates = pool.filter((r) => r.id !== currentId);
+        }
+
+        const chosen = pickRecipeWeighted(candidates, prevRec) || candidates[0];
+        if (chosen) {
+          state.weekPlan[dayKey] = chosen.id;
+          state.lastUsed[chosen.id] = Date.now();
+          saveState();
+          renderAll();
+        }
+      }
+
+      function cycleDayRhythm(dayKey) {
+        const order = ['cook', 'leftovers', 'out'];
+        const current = state.dayRhythms[dayKey] || 'cook';
+        const next = order[(order.indexOf(current) + 1) % order.length];
+        state.dayRhythms[dayKey] = next;
+
+        if (next === 'cook' && !state.weekPlan[dayKey]) {
+          const pool = getFilteredPool();
+          const used = new Set(Object.values(state.weekPlan).filter(Boolean));
+          const avail = pool.filter((r) => !used.has(r.id));
+          const chosen = pickRecipeWeighted(avail.length ? avail : pool, null);
+          if (chosen) state.weekPlan[dayKey] = chosen.id;
+        }
+        saveState();
+        renderAll();
+      }
+
+      // Berechnet Portionen-Multiplikator pro Tag (verdoppelt automatisch bei Resten am Folgetag)
+      function getDayPortionMultiplier(dayIndex) {
+        const day = DAYS[dayIndex];
+        if (!day || (state.dayRhythms[day.key] || 'cook') !== 'cook') return 0;
+        let mult = 1;
+        for (let i = dayIndex + 1; i < DAYS.length; i += 1) {
+          if ((state.dayRhythms[DAYS[i].key] || 'cook') === 'leftovers') {
+            mult += 1;
+          } else {
+            break;
+          }
+        }
+        return mult;
+      }
+
+      function getCategoryBadgeClass(cat) {
+        if (cat === 'Vegan') return 'veg';
+        if (cat === 'Vegetarisch') return 'veggie';
+        if (cat === 'Fisch') return 'fish';
+        return 'meat';
+      }
+
+      /* RENDERING */
+      function renderControls() {
+        document.getElementById('servingsValue').textContent = String(state.servings);
+
+        document.querySelectorAll('.seg-btn[data-diet]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.diet === state.dietMode);
+        });
+
+        document.getElementById('btnToggleMax30').classList.toggle('active', Boolean(state.max30Weekday));
+        document.getElementById('btnToggleOnlyFav').classList.toggle('active', Boolean(state.onlyFavorites));
+        document.getElementById('btnTogglePantry').classList.toggle('active', Boolean(state.hidePantry));
+
+        const fridgeEl = document.getElementById('fridgeChips');
+        fridgeEl.innerHTML = '';
+        state.fridgeItems.forEach((item, idx) => {
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.innerHTML = `<span>${escapeHtml(item)}</span><button type="button" aria-label="${escapeHtml(item)} entfernen">×</button>`;
+          chip.querySelector('button').addEventListener('click', () => {
+            state.fridgeItems.splice(idx, 1);
+            saveState();
+            renderAll();
+          });
+          fridgeEl.appendChild(chip);
+        });
+      }
+
+      function renderWeekList() {
+        const container = document.getElementById('weekList');
+        container.innerHTML = '';
+
+        DAYS.forEach((day, idx) => {
+          const rhythm = state.dayRhythms[day.key] || 'cook';
+          const card = document.createElement('article');
+          card.className = 'day-card' + (rhythm !== 'cook' ? ' inactive-mode' : '');
+
+          const rhythmLabel =
+            rhythm === 'cook'
+              ? '🍳 Frisch kochen'
+              : rhythm === 'leftovers'
+                ? '♻️ Reste vom Vortag'
+                : '🍽️ Auswärts / Frei';
+
+          if (rhythm !== 'cook') {
+            card.innerHTML = `
+              <div class="day-top">
+                <div class="day-left-meta">
+                  <span class="day-name">${escapeHtml(day.label)}</span>
+                  <button type="button" class="rhythm-btn ${rhythm}">${rhythmLabel}</button>
+                </div>
+              </div>
+              <p class="recipe-desc">${
+                rhythm === 'leftovers'
+                  ? 'Es werden die Reste vom Vortag gegessen – die Portionen des Vortags wurden automatisch erhöht.'
+                  : 'Heute wird nicht zu Hause gekocht – für diesen Tag werden keine Zutaten eingeplant.'
+              }</p>
+            `;
+            card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayRhythm(day.key));
+            container.appendChild(card);
+            return;
+          }
+
+          const recipe = findRecipeById(state.weekPlan[day.key]);
+          if (!recipe) {
+            card.innerHTML = `
+              <div class="day-top">
+                <div class="day-left-meta">
+                  <span class="day-name">${escapeHtml(day.label)}</span>
+                  <button type="button" class="rhythm-btn cook">${rhythmLabel}</button>
+                </div>
+                <button type="button" class="icon-btn">🔄 Gericht wählen</button>
+              </div>
+            `;
+            card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayRhythm(day.key));
+            card.querySelector('.icon-btn').addEventListener('click', () => swapDayRecipe(day.key));
+            container.appendChild(card);
+            return;
+          }
+
+          const mult = getDayPortionMultiplier(idx);
+          const totalPortions = state.servings * mult;
+          const isFav = state.favorites.includes(recipe.id);
+          const fridgeHits = getFridgeHits(recipe);
+          const catClass = getCategoryBadgeClass(recipe.category);
+
+          card.innerHTML = `
+            <div class="day-top">
+              <div class="day-left-meta">
+                <span class="day-name">${escapeHtml(day.label)}</span>
+                <button type="button" class="rhythm-btn cook" title="Kochrhythmus wechseln">${rhythmLabel}</button>
+                ${
+                  mult > 1
+                    ? `<span class="badge double-portions">👥 ${totalPortions} Portionen (inkl. Reste)</span>`
+                    : ''
+                }
+              </div>
+              <div class="day-actions">
+                <button type="button" class="icon-btn btn-fav ${isFav ? 'fav-active' : ''}" title="Favorit">${
+                  isFav ? '❤️' : '🤍'
+                }</button>
+                <button type="button" class="icon-btn btn-details">📖 Details</button>
+                <button type="button" class="icon-btn btn-swap">🔄 Tauschen</button>
+              </div>
+            </div>
+            <h3 class="recipe-title">${escapeHtml(recipe.title)}</h3>
+            <p class="recipe-desc">${escapeHtml(recipe.description)}</p>
+            <div class="badge-row">
+              <span class="badge ${catClass}">${escapeHtml(recipe.category)}</span>
+              <span class="badge">⏱️ ${escapeHtml(recipe.time)} Min.</span>
+              ${recipe.cuisine ? `<span class="badge">🧭 ${escapeHtml(recipe.cuisine)}</span>` : ''}
+              ${fridgeHits
+                .map((hit) => `<span class="badge fridge-hit">🧊 Nutzt: ${escapeHtml(hit)}</span>`)
+                .join('')}
+            </div>
+          `;
+
+          card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayRhythm(day.key));
+          card.querySelector('.btn-fav').addEventListener('click', () => {
+            const pos = state.favorites.indexOf(recipe.id);
+            if (pos >= 0) state.favorites.splice(pos, 1);
+            else state.favorites.push(recipe.id);
+            saveState();
+            renderWeekList();
+          });
+          card.querySelector('.btn-details').addEventListener('click', () => openDetailModal(recipe, totalPortions));
+          card.querySelector('.btn-swap').addEventListener('click', () => swapDayRecipe(day.key));
+
+          container.appendChild(card);
+        });
+      }
+
+      function computeShoppingItems() {
+        const grouped = {};
+        const fridgeLower = state.fridgeItems.map((f) => f.trim().toLowerCase()).filter(Boolean);
+
+        DAYS.forEach((day, idx) => {
+          const mult = getDayPortionMultiplier(idx);
+          if (mult <= 0) return;
+          const recipe = findRecipeById(state.weekPlan[day.key]);
+          if (!recipe) return;
+
+          const factor = (state.servings * mult) / 2;
+          (recipe.ingredients || []).forEach((ing) => {
+            const nameClean = String(ing.name || '').trim();
+            if (!nameClean) return;
+
+            // Im Kühlschrank vorhandene Zutaten abziehen
+            const isInFridge = fridgeLower.some((f) => nameClean.toLowerCase().includes(f));
+            if (isInFridge) return;
+
+            const aisle = AISLE_ORDER.includes(ing.aisle) ? ing.aisle : 'Sonstiges';
+            if (state.hidePantry && aisle === 'Vorratsschrank') return;
+
+            const key = `${aisle}__${nameClean.toLowerCase()}__${String(ing.unit || '').toLowerCase()}`;
+            if (!grouped[key]) {
+              grouped[key] = {
+                key,
+                name: nameClean,
+                amount: 0,
+                unit: ing.unit || '',
+                aisle,
+                isCustom: false
+              };
+            }
+            grouped[key].amount += (Number(ing.amount) || 0) * factor;
+          });
+        });
+
+        state.customShopItems.forEach((item, idx) => {
+          const key = `custom_shop_${idx}_${item.toLowerCase()}`;
+          grouped[key] = {
+            key,
+            name: item,
+            amount: 0,
+            unit: '',
+            aisle: 'Sonstiges',
+            isCustom: true,
+            customIndex: idx
+          };
+        });
+
+        return Object.values(grouped);
+      }
+
+      function renderShoppingList() {
+        const body = document.getElementById('shoppingListBody');
+        const counter = document.getElementById('shoppingCounter');
+        const items = computeShoppingItems();
+
+        counter.textContent = `${items.length} ${items.length === 1 ? 'Artikel' : 'Artikel'}`;
+        body.innerHTML = '';
+
+        if (!items.length) {
+          body.innerHTML =
+            '<p style="margin: 8px 0 0; font-size: 0.85rem; color: var(--text-muted);">Keine offenen Einkaufsartikel vorhanden.</p>';
+          return;
+        }
+
+        AISLE_ORDER.forEach((aisle) => {
+          const list = items.filter((i) => i.aisle === aisle);
+          if (!list.length) return;
+
+          const block = document.createElement('div');
+          block.className = 'aisle-block';
+          block.innerHTML = `<div class="aisle-title">${escapeHtml(aisle)}</div>`;
+
+          list.forEach((item) => {
+            const checked = Boolean(state.checkedItems[item.key]);
+            const row = document.createElement('div');
+            row.className = 'shop-item' + (checked ? ' checked' : '');
+            const qtyText =
+              item.amount > 0 ? `${formatAmount(item.amount)} ${item.unit}`.trim() : '';
+
+            row.innerHTML = `
+              <label class="shop-label">
+                <input type="checkbox" ${checked ? 'checked' : ''} />
+                <span class="shop-name">${escapeHtml(item.name)}</span>
+              </label>
+              ${qtyText ? `<span class="shop-amount">${escapeHtml(qtyText)}</span>` : ''}
+              ${
+                item.isCustom
+                  ? '<button type="button" class="icon-btn" style="padding:2px 6px;" title="Entfernen">×</button>'
+                  : ''
+              }
+            `;
+
+            row.querySelector('input[type="checkbox"]').addEventListener('change', (ev) => {
+              state.checkedItems[item.key] = ev.target.checked;
+              saveState();
+              renderShoppingList();
+            });
+
+            if (item.isCustom) {
+              row.querySelector('button').addEventListener('click', () => {
+                state.customShopItems.splice(item.customIndex, 1);
+                saveState();
+                renderShoppingList();
+              });
+            }
+
+            block.appendChild(row);
+          });
+
+          body.appendChild(block);
+        });
+      }
+
+      function renderModalPrefs() {
+        const noGoEl = document.getElementById('noGoChips');
+        noGoEl.innerHTML = '';
+        state.noGoItems.forEach((term, idx) => {
+          const chip = document.createElement('span');
+          chip.className = 'chip danger';
+          chip.innerHTML = `<span>${escapeHtml(term)}</span><button type="button" aria-label="Entfernen">×</button>`;
+          chip.querySelector('button').addEventListener('click', () => {
+            state.noGoItems.splice(idx, 1);
+            saveState();
+            renderModalPrefs();
+          });
+          noGoEl.appendChild(chip);
+        });
+
+        const usedCount = Object.keys(state.lastUsed).length;
+        document.getElementById('historySummary').textContent =
+          `Aktuell sind ${usedCount} Gerichte im Wiederholungsschutz gespeichert (${state.cookedWeeksCount} gemerkte Wochen).`;
+      }
+
+      function renderAll() {
+        renderControls();
+        renderWeekList();
+        renderShoppingList();
+      }
+
+      /* DETAIL MODAL */
+      function openDetailModal(recipe, totalPortions) {
+        document.getElementById('detailTitle').textContent = recipe.title;
+        document.getElementById('detailDesc').textContent = recipe.description;
+
+        const badgesEl = document.getElementById('detailBadges');
+        badgesEl.innerHTML = `
+          <span class="badge ${getCategoryBadgeClass(recipe.category)}">${escapeHtml(recipe.category)}</span>
+          <span class="badge">⏱️ ${escapeHtml(recipe.time)} Min.</span>
+          ${recipe.cuisine ? `<span class="badge">🧭 ${escapeHtml(recipe.cuisine)}</span>` : ''}
+          <span class="badge double-portions">👥 Für ${totalPortions} ${totalPortions === 1 ? 'Person' : 'Portionen'}</span>
+        `;
+
+        document.getElementById('detailIngredientsHeading').textContent =
+          `Zutaten (skaliert für ${totalPortions} ${totalPortions === 1 ? 'Person' : 'Portionen'})`;
+
+        const factor = totalPortions / 2;
+        const ingList = document.getElementById('detailIngredients');
+        ingList.innerHTML = '';
+        (recipe.ingredients || []).forEach((ing) => {
+          const li = document.createElement('li');
+          const qty = ing.amount ? `${formatAmount(Number(ing.amount) * factor)} ${ing.unit || ''}`.trim() : '';
+          li.textContent = qty ? `${qty} ${ing.name}` : ing.name;
+          ingList.appendChild(li);
+        });
+
+        const stepList = document.getElementById('detailSteps');
+        stepList.innerHTML = '';
+        (recipe.steps || []).forEach((st) => {
+          const li = document.createElement('li');
+          li.textContent = st;
+          stepList.appendChild(li);
+        });
+
+        document.getElementById('detailModal').classList.add('open');
+      }
+
+      /* KREATIVER REZEPT-GENERATOR */
+      function buildCreativeRecipe() {
+        const wish = document.getElementById('genWishInput').value.trim();
+        const catChoice = document.getElementById('genCatSelect').value;
+
+        let category = catChoice;
+        if (category === 'auto') {
+          if (state.dietMode === 'veg') {
+            category = Math.random() < 0.5 ? 'Vegan' : 'Vegetarisch';
+          } else if (state.dietMode === 'flex') {
+            const arr = ['Vegetarisch', 'Vegan', 'Vegetarisch', 'Fisch'];
+            category = arr[Math.floor(Math.random() * arr.length)];
+          } else {
+            const arr = ['Vegetarisch', 'Vegan', 'Fisch', 'Fleisch'];
+            category = arr[Math.floor(Math.random() * arr.length)];
+          }
+        }
+
+        const allowed = (name) =>
+          !state.noGoItems.some((n) => {
+            const t = n.trim().toLowerCase();
+            return t && name.toLowerCase().includes(t);
+          });
+
+        const bases = [
+          { name: 'Quinoa', group: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat', prep: 'in der doppelten Menge Salzwasser 15 Min. garen' },
+          { name: 'Vollkorn-Couscous', group: 'Couscous', amount: 140, unit: 'g', aisle: 'Vorrat', prep: 'mit heisser Gemüsebrühe übergießen und 5 Min. quellen lassen' },
+          { name: 'Jasminreis', group: 'Reis', amount: 140, unit: 'g', aisle: 'Vorrat', prep: 'nach Packungsanleitung locker garen' },
+          { name: 'Vollkorn-Penne', group: 'Pasta', amount: 220, unit: 'g', aisle: 'Vorrat', prep: 'in reichlich Salzwasser bissfest kochen' },
+          { name: 'Gnocchi (Kühlregal)', group: 'Kartoffeln', amount: 380, unit: 'g', aisle: 'Kühlregal & Milchprodukte', prep: 'in der Pfanne goldbraun anbraten' },
+          { name: 'Kleine Kartoffeln', group: 'Kartoffeln', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter', prep: 'halbieren und kross rösten' }
+        ].filter((b) => allowed(b.name));
+
+        const proteins = {
+          Vegan: [
+            { name: 'Kichererbsen', amount: 220, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Räuchertofu', amount: 220, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Belugalinsen', amount: 150, unit: 'g', aisle: 'Vorrat' },
+            { name: 'Edamame (TK)', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' }
+          ],
+          Vegetarisch: [
+            { name: 'Feta', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Halloumi', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Ricotta', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Eier', amount: 4, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' }
+          ],
+          Fisch: [
+            { name: 'Lachsfilet', amount: 260, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Forellenfilets', amount: 260, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Kabeljaufilet', amount: 280, unit: 'g', aisle: 'Fleisch & Fisch' }
+          ],
+          Fleisch: [
+            { name: 'Pouletbrustfilet', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Trutengeschnetzeltes', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
+            { name: 'Rindsgeschnetzeltes', amount: 240, unit: 'g', aisle: 'Fleisch & Fisch' }
+          ]
+        };
+
+        const veggies = [
+          { name: 'Zucchini', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+          { name: 'Brokkoli', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+          { name: 'Rote Paprika', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+          { name: 'Babyspinat', amount: 120, unit: 'g', aisle: 'Gemüse & Kräuter' },
+          { name: 'Cherrytomaten', amount: 180, unit: 'g', aisle: 'Gemüse & Kräuter' },
+          { name: 'Hokkaido-Kürbis', amount: 280, unit: 'g', aisle: 'Gemüse & Kräuter' },
+          { name: 'Grüne Bohnen', amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' },
+          { name: 'Aubergine', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' }
+        ].filter((v) => allowed(v.name));
+
+        const aromas = [
+          {
+            cuisine: 'Mediterran',
+            spice: 'Zitrone, Oregano & Olivenöl',
+            fresh: { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            pantry: { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          },
+          {
+            cuisine: 'Asiatisch',
+            spice: 'Ingwer, Sesam & Sojasauce',
+            fresh: { name: 'Frischer Ingwer', amount: 15, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            pantry: { name: 'Sojasauce & Sesamöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          },
+          {
+            cuisine: 'Orientalisch',
+            spice: 'Kreuzkümmel & Limette',
+            fresh: { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            pantry: { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          },
+          {
+            cuisine: 'Alpin & Kräuter',
+            spice: 'Thymian, Frühlingszwiebeln & Rapsöl',
+            fresh: { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            pantry: { name: 'Rapsöl & Thymian', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+          }
+        ];
+
+        const methods = [
+          { name: 'Pfanne', time: 22, action: 'in einer grossen Pfanne kräftig anbraten' },
+          { name: 'Bowl', time: 24, action: 'bissfest garen und frisch in Schalen anrichten' },
+          { name: 'Ofenblech', time: 30, action: 'auf einem Backblech bei 200 °C Umluft ca. 20 Min. rösten' }
+        ];
+
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        const shuffledVeg = veggies.slice().sort(() => Math.random() - 0.5);
+        const chosenVeg = shuffledVeg.slice(0, 2);
+
+        if (wish) {
+          const cleanWish = wish.split(',')[0].trim();
+          if (cleanWish && allowed(cleanWish)) {
+            chosenVeg[0] = { name: cleanWish, amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' };
+          }
+        }
+
+        const base = pick(bases.length ? bases : [{ name: 'Quinoa', group: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat', prep: '15 Min. garen' }]);
+        const protPool = (proteins[category] || proteins.Vegetarisch).filter((p) => allowed(p.name));
+        const protein = pick(protPool.length ? protPool : proteins.Vegetarisch);
+        const aroma = pick(aromas);
+        const method = pick(methods);
+
+        const ingredients = [
+          ...chosenVeg,
+          protein,
+          { name: base.name, amount: base.amount, unit: base.unit, aisle: base.aisle },
+          ...(allowed(aroma.fresh.name) ? [aroma.fresh] : []),
+          aroma.pantry
+        ];
+
+        return {
+          id: `gen_${Date.now()}`,
+          title: `${aroma.cuisine}: ${chosenVeg[0].name}-${protein.name}-${method.name} mit ${base.name}`,
+          category,
+          cuisine: aroma.cuisine,
+          group: base.group,
+          time: method.time,
+          description: `Kreativer Mix (${aroma.spice}) mit ${chosenVeg.map((v) => v.name).join(' & ')}, ${protein.name} und ${base.name}.`,
+          ingredients,
+          steps: [
+            `${base.name} vorbereiten (${base.prep}).`,
+            `${chosenVeg.map((v) => v.name).join(' und ')} klein schneiden und zusammen mit ${protein.name} und ${aroma.pantry.name} ${method.action}.`,
+            `Mit ${aroma.fresh.name} abschmecken und zusammen mit ${base.name} servieren.`
+          ]
+        };
+      }
+
+      /* EVENT BINDINGS */
+      function bindEvents() {
+        document.getElementById('btnGenerateWeek').addEventListener('click', () => {
+          generateWeekPlan();
+          showBanner('✨ Neuer abwechslungsreicher Wochenplan erstellt!');
+        });
+
+        document.getElementById('btnServingsMinus').addEventListener('click', () => {
+          if (state.servings > 1) {
+            state.servings -= 1;
+            saveState();
+            renderAll();
+          }
+        });
+
+        document.getElementById('btnServingsPlus').addEventListener('click', () => {
+          if (state.servings < 6) {
+            state.servings += 1;
+            saveState();
+            renderAll();
+          }
+        });
+
+        document.querySelectorAll('.seg-btn[data-diet]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.dietMode = btn.dataset.diet;
+            saveState();
+            generateWeekPlan();
+          });
+        });
+
+        document.getElementById('btnToggleMax30').addEventListener('click', () => {
+          state.max30Weekday = !state.max30Weekday;
+          saveState();
+          renderControls();
+        });
+
+        document.getElementById('btnToggleOnlyFav').addEventListener('click', () => {
+          state.onlyFavorites = !state.onlyFavorites;
+          saveState();
+          renderControls();
+        });
+
+        document.getElementById('btnTogglePantry').addEventListener('click', () => {
+          state.hidePantry = !state.hidePantry;
+          saveState();
+          renderControls();
+          renderShoppingList();
+        });
+
+        // Kühlschrank Form
+        document.getElementById('fridgeForm').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const input = document.getElementById('fridgeInput');
+          const parts = input.value
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+          if (!parts.length) return;
+          parts.forEach((p) => {
+            if (!state.fridgeItems.some((x) => x.toLowerCase() === p.toLowerCase())) {
+              state.fridgeItems.push(p);
+            }
+          });
+          input.value = '';
+          saveState();
+          renderAll();
+          showBanner('🧊 Kühlschrank-Zutaten berücksichtigt und von der Einkaufsliste abgezogen.');
+        });
+
+        // Einkaufsliste Tools
+        document.getElementById('customShopForm').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const input = document.getElementById('customShopInput');
+          const val = input.value.trim();
+          if (!val) return;
+          state.customShopItems.push(val);
+          input.value = '';
+          saveState();
+          renderShoppingList();
+        });
+
+        document.getElementById('btnClearChecks').addEventListener('click', () => {
+          state.checkedItems = {};
+          saveState();
+          renderShoppingList();
+        });
+
+        document.getElementById('btnCopyList').addEventListener('click', () => {
+          const items = computeShoppingItems();
+          if (!items.length) {
+            showBanner('Die Einkaufsliste ist aktuell leer.');
+            return;
+          }
+          const lines = [`Einkaufsliste (${state.servings} Personen):`, ''];
+          AISLE_ORDER.forEach((aisle) => {
+            const sub = items.filter((i) => i.aisle === aisle);
+            if (!sub.length) return;
+            lines.push(`• ${aisle}:`);
+            sub.forEach((i) => {
+              const qty = i.amount > 0 ? `${formatAmount(i.amount)} ${i.unit} ` : '';
+              lines.push(`  - ${qty}${i.name}`);
+            });
+          });
+          const text = lines.join('\n');
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              () => showBanner('📋 Einkaufsliste in die Zwischenablage kopiert!'),
+              () => fallbackCopy(text)
+            );
+          } else {
+            fallbackCopy(text);
+          }
+        });
+
+        function fallbackCopy(text) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showBanner('📋 Einkaufsliste kopiert!');
+          } catch (e) {
+            showBanner('Kopieren im Browser blockiert.');
+          }
+          document.body.removeChild(ta);
+        }
+
+        // Detail Modal schliessen
+        document.getElementById('btnCloseDetail').addEventListener('click', () => {
+          document.getElementById('detailModal').classList.remove('open');
+        });
+        document.getElementById('detailModal').addEventListener('click', (ev) => {
+          if (ev.target === ev.currentTarget) ev.currentTarget.classList.remove('open');
+        });
+
+        // Einstellungen & Ideen Modal
+        document.getElementById('btnOpenModal').addEventListener('click', () => {
+          renderModalPrefs();
+          document.getElementById('prefsModal').classList.add('open');
+        });
+        document.getElementById('btnCloseModal').addEventListener('click', () => {
+          document.getElementById('prefsModal').classList.remove('open');
+        });
+        document.getElementById('prefsModal').addEventListener('click', (ev) => {
+          if (ev.target === ev.currentTarget) ev.currentTarget.classList.remove('open');
+        });
+
+        // Tabs im Modal
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('.tab-content').forEach((c) => c.classList.toggle('active', c.id === target));
+          });
+        });
+
+        // No-Go Form
+        document.getElementById('noGoForm').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const input = document.getElementById('noGoInput');
+          const parts = input.value
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+          if (!parts.length) return;
+          parts.forEach((p) => {
+            if (!state.noGoItems.some((x) => x.toLowerCase() === p.toLowerCase())) {
+              state.noGoItems.push(p);
+            }
+          });
+          input.value = '';
+          saveState();
+          renderModalPrefs();
+        });
+
+        document.getElementById('btnMarkWeekCooked').addEventListener('click', () => {
+          const now = Date.now();
+          Object.values(state.weekPlan).forEach((id) => {
+            if (id) state.lastUsed[id] = now;
+          });
+          state.cookedWeeksCount += 1;
+          saveState();
+          renderModalPrefs();
+          showBanner('📌 Aktuelle Woche gemerkt – nächste Pläne bevorzugen andere Gerichte.');
+        });
+
+        document.getElementById('btnResetHistory').addEventListener('click', () => {
+          state.lastUsed = {};
+          state.cookedWeeksCount = 0;
+          saveState();
+          renderModalPrefs();
+          showBanner('Verlauf zurückgesetzt.');
+        });
+
+        // Eigenes Rezept speichern
+        document.getElementById('customRecipeForm').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const title = document.getElementById('customTitle').value.trim();
+          if (!title) return;
+          const category = document.getElementById('customCategory').value;
+          const time = Math.max(5, Number(document.getElementById('customTime').value) || 25);
+          const cuisine = document.getElementById('customCuisine').value.trim() || 'Eigenes';
+          const description =
+            document.getElementById('customDesc').value.trim() || 'Eigenes Lieblingsrezept.';
+
+          const ingredients = document
+            .getElementById('customIngredients')
+            .value.split('\n')
+            .map((line) => line.trim())
+            .filter(Boolean)
+            .map((line) => {
+              const parts = line.split('|').map((p) => p.trim());
+              if (parts.length >= 3) {
+                return {
+                  amount: parseFloat(parts[0].replace(',', '.')) || 0,
+                  unit: parts[1] || '',
+                  name: parts[2],
+                  aisle: AISLE_ORDER.includes(parts[3]) ? parts[3] : 'Vorrat'
+                };
+              }
+              return { amount: 0, unit: '', name: line, aisle: 'Vorrat' };
+            });
+
+          const steps = document
+            .getElementById('customSteps')
+            .value.split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+          const newRecipe = {
+            id: `custom_${Date.now()}`,
+            title,
+            category,
+            cuisine,
+            group: title,
+            time,
+            description,
+            ingredients: ingredients.length ? ingredients : [{ name: title, amount: 1, unit: 'Port.', aisle: 'Vorrat' }],
+            steps: steps.length ? steps : ['Zutaten nach Wunsch vorbereiten und servieren.']
+          };
+
+          state.customRecipes.unshift(newRecipe);
+          state.favorites.push(newRecipe.id);
+          saveState();
+
+          ev.target.reset();
+          document.getElementById('customTime').value = '25';
+          document.getElementById('prefsModal').classList.remove('open');
+          showBanner(`✍️ „${newRecipe.title}“ gespeichert und als Favorit markiert!`);
+        });
+
+        // Kreativer Rezept-Generator
+        document.getElementById('btnRunGenerator').addEventListener('click', () => {
+          lastGeneratedRecipe = buildCreativeRecipe();
+          const out = document.getElementById('genOutput');
+          out.style.display = 'flex';
+          out.innerHTML = `
+            <strong style="font-size: 1rem;">${escapeHtml(lastGeneratedRecipe.title)}</strong>
+            <span style="font-size: 0.84rem; color: var(--text-secondary);">${escapeHtml(lastGeneratedRecipe.description)}</span>
+            <div class="badge-row">
+              <span class="badge ${getCategoryBadgeClass(lastGeneratedRecipe.category)}">${escapeHtml(lastGeneratedRecipe.category)}</span>
+              <span class="badge">⏱️ ${lastGeneratedRecipe.time} Min.</span>
+              <span class="badge">🧭 ${escapeHtml(lastGeneratedRecipe.cuisine)}</span>
+            </div>
+            <div style="font-size: 0.84rem;">
+              <strong>Zutaten (für 2 Personen):</strong> ${escapeHtml(
+                lastGeneratedRecipe.ingredients.map((i) => `${formatAmount(i.amount)} ${i.unit} ${i.name}`).join(', ')
+              )}
+            </div>
+          `;
+          document.getElementById('btnSaveGenRecipe').style.display = 'inline-flex';
+        });
+
+        document.getElementById('btnSaveGenRecipe').addEventListener('click', () => {
+          if (!lastGeneratedRecipe) return;
+          state.customRecipes.unshift(lastGeneratedRecipe);
+          state.favorites.push(lastGeneratedRecipe.id);
+          saveState();
+          document.getElementById('btnSaveGenRecipe').style.display = 'none';
+          document.getElementById('prefsModal').classList.remove('open');
+          showBanner(`🎉 „${lastGeneratedRecipe.title}“ zu euren Rezepten hinzugefügt!`);
+        });
+      }
+
+      /* INITIALISIERUNG */
+      bindEvents();
+      const hasExistingPlan = DAYS.some((d) => Boolean(state.weekPlan[d.key]));
+      if (!hasExistingPlan) {
+        generateWeekPlan();
+      } else {
+        renderAll();
+      }
+    })();
+  </script>
+</body>
+</html>
