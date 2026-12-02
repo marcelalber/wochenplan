@@ -1187,18 +1187,28 @@
       margin-top: 8px;
     }
 
-    .spinner-inline {
-      display: inline-block;
-      width: 14px;
-      height: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.4);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
+    .import-feedback {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      display: none;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .import-feedback.visible {
+      display: block;
+    }
+
+    .import-feedback.ok {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .import-feedback.err {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #f9b4ae;
     }
   </style>
 </head>
@@ -1219,7 +1229,7 @@
           </div>
         </div>
         <div class="primary-actions">
-          <button type="button" class="btn-secondary" id="btnOpenAiQuick">✨ KI-Rezept-Idee</button>
+          <button type="button" class="btn-secondary" id="btnOpenAiQuick">📋 KI-Prompt &amp; JSON-Import</button>
           <button type="button" class="btn-primary" id="btnGenerateWeek">🎲 Neuer Wochenplan</button>
         </div>
       </div>
@@ -1293,27 +1303,17 @@
             <div class="fridge-suggestions" id="fridgeSuggestions"></div>
           </div>
 
-          <!-- 3. KI-Einstellungen, Ideen & No-Gos sowie Sync & Backup -->
+          <!-- 3. KI-Prompt & JSON-Import · Ideen & No-Gos · Sync & Backup -->
           <div class="drawer-card">
             <div class="drawer-card-head">
-              <span>3. KI-Rezeptgenerator · Ideen &amp; No-Gos · Sync</span>
-              <span class="badge ai-tag" id="geminiKeyStatusBadge">KI: Kuratierter Modus</span>
+              <span>3. KI-Prompt &amp; JSON-Import · No-Gos · Sync</span>
+              <span class="badge ai-tag">Ohne API-Key</span>
             </div>
-            <form id="geminiKeyForm" style="display: flex; gap: 8px; align-items: center;">
-              <input
-                type="password"
-                class="text-input"
-                id="geminiApiKeyInput"
-                placeholder="Optional: Gemini API Key (AIza...) für Live-KI-Rezepte"
-                aria-label="Gemini API Key"
-              />
-              <button type="submit" class="btn-secondary" style="white-space: nowrap;">🔑 Speichern</button>
-            </form>
-            <div class="field-hint" style="margin-top: -4px;">
-              Wird nur lokal auf diesem Gerät (<code>localStorage</code>) gespeichert. Ohne Key nutzt die App kuratierte Kreativ-Rezepte.
-            </div>
+            <p style="margin: 0; font-size: 0.8rem; color: var(--text-secondary);">
+              Generiere einen massgeschneiderten KI-Prompt für deine externe KI und importiere das strukturierte Rezept-JSON direkt in die Datenbank.
+            </p>
             <div class="controls-row">
-              <button type="button" class="btn-secondary" id="btnOpenPrefs">✨ KI-Generator &amp; No-Gos</button>
+              <button type="button" class="btn-secondary" id="btnOpenPrefs">📋 KI-Prompt, JSON &amp; No-Gos</button>
               <button type="button" class="btn-secondary" id="btnOpenSync">☁️ Sync &amp; Backup</button>
             </div>
           </div>
@@ -1364,7 +1364,7 @@
       </aside>
     </main>
 
-    <!-- REZEPT-ÜBERSICHT (67 SAISONALE REZEPTE + EIGENE / KI-REZEPTE) -->
+    <!-- REZEPT-ÜBERSICHT (67 SAISONALE REZEPTE + EIGENE / IMPORTIERTE REZEPTE) -->
     <section class="catalog-panel" aria-label="Rezeptübersicht">
       <div class="catalog-toolbar">
         <div>
@@ -1380,7 +1380,7 @@
             style="width: 230px;"
             aria-label="Rezepte durchsuchen"
           />
-          <button type="button" class="toggle-pill" id="btnCatalogCustomOnly">✨ Eigene &amp; KI</button>
+          <button type="button" class="toggle-pill" id="btnCatalogCustomOnly">✨ Eigene &amp; Import</button>
           <button type="button" class="toggle-pill" id="btnCatalogSeasonOnly">🧭 Nur aktuelle Saison</button>
         </div>
       </div>
@@ -1413,39 +1413,39 @@
     </div>
   </div>
 
-  <!-- MODAL 2: KI-REZEPT-GENERATOR, NO-GOS & EIGENE REZEPTE -->
+  <!-- MODAL 2: KI-PROMPT & JSON-IMPORT, NO-GOS & EIGENE REZEPTE -->
   <div class="modal-backdrop" id="prefsModal" role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h2 id="prefsTitle">✨ KI-Rezept-Generator, No-Gos &amp; Eigene Rezepte</h2>
+          <h2 id="prefsTitle">📋 KI-Prompt &amp; JSON-Import · No-Gos · Eigene Rezepte</h2>
           <p style="margin: 3px 0 0; font-size: 0.84rem; color: var(--text-secondary);">
-            Generiere kulinarisch stimmige Rezepte für 2 Personen und speichere deine Favoriten dauerhaft in der Rezeptdatenbank.
+            Generiere einen strukturierten KI-Prompt ohne API-Key und importiere die JSON-Antwort direkt in eure Haushalts-Rezeptdatenbank.
           </p>
         </div>
         <button type="button" class="close-btn" id="btnClosePrefs" aria-label="Schliessen">×</button>
       </div>
 
       <div class="tabs-bar" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="tabAiGen">✨ KI-Rezept-Generator</button>
+        <button type="button" class="tab-btn active" data-tab="tabAiGen">📋 KI-Prompt &amp; JSON-Import</button>
         <button type="button" class="tab-btn" data-tab="tabPrefsHistory">🚫 No-Gos &amp; Verlauf</button>
         <button type="button" class="tab-btn" data-tab="tabCustomRecipe">✍️ Eigenes Rezept</button>
       </div>
 
-      <!-- TAB 1: KI-REZEPT-GENERATOR -->
+      <!-- TAB 1: KI-PROMPT GENERIEREN & KOPIEREN + JSON-IMPORT -->
       <div class="tab-content active" id="tabAiGen">
         <div class="detail-section">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
-            <h3 style="margin: 0;">Neues Rezept für 2 Personen entwerfen</h3>
-            <span class="badge ai-tag" id="modalAiModeBadge">Kuratierter Kreativ-Modus</span>
+            <h3 style="margin: 0;">1. KI-Prompt für 2 Personen generieren &amp; kopieren</h3>
+            <span class="badge ai-tag">Ohne API-Key · Strukturierter JSON-Output</span>
           </div>
           <p style="margin: 0 0 12px; font-size: 0.82rem; color: var(--text-secondary);">
-            Strikter Schutz aktiv: Keine Zutaten von Ziege/Geiss, Schaf oder Lamm (kein Feta, Pecorino, Halloumi aus Schaf/Ziege, Lamm etc.) und keine eurer No-Gos.
+            Der Prompt berücksichtigt automatisch die aktuelle Saison, „Was muss weg?“, eure No-Gos sowie das strikte Verbot von Geiss/Ziege, Schaf und Lamm (inkl. Schaf-/Ziegenkäse wie Feta, Pecorino, Chèvre oder Halloumi).
           </p>
 
           <div class="form-grid">
             <div>
-              <label class="field-label" for="aiModeSelect">Basis / Impuls für das Rezept</label>
+              <label class="field-label" for="aiModeSelect">Basis / Impuls für den Prompt</label>
               <select class="select-input" id="aiModeSelect">
                 <option value="season">🧭 Passend zur aktuellen Saison</option>
                 <option value="fridge">🧊 Zutaten aus „Was muss weg?“ verwerten</option>
@@ -1476,11 +1476,48 @@
           </div>
 
           <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center;">
-            <button type="button" class="btn-primary" id="btnRunAiGenerator">✨ Rezept generieren</button>
-            <span id="aiStatusHint" style="font-size: 0.79rem; color: var(--text-secondary);"></span>
+            <button type="button" class="btn-primary" id="btnGeneratePrompt">✨ Prompt aktualisieren</button>
+            <button type="button" class="btn-secondary" id="btnCopyPrompt">📋 Prompt kopieren</button>
+            <span id="promptStatusHint" style="font-size: 0.79rem; color: var(--text-secondary);"></span>
           </div>
 
-          <div class="gen-box" id="aiOutputBox" style="display: none; margin-top: 14px;"></div>
+          <div style="margin-top: 10px;">
+            <label class="field-label" for="generatedPromptTextarea">Generierter KI-Prompt (in ChatGPT / Gemini / Claude einfügen)</label>
+            <textarea
+              class="textarea-input"
+              id="generatedPromptTextarea"
+              rows="8"
+              readonly
+              aria-label="Generierter KI-Prompt"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <h3 style="margin: 0;">2. JSON-Import (Rezept-Antwort prüfen &amp; speichern)</h3>
+            <span class="badge">Validierung &amp; Ausschlussfilter aktiv</span>
+          </div>
+          <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
+            Füge das von deiner KI erzeugte JSON-Objekt (oder ein JSON-Array aus Rezepten) ein. Verbotene Zutaten (Geiss/Ziege, Schaf, Lamm sowie eingetragene No-Gos) werden automatisch erkannt und blockiert.
+          </p>
+
+          <label class="field-label" for="jsonImportTextarea">Rezept-JSON einfügen</label>
+          <textarea
+            class="textarea-input"
+            id="jsonImportTextarea"
+            rows="6"
+            placeholder='{"title":"Ofen-Pizza mit Pilzen & Kuhmilch-Mozzarella","category":"Vegetarisch","cuisine":"Mediterran","group":"pizza","seasons":["Herbst"],"time":25,"description":"Knusprige Ofen-Pizza für 2 Personen.","ingredients":[{"name":"Pizzateig","amount":1,"unit":"Rolle","aisle":"Kühlregal & Milchprodukte"},{"name":"Braune Champignons","amount":200,"unit":"g","aisle":"Gemüse & Kräuter"},{"name":"Mozzarella (Kuhmilch)","amount":150,"unit":"g","aisle":"Kühlregal & Milchprodukte"}],"steps":["Ofen auf 230 °C vorheizen.","Teig belegen und 12–14 Minuten backen."]}'
+          ></textarea>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+            <button type="button" class="btn-secondary" id="btnPreviewJson">🔍 JSON prüfen &amp; Vorschau anzeigen</button>
+            <button type="button" class="btn-primary" id="btnImportJsonToDb">💾 In Rezeptdatenbank speichern</button>
+            <button type="button" class="btn-secondary" id="btnImportJsonAndPlanMo">📅 Speichern &amp; auf Montag planen</button>
+          </div>
+
+          <div class="import-feedback" id="jsonImportFeedback" role="status" style="margin-top: 10px;"></div>
+          <div class="gen-box" id="jsonPreviewBox" style="display: none; margin-top: 12px;"></div>
         </div>
       </div>
 
@@ -1591,7 +1628,7 @@
         <div>
           <h2 id="syncTitle">☁️ Sync &amp; Backup (Haushalts-Raum)</h2>
           <p style="margin: 3px 0 0; font-size: 0.84rem; color: var(--text-secondary);">
-            Teile euren Wochenplan, eure gespeicherten KI-Rezepte und die Einkaufsliste über <code>?haushalt=...</code> mit Supabase REST API.
+            Teile euren Wochenplan, eure importierten Rezepte und die Einkaufsliste über <code>?haushalt=...</code> mit Supabase REST API.
           </p>
         </div>
         <button type="button" class="close-btn" id="btnCloseSync" aria-label="Schliessen">×</button>
@@ -1661,7 +1698,7 @@
       <div class="detail-section">
         <h3>JSON-Backup (Export &amp; Import)</h3>
         <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
-          Exportiert oder importiert Wochenplan, Favoriten, eigene/KI-Rezepte, No-Gos, Verlauf und Einkaufsliste als JSON.
+          Exportiert oder importiert Wochenplan, Favoriten, eigene/importierte Rezepte, No-Gos, Verlauf und Einkaufsliste als JSON.
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
           <button type="button" class="btn-secondary" id="btnExportJson">⬇️ JSON exportieren</button>
@@ -3225,138 +3262,6 @@
         }
       ];
 
-      // Kuratierte, kulinarisch durchdachte Rezepte für den Offline-/Ohne-Key-Modus des KI-Generators
-      const CURATED_AI_TEMPLATES = [
-        {
-          title: 'Knusprige Ofen-Pizza mit Burrata, Kirschtomaten & Basilikum-Pesto',
-          category: 'Vegetarisch',
-          cuisine: 'Mediterran',
-          group: 'pizza',
-          seasons: ['Sommer', 'Frühling', 'Ganzjährig'],
-          time: 25,
-          description: 'Goldbraun gebackener Pizzaboden mit fruchtiger Tomatensauce, nach dem Backen gekrönt mit cremiger Kuhmilch-Burrata, Kirschtomaten und Basilikumöl.',
-          ingredients: [
-            { name: 'Cherrytomaten', amount: 180, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Frisches Basilikum', amount: 1, unit: 'Topf', aisle: 'Gemüse & Kräuter' },
-            { name: 'Frischer Pizzateig (ausgewallt)', amount: 1, unit: 'Rolle', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Burrata (Kuhmilch)', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Passierte Tomaten', amount: 160, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
-          ],
-          steps: [
-            'Backofen auf 230 °C vorheizen. Pizzateig auf Backpapier auslegen, mit gewürzten passierten Tomaten bestreichen und 12 Minuten knusprig backen.',
-            'Halbierte Cherrytomaten, gezupfte Burrata und frisches Basilikum auf der heissen Pizza verteilen und mit Olivenöl beträufeln.'
-          ]
-        },
-        {
-          title: 'Kürbis-Kichererbsen-Shakshuka mit Spinat & Kuhmilch-Mozzarella',
-          category: 'Vegetarisch',
-          cuisine: 'Orientalisch',
-          group: 'curry-stew',
-          seasons: ['Herbst', 'Winter'],
-          time: 28,
-          description: 'Würzig geschmorter Hokkaido-Kürbis in Tomaten-Kreuzkümmel-Sauce mit Kichererbsen, Babyspinat, Eiern und geschmolzenem Mozzarella.',
-          ingredients: [
-            { name: 'Hokkaido-Kürbis', amount: 260, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Babyspinat', amount: 100, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Eier', amount: 4, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Mozzarella (Kuhmilch)', amount: 100, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Kichererbsen', amount: 180, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Gehackte Tomaten', amount: 350, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
-          ],
-          steps: [
-            'Kürbis klein würfeln und in Olivenöl mit Kreuzkümmel 5 Minuten anbraten.',
-            'Tomaten und Kichererbsen zugeben, 10 Minuten köcheln, Spinat unterheben, Eier einschlagen und mit Mozzarella zugedeckt 6 Minuten stocken lassen.'
-          ]
-        },
-        {
-          title: 'Grüner Spargel-Flammkuchen mit Ricotta, Zitrone & Pinienkernen',
-          category: 'Vegetarisch',
-          cuisine: 'Alpin',
-          group: 'pizza',
-          seasons: ['Frühling'],
-          time: 22,
-          description: 'Knuspriger Flammkuchen mit Zitronen-Ricotta, feinen Spargelstangen, Frühlingszwiebeln und gerösteten Pinienkernen.',
-          ingredients: [
-            { name: 'Grüner Spargel', amount: 240, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Bio-Zitrone', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Flammkuchenteig', amount: 1, unit: 'Rolle', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Ricotta', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Pinienkerne', amount: 25, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Olivenöl & Pfeffer', amount: 1, unit: 'EL', aisle: 'Gewürze & Öle' }
-          ],
-          steps: [
-            'Ricotta mit Zitronenabrieb, Salz und Pfeffer glatt rühren und auf den Flammkuchenteig streichen.',
-            'Grünen Spargel längs halbieren, mit Frühlingszwiebeln und Pinienkernen auflegen und bei 220 °C ca. 14 Minuten knusprig backen.'
-          ]
-        },
-        {
-          title: 'Gnocchi-Brokkoli-Gratin mit Mascarpone-Zitronen-Sauce & Parmesan',
-          category: 'Vegetarisch',
-          cuisine: 'Mediterran',
-          group: 'pasta',
-          seasons: ['Winter', 'Herbst', 'Ganzjährig'],
-          time: 25,
-          description: 'Zarte Gnocchi und knackiger Brokkoli in einer leichten Zitronen-Mascarpone-Brühe, goldbraun mit Parmesan überbacken.',
-          ingredients: [
-            { name: 'Brokkoli', amount: 280, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Bio-Zitrone', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Gnocchi (Kühlregal)', amount: 400, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Mascarpone (Kuhmilch)', amount: 100, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Parmesan', amount: 45, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Olivenöl & Muskat', amount: 1, unit: 'EL', aisle: 'Gewürze & Öle' }
-          ],
-          steps: [
-            'Brokkoliröschen 3 Minuten in Salzwasser blanchieren und mit den Gnocchi in eine Auflaufform geben.',
-            'Mascarpone mit 120 ml Gemüsebrühe, Zitronensaft und Muskat glatt rühren, darüber giessen, mit Parmesan bestreuen und bei 200 °C 15 Minuten backen.'
-          ]
-        },
-        {
-          title: 'Cremiges Zitronen-Erbsen-Orzo mit Babyspinat & Pinienkernen',
-          category: 'Vegan',
-          cuisine: 'Mediterran',
-          group: 'pasta',
-          seasons: ['Frühling', 'Sommer', 'Ganzjährig'],
-          time: 22,
-          description: 'One-Pot-Kritharaki-Nudeln mit süssen Erbsen, jungem Spinat, Zitronenschale und gerösteten Pinienkernen.',
-          ingredients: [
-            { name: 'Babyspinat', amount: 120, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Erbsen (TK)', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Orzo / Kritharaki-Nudeln', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Pinienkerne', amount: 30, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Olivenöl & Pfeffer', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
-          ],
-          steps: [
-            'Orzo-Nudeln in Olivenöl kurz anschwitzen, mit 500 ml Gemüsebrühe ablöschen und 10 Minuten sanft köcheln.',
-            'Erbsen und Spinat in den letzten 3 Minuten unterheben und mit Zitronenabrieb, Zitronensaft und gerösteten Pinienkernen servieren.'
-          ]
-        },
-        {
-          title: 'Geröstete Süsskartoffel-Kichererbsen-Pfanne mit Tahini-Joghurt',
-          category: 'Vegetarisch',
-          cuisine: 'Orientalisch',
-          group: 'legumes',
-          seasons: ['Herbst', 'Winter', 'Ganzjährig'],
-          time: 28,
-          description: 'Goldbraun gebratene Süsskartoffelwürfel und knusprige Kichererbsen auf Rucola mit cremigem Kuhmilch-Tahini-Joghurt.',
-          ingredients: [
-            { name: 'Süsskartoffeln', amount: 340, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Rucola', amount: 70, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Naturjoghurt (Kuhmilch)', amount: 140, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Tahini', amount: 1.5, unit: 'EL', aisle: 'Vorrat & Trockenware' },
-            { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
-          ],
-          steps: [
-            'Süsskartoffelwürfel und abgetropfte Kichererbsen mit Olivenöl und Kreuzkümmel bei 200 °C ca. 20 Minuten knusprig rösten.',
-            'Naturjoghurt mit Tahini, Zitronensaft und Salz glatt rühren und alles auf frischem Rucola anrichten.'
-          ]
-        }
-      ];
-
       // Gestochen scharfe, rezeptspezifische SVG-Thumbnails (inkl. Pizza, Suppe, Topf, Pasta, Getreide, Pfanne, Bowl)
       function getRecipeSvgThumbnail(recipe) {
         const rec = recipe || {};
@@ -3542,7 +3447,6 @@
       // Speicher mit localStorage + In-Memory-Fallback
       const STATE_KEY = 'wochenplan_2p_state_v2';
       const SYNC_CFG_KEY = 'wochenplan_2p_sync_cfg_v2';
-      const GEMINI_KEY_STORAGE = 'topf_zufall_gemini_api_key_v1';
       let memoryFallback = {};
 
       function readItem(key) {
@@ -3566,15 +3470,6 @@
         } catch (err) {
           // Sandbox blockiert ggf. localStorage
         }
-      }
-
-      function getSavedGeminiKey() {
-        const val = readItem(GEMINI_KEY_STORAGE);
-        return typeof val === 'string' ? val.trim() : '';
-      }
-
-      function setSavedGeminiKey(key) {
-        writeItem(GEMINI_KEY_STORAGE, String(key || '').trim());
       }
 
       function generateRandomRoomCode() {
@@ -3689,8 +3584,7 @@
         };
       })();
 
-      let lastGeneratedAiRecipe = null;
-      let curatedAiCursor = 0;
+      let parsedJsonCandidates = [];
       let syncStateView = {
         mode: 'local',
         message: 'Lokal (Offline-Modus)'
@@ -4198,22 +4092,6 @@
 
         document.getElementById('servingsValue').textContent = String(state.servings);
 
-        const geminiKey = getSavedGeminiKey();
-        const keyInput = document.getElementById('geminiApiKeyInput');
-        if (keyInput && document.activeElement !== keyInput) {
-          keyInput.value = geminiKey;
-        }
-        const keyBadge = document.getElementById('geminiKeyStatusBadge');
-        if (keyBadge) {
-          keyBadge.textContent = geminiKey ? '✨ Gemini KI aktiv' : 'KI: Kuratierter Modus';
-        }
-        const modalAiBadge = document.getElementById('modalAiModeBadge');
-        if (modalAiBadge) {
-          modalAiBadge.textContent = geminiKey
-            ? '✨ Live-Modus: Gemini 2.5 Flash aktiv'
-            : 'Offline / Ohne Key: Kuratierter Kreativ-Modus';
-        }
-
         const currentSeason = getCurrentSeason();
         const seasonBadge = document.getElementById('currentSeasonBadge');
         if (seasonBadge) {
@@ -4250,7 +4128,6 @@
           getDietLabel(state.dietMode),
           activeSeasonDisplay
         ];
-        if (geminiKey) tags.push('✨ Gemini KI');
         if (state.max30Weekday) tags.push('⏱️ ≤30 Min.');
         if (state.onlyFavorites) tags.push('❤️ Favoriten');
         if (state.fridgeItems.length) tags.push(`🧊 ${state.fridgeItems.length} Reste`);
@@ -4394,7 +4271,7 @@
               if (isUserOrAiRecipe(recipe)) {
                 const customBadge = document.createElement('span');
                 customBadge.className = 'badge ai-tag';
-                customBadge.textContent = recipe.isAi ? '✨ KI-Rezept' : '✍️ Eigenes';
+                customBadge.textContent = recipe.isAi ? '📥 Importiert' : '✍️ Eigenes';
                 badges.appendChild(customBadge);
               }
 
@@ -4658,7 +4535,7 @@
         });
 
         document.getElementById('catalogCountLabel').textContent =
-          `${filtered.length} von ${all.length} Rezepten sichtbar (${state.customRecipes.length} eigene/KI) · Saison: ${getSeasonIcon(currentSeason)} ${currentSeason} · Ohne Geiss, Schaf oder Lamm`;
+          `${filtered.length} von ${all.length} Rezepten sichtbar (${state.customRecipes.length} eigene/Import) · Saison: ${getSeasonIcon(currentSeason)} ${currentSeason} · Ohne Geiss, Schaf oder Lamm`;
 
         grid.innerHTML = '';
         filtered.forEach((rec) => {
@@ -4667,7 +4544,7 @@
           const isFav = state.favorites.includes(rec.id);
           const userOwned = isUserOrAiRecipe(rec);
           const originBadge = userOwned
-            ? `<span class="badge ai-tag" style="margin-top:4px;">${rec.isAi ? '✨ KI-Rezept' : '✍️ Eigenes'}</span>`
+            ? `<span class="badge ai-tag" style="margin-top:4px;">${rec.isAi ? '📥 Importiert' : '✍️ Eigenes'}</span>`
             : '';
 
           card.innerHTML = `
@@ -4745,7 +4622,7 @@
           <span class="badge">⏱️ ${escapeHtml(recipe.time)} Min.</span>
           <span class="badge season">${escapeHtml(formatSeasonLabel(recipe.seasons))}</span>
           <span class="badge">🧭 ${escapeHtml(recipe.cuisine)}</span>
-          ${isUserOrAiRecipe(recipe) ? `<span class="badge ai-tag">${recipe.isAi ? '✨ KI-Rezept' : '✍️ Eigenes'}</span>` : ''}
+          ${isUserOrAiRecipe(recipe) ? `<span class="badge ai-tag">${recipe.isAi ? '📥 Importiert' : '✍️ Eigenes'}</span>` : ''}
         `;
 
         const ingList = document.getElementById('detailIngredients');
@@ -4769,28 +4646,164 @@
         document.getElementById('detailModal').classList.add('open');
       }
 
-      /* KI-REZEPT-GENERATOR (GEMINI REST API + KURATIERTER OFFLINE/OHNE-KEY FALLBACK) */
-      function sanitizeAiRecipeObject(raw, fallbackSeason, sourceLabel) {
-        const title = String(raw.title || 'Kreatives Saison-Gericht').trim();
+      /* KI-PROMPT GENERIERUNG & KOPIEREN + JSON-IMPORT */
+      function buildStructuredAiPrompt() {
+        const currentSeason = getCurrentSeason();
+        const mode = document.getElementById('aiModeSelect').value;
+        const desiredCat = document.getElementById('aiCategorySelect').value;
+        const promptText = document.getElementById('aiPromptInput').value.trim();
+
+        const targetCategory = desiredCat !== 'auto'
+          ? desiredCat
+          : state.dietMode === 'veg'
+            ? 'Vegetarisch oder Vegan'
+            : 'Vegetarisch, Vegan, Fisch oder Fleisch (strikt ohne Lamm/Schaf/Ziege)';
+
+        const lines = [
+          'Erstelle ein kulinarisch stimmiges, alltagstaugliches Rezept auf Deutsch für einen 2-Personen-Haushalt.',
+          `Aktuelle Saison: ${currentSeason}.`,
+          `Gewünschte Kategorie: ${targetCategory}.`
+        ];
+
+        if (mode === 'season') {
+          lines.push(`Schwerpunkt: Saisonales Gericht passend zu ${currentSeason}.`);
+        } else if (mode === 'fridge') {
+          if (state.fridgeItems.length) {
+            lines.push(`Schwerpunkt ("Was muss weg?"): Verwende wenn möglich diese vorhandenen Zutaten: ${state.fridgeItems.join(', ')}.`);
+          } else {
+            lines.push('Schwerpunkt: Alltagstaugliches Vorrats- und Gemüsegericht.');
+          }
+        } else if (mode === 'prompt' && promptText) {
+          lines.push(`Spezieller Wunsch / Zutaten: ${promptText}.`);
+        } else if (promptText) {
+          lines.push(`Zusätzlicher Hinweis: ${promptText}.`);
+        }
+
+        lines.push(
+          'STRIKTES AUSSCHLUSSKRITERIUM: Verwende KEIN Geiss-/Ziegenfleisch, KEIN Schaf-/Lammfleisch und KEINE Milchprodukte von Ziege oder Schaf (kein Feta, Pecorino, Chèvre, Halloumi aus Schaf-/Ziegenmilch). Nutze bei Bedarf Kuhmilchprodukte (z. B. Mozzarella, Burrata, Ricotta, Parmesan, Gruyère, Hüttenkäse) oder pflanzliche Zutaten.'
+        );
+
+        if (state.noGoItems.length) {
+          lines.push(`ZUSÄTZLICHE NO-GOS (strikt vermeiden): ${state.noGoItems.join(', ')}.`);
+        }
+
+        lines.push(
+          'Antworte ausschliesslich mit einem gültigen JSON-Objekt (ohne Markdown-Codeblöcke oder Zusatztext) exakt in diesem Schema:',
+          JSON.stringify({
+            title: 'Aussagekräftiger Rezepttitel',
+            category: 'Vegetarisch',
+            cuisine: 'Mediterran',
+            group: 'pasta',
+            seasons: [currentSeason],
+            time: 25,
+            description: 'Kurze, appetitliche Beschreibung für 2 Personen.',
+            ingredients: [
+              { name: 'Zutatname', amount: 200, unit: 'g', aisle: 'Gemüse & Kräuter' }
+            ],
+            steps: [
+              'Schritt 1 der Zubereitung.',
+              'Schritt 2 der Zubereitung.'
+            ]
+          }, null, 2),
+          'Erlaubte Werte für "aisle": "Gemüse & Kräuter", "Kühlregal & Milchprodukte", "Vorrat & Trockenware", "Gewürze & Öle", "Sonstiges".'
+        );
+
+        return lines.join('\n');
+      }
+
+      function refreshGeneratedPromptBox() {
+        const ta = document.getElementById('generatedPromptTextarea');
+        const hint = document.getElementById('promptStatusHint');
+        if (!ta) return;
+        ta.value = buildStructuredAiPrompt();
+        if (hint) {
+          hint.textContent = `Saison: ${getCurrentSeason()} · ${state.fridgeItems.length} Reste · ${state.noGoItems.length} No-Gos`;
+        }
+      }
+
+      function copyGeneratedPrompt() {
+        const text = buildStructuredAiPrompt();
+        const ta = document.getElementById('generatedPromptTextarea');
+        if (ta) ta.value = text;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showBanner('📋 KI-Prompt in die Zwischenablage kopiert!'),
+            () => fallbackCopyText(text, '📋 KI-Prompt in die Zwischenablage kopiert!')
+          );
+        } else {
+          fallbackCopyText(text, '📋 KI-Prompt in die Zwischenablage kopiert!');
+        }
+      }
+
+      function fallbackCopyText(text, successMessage) {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand('copy');
+          showBanner(successMessage);
+        } catch (err) {
+          showBanner('Kopieren nicht möglich – bitte Text manuell kopieren.');
+        }
+        document.body.removeChild(helper);
+      }
+
+      function setJsonFeedback(msg, isError) {
+        const el = document.getElementById('jsonImportFeedback');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = `import-feedback visible ${isError ? 'err' : 'ok'}`;
+      }
+
+      function sanitizeImportedRecipeObject(raw, fallbackSeason) {
+        if (!raw || typeof raw !== 'object') {
+          return { error: 'Eintrag ist kein gültiges JSON-Objekt.' };
+        }
+        const title = String(raw.title || '').trim();
+        if (!title) {
+          return { error: 'Ein Rezept benötigt ein nicht-leeres Feld "title".' };
+        }
+
         const validCategories = ['Vegan', 'Vegetarisch', 'Fisch', 'Fleisch'];
         const category = validCategories.includes(raw.category) ? raw.category : 'Vegetarisch';
-        const cuisine = String(raw.cuisine || 'Mediterran').trim();
-        const time = Math.min(90, Math.max(10, Number(raw.time) || 25));
-        const description = String(raw.description || 'Kulinarisch abgestimmtes Gericht für 2 Personen.').trim();
+        const cuisine = String(raw.cuisine || 'Eigenes Rezept').trim();
+        const time = Math.min(180, Math.max(5, Number(raw.time) || 25));
+        const description = String(raw.description || 'Importiertes Rezept für 2 Personen.').trim();
         const validSeasons = ['Frühling', 'Sommer', 'Herbst', 'Winter', 'Ganzjährig'];
         const seasons = Array.isArray(raw.seasons) && raw.seasons.length
           ? raw.seasons.filter((s) => validSeasons.includes(s))
           : [fallbackSeason];
         if (!seasons.length) seasons.push(fallbackSeason);
 
-        const ingredients = (Array.isArray(raw.ingredients) ? raw.ingredients : [])
-          .map((ing) => ({
-            name: String(ing.name || '').trim(),
-            amount: Number(ing.amount) || 0,
-            unit: String(ing.unit || '').trim(),
-            aisle: AISLES.includes(ing.aisle) ? ing.aisle : 'Vorrat & Trockenware'
-          }))
-          .filter((ing) => ing.name && !containsForbiddenAnimalOrigin(ing.name));
+        const rawIngredients = Array.isArray(raw.ingredients) ? raw.ingredients : [];
+        const ingredients = [];
+        for (let i = 0; i < rawIngredients.length; i += 1) {
+          const entry = rawIngredients[i];
+          if (typeof entry === 'string') {
+            const name = entry.trim();
+            if (!name) continue;
+            if (containsForbiddenAnimalOrigin(name)) {
+              return { error: `Verbotene Zutat (Geiss/Schaf/Lamm) erkannt: „${name}“.` };
+            }
+            ingredients.push({ name, amount: 0, unit: '', aisle: 'Vorrat & Trockenware' });
+          } else if (entry && typeof entry === 'object') {
+            const name = String(entry.name || '').trim();
+            if (!name) continue;
+            if (containsForbiddenAnimalOrigin(name)) {
+              return { error: `Verbotene Zutat (Geiss/Schaf/Lamm) erkannt: „${name}“.` };
+            }
+            ingredients.push({
+              name,
+              amount: Number(entry.amount) || 0,
+              unit: String(entry.unit || '').trim(),
+              aisle: AISLES.includes(entry.aisle) ? entry.aisle : 'Vorrat & Trockenware'
+            });
+          }
+        }
 
         const steps = (Array.isArray(raw.steps) ? raw.steps : [])
           .map((s) => String(s || '').trim())
@@ -4798,10 +4811,10 @@
 
         const groupGuess = title.toLowerCase().includes('pizza') || title.toLowerCase().includes('flammkuchen')
           ? 'pizza'
-          : String(raw.group || 'ai-dish').trim();
+          : String(raw.group || 'imported-dish').trim();
 
-        return {
-          id: `ai_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        const recipe = {
+          id: `ai_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
           title,
           category,
           cuisine,
@@ -4810,250 +4823,151 @@
           time,
           description,
           ingredients: ingredients.length ? ingredients : [{ name: title, amount: 2, unit: 'Port.', aisle: 'Vorrat & Trockenware' }],
-          steps: steps.length ? steps : ['Zutaten vorbereiten, aromatisch garen und frisch servieren.'],
+          steps: steps.length ? steps : ['Zutaten vorbereiten, garen und frisch servieren.'],
           isAi: true,
-          aiSource: sourceLabel
+          aiSource: 'JSON-Import'
         };
-      }
 
-      function generateCuratedFallbackRecipe(mode, desiredCat, promptText) {
-        const currentSeason = getCurrentSeason();
-        const promptLower = promptText.toLowerCase();
-
-        let candidates = CURATED_AI_TEMPLATES.filter((tpl) => {
-          if (hasNoGoIngredient(tpl)) return false;
-          if (desiredCat !== 'auto' && tpl.category !== desiredCat) return false;
-          if (desiredCat === 'auto' && state.dietMode === 'veg' && isAnimal(tpl.category)) return false;
-          return true;
-        });
-
-        if (!candidates.length) {
-          candidates = CURATED_AI_TEMPLATES.filter((tpl) => !hasNoGoIngredient(tpl));
+        if (hasNoGoIngredient(recipe)) {
+          return { error: `Rezept „${title}“ verstösst gegen das Geiss-/Schaf-/Lamm-Verbot oder ein No-Go.` };
         }
 
-        // Nach Wunsch-Prompt, Kühlschrankresten oder Saison priorisieren
-        const scored = candidates.map((tpl, idx) => {
-          let score = 10;
-          const hay = `${tpl.title} ${tpl.description} ${tpl.ingredients.map((i) => i.name).join(' ')}`.toLowerCase();
-          if (promptLower && promptLower.split(/\s+/).some((w) => w.length > 3 && hay.includes(w))) {
-            score += 30;
-          }
-          if (mode === 'fridge' && state.fridgeItems.length) {
-            const hits = getFridgeMatches(tpl);
-            score += hits.length * 25;
-          }
-          if (mode === 'season' && Array.isArray(tpl.seasons) && tpl.seasons.includes(currentSeason)) {
-            score += 20;
-          }
-          return { tpl, score, idx };
-        });
-
-        scored.sort((a, b) => b.score - a.score);
-        const topPool = scored.slice(0, Math.min(3, scored.length));
-        const picked = topPool[curatedAiCursor % topPool.length].tpl;
-        curatedAiCursor += 1;
-
-        return sanitizeAiRecipeObject(picked, currentSeason, 'Kuratierter Kreativ-Modus');
+        return { recipe };
       }
 
-      async function generateAiRecipeWithGemini(apiKey, mode, desiredCat, promptText) {
-        const currentSeason = getCurrentSeason();
-        const targetCategory = desiredCat !== 'auto'
-          ? desiredCat
-          : state.dietMode === 'veg'
-            ? 'Vegetarisch oder Vegan'
-            : 'Vegetarisch, Vegan, Fisch oder Fleisch (ohne Lamm/Schaf/Ziege)';
+      function parseAndValidateJsonInput() {
+        const textarea = document.getElementById('jsonImportTextarea');
+        const rawText = String((textarea && textarea.value) || '').trim();
+        parsedJsonCandidates = [];
+        renderJsonPreviewBox([]);
 
-        const contextParts = [
-          `Aktuelle Jahreszeit in Mitteleuropa/Schweiz: ${currentSeason}.`,
-          `Gewünschte Kategorie: ${targetCategory}.`,
-          'Portionsgrösse: exakt für 2 Personen.'
-        ];
+        if (!rawText) {
+          setJsonFeedback('Bitte zuerst ein gültiges Rezept-JSON einfügen.', true);
+          return [];
+        }
 
-        if (mode === 'season') {
-          contextParts.push(`Fokus: Saisonales Gericht passend zum ${currentSeason}.`);
-        } else if (mode === 'fridge') {
-          if (state.fridgeItems.length) {
-            contextParts.push(`Vorhandene Zutaten aus dem Kühlschrank ("Was muss weg?"), die sinnvoll eingebaut werden sollen: ${state.fridgeItems.join(', ')}.`);
+        // Optionale Markdown-Codeblöcke (```json ... ```) sauber entfernen
+        const cleanedText = rawText
+          .replace(/^```(?:json)?\s*/i, '')
+          .replace(/\s*```$/i, '')
+          .trim();
+
+        let parsed;
+        try {
+          parsed = JSON.parse(cleanedText);
+        } catch (err) {
+          setJsonFeedback(`Ungültiges JSON: ${err.message}`, true);
+          return [];
+        }
+
+        const list = Array.isArray(parsed) ? parsed : [parsed];
+        if (!list.length) {
+          setJsonFeedback('Das JSON enthält keine Rezepte.', true);
+          return [];
+        }
+
+        const fallbackSeason = getCurrentSeason();
+        const accepted = [];
+        const rejected = [];
+
+        list.forEach((item, idx) => {
+          const res = sanitizeImportedRecipeObject(item, fallbackSeason);
+          if (res.error) {
+            rejected.push(`#${idx + 1}: ${res.error}`);
           } else {
-            contextParts.push('Fokus: Alltagstaugliches Vorrats- und Gemüsegericht.');
+            accepted.push(res.recipe);
           }
-        } else if (mode === 'prompt' && promptText) {
-          contextParts.push(`Spezieller Benutzerwunsch / Zutatenfokus: ${promptText}.`);
-        } else if (promptText) {
-          contextParts.push(`Zusätzlicher Hinweis des Nutzers: ${promptText}.`);
-        }
-
-        if (state.noGoItems.length) {
-          contextParts.push(`ZUSÄTZLICHE NO-GO-ZUTATEN (strikt vermeiden): ${state.noGoItems.join(', ')}.`);
-        }
-
-        const systemInstruction = [
-          'Du bist ein erstklassiger Schweizer/Europäischer Koch-Assistent für einen 2-Personen-Haushalt.',
-          'Erstelle ein einziges, kulinarisch harmonisches, realistisches und alltagstaugliches Rezept auf Deutsch.',
-          'ABSOLUTES VERBOT: Verwende NIEMALS Zutaten von Ziege/Geiss, Schaf oder Lamm (kein Lammfleisch, kein Schafskäse, kein Feta, kein Ziegenkäse, kein Pecorino, kein Roquefort, kein Halloumi aus Schaf-/Ziegenmilch). Verwende stattdessen bei Bedarf Kuhmilchprodukte (z. B. Mozzarella, Burrata, Ricotta, Parmesan, Gruyère, Hüttenkäse, Mascarpone) oder pflanzliche Zutaten.',
-          'Ordne jede Zutat exakt einer der folgenden Supermarkt-Kategorien (aisle) zu: "Gemüse & Kräuter", "Kühlregal & Milchprodukte", "Vorrat & Trockenware", "Gewürze & Öle", "Sonstiges".'
-        ].join(' ');
-
-        const payload = {
-          contents: [{
-            role: 'user',
-            parts: [{ text: contextParts.join('\n') }]
-          }],
-          systemInstruction: {
-            parts: [{ text: systemInstruction }]
-          },
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: 'OBJECT',
-              properties: {
-                title: { type: 'STRING' },
-                category: { type: 'STRING', enum: ['Vegan', 'Vegetarisch', 'Fisch', 'Fleisch'] },
-                cuisine: { type: 'STRING' },
-                group: { type: 'STRING' },
-                seasons: {
-                  type: 'ARRAY',
-                  items: { type: 'STRING', enum: ['Frühling', 'Sommer', 'Herbst', 'Winter', 'Ganzjährig'] }
-                },
-                time: { type: 'INTEGER' },
-                description: { type: 'STRING' },
-                ingredients: {
-                  type: 'ARRAY',
-                  items: {
-                    type: 'OBJECT',
-                    properties: {
-                      name: { type: 'STRING' },
-                      amount: { type: 'NUMBER' },
-                      unit: { type: 'STRING' },
-                      aisle: {
-                        type: 'STRING',
-                        enum: [
-                          'Gemüse & Kräuter',
-                          'Kühlregal & Milchprodukte',
-                          'Vorrat & Trockenware',
-                          'Gewürze & Öle',
-                          'Sonstiges'
-                        ]
-                      }
-                    },
-                    required: ['name', 'amount', 'unit', 'aisle']
-                  }
-                },
-                steps: {
-                  type: 'ARRAY',
-                  items: { type: 'STRING' }
-                }
-              },
-              required: ['title', 'category', 'cuisine', 'seasons', 'time', 'description', 'ingredients', 'steps']
-            }
-          }
-        };
-
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
         });
 
-        if (!res.ok) {
-          const errText = await res.text().catch(() => '');
-          throw new Error(`Gemini API HTTP ${res.status}${errText ? `: ${errText.slice(0, 120)}` : ''}`);
+        parsedJsonCandidates = accepted;
+        renderJsonPreviewBox(accepted);
+
+        if (rejected.length && !accepted.length) {
+          setJsonFeedback(`Import blockiert – ${rejected.join(' | ')}`, true);
+          return [];
         }
 
-        const data = await res.json();
-        const jsonStr = data && data.candidates && data.candidates[0] && data.candidates[0].content &&
-          data.candidates[0].content.parts && data.candidates[0].content.parts[0] &&
-          data.candidates[0].content.parts[0].text;
-
-        if (!jsonStr) {
-          throw new Error('Leere Antwort von Gemini erhalten.');
+        if (rejected.length && accepted.length) {
+          setJsonFeedback(
+            `${accepted.length} Rezept(e) gültig; ${rejected.length} Eintrag/Einträge abgelehnt (${rejected.join(' | ')}).`,
+            true
+          );
+          return accepted;
         }
 
-        const parsed = JSON.parse(jsonStr);
-        const sanitized = sanitizeAiRecipeObject(parsed, currentSeason, 'Gemini 2.5 Flash');
-
-        if (hasNoGoIngredient(sanitized)) {
-          throw new Error('Generiertes Rezept enthielt eine ausgeschlossene Zutat.');
-        }
-
-        return sanitized;
+        setJsonFeedback(
+          `✓ ${accepted.length} gültige(s) Rezept(e) geprüft – frei von Geiss, Schaf, Lamm und No-Gos.`,
+          false
+        );
+        return accepted;
       }
 
-      function renderAiPreviewBox(recipe) {
-        const box = document.getElementById('aiOutputBox');
-        if (!recipe) {
+      function renderJsonPreviewBox(recipes) {
+        const box = document.getElementById('jsonPreviewBox');
+        if (!box) return;
+        if (!Array.isArray(recipes) || !recipes.length) {
           box.style.display = 'none';
+          box.innerHTML = '';
           return;
         }
+
         box.style.display = 'flex';
-        box.innerHTML = `
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div class="recipe-thumb recipe-thumb-sm">${getRecipeSvgThumbnail(recipe)}</div>
-            <div style="min-width:0;">
-              <strong style="font-size: 1rem; display:block;">${escapeHtml(recipe.title)}</strong>
-              <span style="font-size: 0.76rem; color: var(--text-secondary);">Quelle: ${escapeHtml(recipe.aiSource || 'KI')}</span>
+        box.innerHTML = recipes.map((rec) => `
+          <div style="background: rgba(255,255,255,0.82); border: 1px solid var(--primary-border); border-radius: 10px; padding: 10px 12px; display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="recipe-thumb recipe-thumb-sm">${getRecipeSvgThumbnail(rec)}</div>
+              <div style="min-width:0;">
+                <strong style="font-size:0.95rem; display:block;">${escapeHtml(rec.title)}</strong>
+                <span style="font-size:0.76rem; color:var(--text-secondary);">${escapeHtml(rec.category)} · ${escapeHtml(rec.time)} Min. · ${escapeHtml(formatSeasonLabel(rec.seasons))}</span>
+              </div>
+            </div>
+            <div style="font-size:0.82rem; color:var(--text-secondary);">${escapeHtml(rec.description)}</div>
+            <div style="font-size:0.8rem;">
+              <strong>Zutaten:</strong> ${(rec.ingredients || []).map((i) => `${i.amount ? `${escapeHtml(formatAmount(i.amount))}${i.unit ? ` ${escapeHtml(i.unit)}` : ''} ` : ''}${escapeHtml(i.name)}`).join(' · ')}
             </div>
           </div>
-          <span style="font-size: 0.85rem; color: var(--text-secondary);">${escapeHtml(recipe.description)}</span>
-          <div class="badge-row">
-            <span class="badge ${getCategoryBadgeClass(recipe.category)}">${escapeHtml(recipe.category)}</span>
-            <span class="badge">⏱️ ${escapeHtml(recipe.time)} Min.</span>
-            <span class="badge season">${escapeHtml(formatSeasonLabel(recipe.seasons))}</span>
-            <span class="badge ai-tag">✨ Für 2 Personen</span>
-          </div>
-          <div style="font-size: 0.83rem; background: rgba(255,255,255,0.75); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--primary-border);">
-            <strong>Zutaten (2 Personen):</strong>
-            <ul style="margin: 5px 0 8px; padding-left: 18px;">
-              ${(recipe.ingredients || []).map((i) => `<li>${i.amount ? `${escapeHtml(formatAmount(i.amount))} ${escapeHtml(i.unit)} ` : ''}${escapeHtml(i.name)}</li>`).join('')}
-            </ul>
-            <strong>Zubereitung:</strong>
-            <ol style="margin: 5px 0 0; padding-left: 18px;">
-              ${(recipe.steps || []).map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
-            </ol>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <button type="button" class="btn-primary" id="btnSaveAiToDb">💾 In Rezeptdatenbank speichern</button>
-            <button type="button" class="btn-secondary" id="btnSaveAndPlanMo">📅 Speichern &amp; auf Montag planen</button>
-          </div>
-        `;
-
-        document.getElementById('btnSaveAiToDb').addEventListener('click', () => {
-          saveGeneratedRecipeToDatabase(recipe, false);
-        });
-
-        document.getElementById('btnSaveAndPlanMo').addEventListener('click', () => {
-          saveGeneratedRecipeToDatabase(recipe, true);
-        });
+        `).join('');
       }
 
-      function saveGeneratedRecipeToDatabase(recipe, assignToMonday) {
-        if (!recipe) return;
-        const exists = state.customRecipes.some((r) => r.id === recipe.id);
-        if (!exists) {
-          state.customRecipes.unshift({ ...recipe, isAi: true });
-        }
-        if (!state.favorites.includes(recipe.id)) {
-          state.favorites.push(recipe.id);
-        }
-        if (assignToMonday) {
+      function importValidatedJsonRecipes(assignToMonday) {
+        const validRecipes = parseAndValidateJsonInput();
+        if (!validRecipes.length) return;
+
+        validRecipes.forEach((rec) => {
+          const exists = state.customRecipes.some((r) => r.title.toLowerCase() === rec.title.toLowerCase());
+          if (!exists) {
+            state.customRecipes.unshift(rec);
+          }
+          if (!state.favorites.includes(rec.id)) {
+            state.favorites.push(rec.id);
+          }
+        });
+
+        if (assignToMonday && validRecipes[0]) {
           state.dayStatus.Mo = 'cook';
-          state.weekPlan.Mo = recipe.id;
-          state.lastUsed[recipe.id] = Date.now();
+          state.weekPlan.Mo = validRecipes[0].id;
+          state.lastUsed[validRecipes[0].id] = Date.now();
         }
+
         persistState(true);
         renderAll();
+        document.getElementById('jsonImportTextarea').value = '';
+        parsedJsonCandidates = [];
+        renderJsonPreviewBox([]);
+        document.getElementById('jsonImportFeedback').className = 'import-feedback';
         document.getElementById('prefsModal').classList.remove('open');
+
         showBanner(
           assignToMonday
-            ? `✨ „${recipe.title}“ gespeichert & auf Montag eingeplant!`
-            : `💾 „${recipe.title}“ dauerhaft in die Rezeptdatenbank aufgenommen!`
+            ? `📥 ${validRecipes.length} Rezept(e) gespeichert & „${validRecipes[0].title}“ auf Montag gesetzt!`
+            : `📥 ${validRecipes.length} Rezept(e) in eure Haushalts-Rezeptdatenbank aufgenommen!`
         );
       }
 
       /* EINSTELLUNGEN, NO-GOS & VERLAUF */
       function renderPrefsModalContent() {
+        refreshGeneratedPromptBox();
+
         const noGoContainer = document.getElementById('noGoChips');
         noGoContainer.innerHTML = '';
         state.noGoItems.forEach((item, idx) => {
@@ -5135,6 +5049,7 @@
             state.dietMode = btn.dataset.diet;
             persistState(true);
             renderHeaderAndControls();
+            refreshGeneratedPromptBox();
           });
         });
 
@@ -5187,17 +5102,9 @@
             state.fridgeItems.push(val);
             persistState(true);
             renderAll();
+            refreshGeneratedPromptBox();
           }
           input.value = '';
-        });
-
-        // Gemini API Key speichern (nur lokal im Browser)
-        document.getElementById('geminiKeyForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const val = document.getElementById('geminiApiKeyInput').value.trim();
-          setSavedGeminiKey(val);
-          renderHeaderAndControls();
-          showBanner(val ? '🔑 Gemini API Key lokal gespeichert – Live-KI aktiviert!' : 'ℹ️ Gemini API Key entfernt – Kuratierter Modus aktiv.');
         });
 
         document.getElementById('customShopForm').addEventListener('submit', (e) => {
@@ -5206,63 +5113,51 @@
           const val = input.value.trim();
           if (!val) return;
           state.customShopItems.push(val);
-          input.value = '';
           persistState(true);
           renderShoppingList();
+          input.value = '';
         });
 
         document.getElementById('btnClearChecks').addEventListener('click', () => {
           state.checkedItems = {};
           persistState(true);
           renderShoppingList();
-          showBanner('↺ Alle Häkchen auf der Einkaufsliste zurückgesetzt.');
         });
 
         document.getElementById('btnCopyList').addEventListener('click', () => {
-          const items = computeShoppingItems().filter((i) => !state.checkedItems[i.id]);
-          if (!items.length) {
-            showBanner('Keine offenen Artikel zum Kopieren vorhanden.');
-            return;
-          }
-          const lines = [`🛒 Einkaufsliste (${state.servings} Personen):`, ''];
+          const items = computeShoppingItems();
+          if (!items.length) return;
+          const lines = [`Einkaufsliste (${state.servings} Personen):`];
           AISLES.forEach((aisle) => {
-            const g = items.filter((i) => i.aisle === aisle);
-            if (!g.length) return;
-            lines.push(`${aisle}:`);
-            g.forEach((item) => {
-              const qty = item.amount > 0 ? `${formatAmount(item.amount)}${item.unit ? ` ${item.unit}` : ''} ` : '';
-              lines.push(`- [ ] ${qty}${item.name}`);
+            const group = items.filter((i) => i.aisle === aisle);
+            if (!group.length) return;
+            lines.push(`\n${aisle}:`);
+            group.forEach((it) => {
+              const mark = state.checkedItems[it.id] ? '[x]' : '[ ]';
+              const qty = it.amount > 0 ? `${formatAmount(it.amount)}${it.unit ? ` ${it.unit}` : ''} ` : '';
+              lines.push(`${mark} ${qty}${it.name}`);
             });
-            lines.push('');
           });
-
-          const text = lines.join('\n').trim();
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand('copy');
-            showBanner('📋 Einkaufsliste in die Zwischenablage kopiert!');
-          } catch (err) {
-            showBanner('Kopieren nicht möglich – bitte manuell markieren.');
+          const text = lines.join('\n');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              () => showBanner('📋 Einkaufsliste in die Zwischenablage kopiert!'),
+              () => fallbackCopyText(text, '📋 Einkaufsliste in die Zwischenablage kopiert!')
+            );
+          } else {
+            fallbackCopyText(text, '📋 Einkaufsliste in die Zwischenablage kopiert!');
           }
-          document.body.removeChild(ta);
         });
 
         document.getElementById('catalogSearchInput').addEventListener('input', renderCatalogGrid);
 
-        // Detail-Modal
         document.getElementById('btnCloseDetail').addEventListener('click', () => {
           document.getElementById('detailModal').classList.remove('open');
         });
         document.getElementById('detailModal').addEventListener('click', (e) => {
-          if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+          if (e.target.id === 'detailModal') e.currentTarget.classList.remove('open');
         });
 
-        // Präferenzen & KI Modal
         document.getElementById('btnOpenPrefs').addEventListener('click', () => {
           renderPrefsModalContent();
           document.getElementById('prefsModal').classList.add('open');
@@ -5271,51 +5166,37 @@
           document.getElementById('prefsModal').classList.remove('open');
         });
         document.getElementById('prefsModal').addEventListener('click', (e) => {
-          if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+          if (e.target.id === 'prefsModal') e.currentTarget.classList.remove('open');
         });
 
         document.querySelectorAll('.tab-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const target = btn.dataset.tab;
+            const targetId = btn.dataset.tab;
             document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-            document.querySelectorAll('.tab-content').forEach((c) => c.classList.toggle('active', c.id === target));
+            document.querySelectorAll('.tab-content').forEach((c) => c.classList.toggle('active', c.id === targetId));
+            if (targetId === 'tabAiGen') {
+              refreshGeneratedPromptBox();
+            }
           });
         });
 
-        // KI-Rezept-Generator ausführen
-        document.getElementById('btnRunAiGenerator').addEventListener('click', async () => {
-          const btn = document.getElementById('btnRunAiGenerator');
-          const hintEl = document.getElementById('aiStatusHint');
-          const mode = document.getElementById('aiModeSelect').value;
-          const desiredCat = document.getElementById('aiCategorySelect').value;
-          const promptText = document.getElementById('aiPromptInput').value.trim();
-          const apiKey = getSavedGeminiKey();
+        document.getElementById('aiModeSelect').addEventListener('change', refreshGeneratedPromptBox);
+        document.getElementById('aiCategorySelect').addEventListener('change', refreshGeneratedPromptBox);
+        document.getElementById('aiPromptInput').addEventListener('input', refreshGeneratedPromptBox);
+        document.getElementById('btnGeneratePrompt').addEventListener('click', () => {
+          refreshGeneratedPromptBox();
+          showBanner('✨ KI-Prompt aktualisiert.');
+        });
+        document.getElementById('btnCopyPrompt').addEventListener('click', copyGeneratedPrompt);
 
-          btn.disabled = true;
-          btn.innerHTML = '<span class="spinner-inline"></span> Generiere Rezept...';
-          hintEl.textContent = apiKey ? 'Frage Gemini 2.5 Flash an...' : 'Erstelle kuratierten Rezeptvorschlag...';
-
-          try {
-            let recipe = null;
-            if (apiKey && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
-              try {
-                recipe = await generateAiRecipeWithGemini(apiKey, mode, desiredCat, promptText);
-                hintEl.textContent = '✨ Live mit Gemini 2.5 Flash erstellt.';
-              } catch (geminiErr) {
-                recipe = generateCuratedFallbackRecipe(mode, desiredCat, promptText);
-                hintEl.textContent = `Fallback genutzt (${geminiErr.message}).`;
-              }
-            } else {
-              recipe = generateCuratedFallbackRecipe(mode, desiredCat, promptText);
-              hintEl.textContent = 'Kuratierter Kreativ-Vorschlag bereit.';
-            }
-
-            lastGeneratedAiRecipe = recipe;
-            renderAiPreviewBox(recipe);
-          } finally {
-            btn.disabled = false;
-            btn.innerHTML = '✨ Rezept generieren';
-          }
+        document.getElementById('btnPreviewJson').addEventListener('click', () => {
+          parseAndValidateJsonInput();
+        });
+        document.getElementById('btnImportJsonToDb').addEventListener('click', () => {
+          importValidatedJsonRecipes(false);
+        });
+        document.getElementById('btnImportJsonAndPlanMo').addEventListener('click', () => {
+          importValidatedJsonRecipes(true);
         });
 
         document.getElementById('noGoForm').addEventListener('submit', (e) => {
@@ -5334,17 +5215,17 @@
 
         document.getElementById('btnMarkWeekCooked').addEventListener('click', () => {
           const now = Date.now();
-          let count = 0;
+          let marked = 0;
           DAYS.forEach((d) => {
             if ((state.dayStatus[d.key] || 'cook') === 'cook' && state.weekPlan[d.key]) {
               state.lastUsed[state.weekPlan[d.key]] = now;
-              count += 1;
+              marked += 1;
             }
           });
-          state.cookedWeeksCount = (state.cookedWeeksCount || 0) + 1;
+          state.cookedWeeksCount = Number(state.cookedWeeksCount || 0) + 1;
           persistState(true);
           renderPrefsModalContent();
-          showBanner(`📌 ${count} Gerichte dieser Woche im Anti-Wiederholungs-Verlauf gespeichert.`);
+          showBanner(`📌 ${marked} Gerichte dieser Woche als gekocht im Verlauf vermerkt.`);
         });
 
         document.getElementById('btnResetHistory').addEventListener('click', () => {
@@ -5359,68 +5240,73 @@
           e.preventDefault();
           const title = document.getElementById('customTitle').value.trim();
           if (!title) return;
-          if (containsForbiddenAnimalOrigin(title)) {
-            showBanner('⚠️ Rezepte mit Geiss, Schaf oder Lamm werden nicht aufgenommen.');
-            return;
-          }
 
           const category = document.getElementById('customCategory').value;
-          const time = Math.max(5, Math.min(180, Number(document.getElementById('customTime').value) || 25));
-          const group = document.getElementById('customGroup').value.trim() || 'custom';
-          const description = document.getElementById('customDesc').value.trim() || 'Eigenes gespeichertes Haushaltsrezept.';
+          const time = Math.max(5, Number(document.getElementById('customTime').value) || 25);
+          const group = document.getElementById('customGroup').value.trim() || 'custom-dish';
+          const description = document.getElementById('customDesc').value.trim() || 'Eigenes Rezept für 2 Personen.';
 
-          const rawIngs = document.getElementById('customIngredients').value.split('\n').map((l) => l.trim()).filter(Boolean);
-          const ingredients = rawIngs
-            .map((line) => {
-              const parts = line.split('|').map((p) => p.trim());
-              if (parts.length >= 3) {
-                return {
-                  amount: Number(parts[0].replace(',', '.')) || 0,
-                  unit: parts[1] || '',
-                  name: parts[2] || line,
-                  aisle: AISLES.includes(parts[3]) ? parts[3] : 'Vorrat & Trockenware'
-                };
-              }
-              return { amount: 0, unit: '', name: line, aisle: 'Vorrat & Trockenware' };
-            })
-            .filter((ing) => !containsForbiddenAnimalOrigin(ing.name));
+          const ingLines = document.getElementById('customIngredients').value
+            .split('\n')
+            .map((l) => l.trim())
+            .filter(Boolean);
 
-          const rawSteps = document.getElementById('customSteps').value.split('\n').map((l) => l.trim()).filter(Boolean);
+          const ingredients = [];
+          for (let i = 0; i < ingLines.length; i += 1) {
+            const parts = ingLines[i].split('|').map((p) => p.trim());
+            const name = parts.length >= 3 ? parts[2] : parts[0];
+            if (!name) continue;
+            if (containsForbiddenAnimalOrigin(name)) {
+              showBanner(`⚠️ Zutat „${name}“ (Geiss/Schaf/Lamm) ist nicht erlaubt.`);
+              return;
+            }
+            ingredients.push({
+              amount: parts.length >= 3 ? (Number(parts[0].replace(',', '.')) || 0) : 0,
+              unit: parts.length >= 3 ? parts[1] : '',
+              name,
+              aisle: parts.length >= 4 && AISLES.includes(parts[3]) ? parts[3] : 'Vorrat & Trockenware'
+            });
+          }
 
-          const newRec = {
+          const steps = document.getElementById('customSteps').value
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+          const newRecipe = {
             id: `custom_${Date.now()}`,
             title,
             category,
             cuisine: 'Eigenes Rezept',
             group,
-            seasons: ['Ganzjährig'],
+            seasons: [getCurrentSeason()],
             time,
             description,
             ingredients: ingredients.length ? ingredients : [{ name: title, amount: 2, unit: 'Port.', aisle: 'Vorrat & Trockenware' }],
-            steps: rawSteps.length ? rawSteps : ['Zutaten vorbereiten, garen und frisch servieren.'],
+            steps: steps.length ? steps : ['Zutaten zubereiten und geniessen.'],
             isCustom: true
           };
 
-          state.customRecipes.unshift(newRec);
-          state.favorites.push(newRec.id);
+          if (hasNoGoIngredient(newRecipe)) {
+            showBanner('⚠️ Rezept enthält ein ausgeschlossenes No-Go oder Geiss/Schaf/Lamm.');
+            return;
+          }
+
+          state.customRecipes.unshift(newRecipe);
+          state.favorites.push(newRecipe.id);
           persistState(true);
           renderAll();
-          document.getElementById('customRecipeForm').reset();
+          e.target.reset();
           document.getElementById('prefsModal').classList.remove('open');
-          showBanner(`💾 Eigenes Rezept „${title}“ gespeichert!`);
+          showBanner(`✍️ Eigenes Rezept „${title}“ gespeichert!`);
         });
 
-        // Sync Modal
         document.getElementById('btnOpenSync').addEventListener('click', openSyncModal);
         document.getElementById('btnCloseSync').addEventListener('click', () => {
           document.getElementById('syncModal').classList.remove('open');
         });
         document.getElementById('syncModal').addEventListener('click', (e) => {
-          if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
-        });
-
-        document.getElementById('roomCodeInput').addEventListener('input', (e) => {
-          document.getElementById('inviteLinkInput').value = getRoomUrl(e.target.value.trim() || syncConfig.roomId);
+          if (e.target.id === 'syncModal') e.currentTarget.classList.remove('open');
         });
 
         document.getElementById('btnNewRoomCode').addEventListener('click', () => {
@@ -5429,14 +5315,21 @@
           document.getElementById('inviteLinkInput').value = getRoomUrl(code);
         });
 
+        document.getElementById('roomCodeInput').addEventListener('input', (e) => {
+          const code = e.target.value.trim() || generateRandomRoomCode();
+          document.getElementById('inviteLinkInput').value = getRoomUrl(code);
+        });
+
         document.getElementById('btnCopyInviteLink').addEventListener('click', () => {
-          const input = document.getElementById('inviteLinkInput');
-          input.select();
-          try {
-            document.execCommand('copy');
-            showBanner('🔗 Einladungs-Link für den Haushalt kopiert!');
-          } catch (err) {
-            showBanner('Link konnte nicht automatisch kopiert werden.');
+          const link = document.getElementById('inviteLinkInput').value;
+          if (!link) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(
+              () => showBanner('🔗 Einladungs-Link kopiert!'),
+              () => fallbackCopyText(link, '🔗 Einladungs-Link kopiert!')
+            );
+          } else {
+            fallbackCopyText(link, '🔗 Einladungs-Link kopiert!');
           }
         });
 
@@ -5449,22 +5342,26 @@
           syncConfig.projectUrl = projectUrl;
           syncConfig.apiKey = apiKey;
           syncConfig.roomId = roomId;
+          syncConfig.updatedAt = Date.now();
           saveSyncConfig();
           document.getElementById('inviteLinkInput').value = getRoomUrl(roomId);
-          updateSyncBadge();
+          renderHeaderAndControls();
 
-          if (projectUrl && apiKey) {
-            await pullFromSupabase(true);
-            showBanner(`☁️ Verbunden mit Raum „${roomId}“.`);
-          } else {
-            syncStateView = { mode: 'local', message: 'Lokal (Offline-Modus)' };
-            updateSyncBadge();
-            showBanner('Raum-Code gespeichert (Lokal-Modus aktiv).');
-          }
+          await pullFromSupabase(true);
+          showBanner(`☁️ Raum „${roomId}“ gespeichert und synchronisiert.`);
         });
 
-        document.getElementById('btnSyncNow').addEventListener('click', () => pullFromSupabase(true));
-        document.getElementById('btnPushNow').addEventListener('click', () => pushToSupabase(true));
+        document.getElementById('btnSyncNow').addEventListener('click', async () => {
+          await pullFromSupabase(true);
+          showBanner('🔄 Synchronisierung abgeschlossen.');
+        });
+
+        document.getElementById('btnPushNow').addEventListener('click', async () => {
+          state.updatedAt = Date.now();
+          writeItem(STATE_KEY, state);
+          await pushToSupabase(true);
+          showBanner('⬆️ Lokalen Stand an Supabase gesendet.');
+        });
 
         document.getElementById('btnClearCloudConfig').addEventListener('click', () => {
           syncConfig.projectUrl = '';
@@ -5473,22 +5370,26 @@
           saveSyncConfig();
           document.getElementById('supabaseUrlInput').value = '';
           document.getElementById('supabaseKeyInput').value = '';
-          syncStateView = { mode: 'local', message: 'Lokal (Offline-Modus)' };
+          syncStateView = {
+            mode: 'local',
+            message: 'Lokal-Modus aktiv – Daten bleiben auf diesem Gerät.'
+          };
           updateSyncBadge();
-          showBanner('Auf Lokal-Modus umgestellt.');
+          showBanner('Lokal-Modus aktiviert.');
         });
 
         document.getElementById('btnExportJson').addEventListener('click', () => {
-          const exportObj = {
+          const bundle = {
+            app: 'Topf & Zufall – Wochenplan',
             exportedAt: new Date().toISOString(),
             roomId: syncConfig.roomId,
             state
           };
-          const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+          const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `wochenplan-${syncConfig.roomId}.json`;
+          a.download = `topf-und-zufall-${syncConfig.roomId}.json`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -5507,19 +5408,26 @@
           reader.onload = () => {
             try {
               const parsed = JSON.parse(String(reader.result || '{}'));
-              const incoming = parsed.state && typeof parsed.state === 'object' ? parsed.state : parsed;
+              const incoming = parsed && parsed.state && typeof parsed.state === 'object' ? parsed.state : parsed;
+              if (!incoming || typeof incoming !== 'object') return;
               const defaults = createDefaultState();
+              const sanitizedCustomRecipes = Array.isArray(incoming.customRecipes)
+                ? incoming.customRecipes.filter((r) => !containsForbiddenAnimalOrigin(
+                    [r.title, r.description, ...(r.ingredients || []).map((i) => i.name)].join(' ')
+                  ))
+                : [];
               state = {
                 ...defaults,
                 ...incoming,
+                customRecipes: sanitizedCustomRecipes,
                 dayStatus: { ...defaults.dayStatus, ...(incoming.dayStatus || {}) },
                 updatedAt: Date.now()
               };
               persistState(true);
               renderAll();
-              showBanner('⬆️ JSON-Backup erfolgreich importiert!');
+              showBanner('⬆️ JSON-Backup importiert!');
             } catch (err) {
-              showBanner('Fehler beim Import: Ungültige JSON-Datei.');
+              showBanner('Ungültige JSON-Datei.');
             }
           };
           reader.readAsText(file);
@@ -5527,44 +5435,35 @@
         });
 
         window.addEventListener('online', () => {
-          if (syncConfig.projectUrl && syncConfig.apiKey) {
-            if (syncConfig.pendingPush) pushToSupabase(true);
-            else pullFromSupabase(true);
+          if (syncConfig.projectUrl && syncConfig.apiKey && syncConfig.pendingPush) {
+            pushToSupabase(true);
           }
         });
 
-        window.addEventListener('keydown', (e) => {
+        document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            document.getElementById('detailModal').classList.remove('open');
-            document.getElementById('prefsModal').classList.remove('open');
-            document.getElementById('syncModal').classList.remove('open');
+            document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
           }
         });
       }
 
-      function registerServiceWorker() {
-        if ('serviceWorker' in navigator) {
-          window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js').catch(() => {
-              // In Preview-Umgebungen ohne sw.js still ignorieren
-            });
-          });
-        }
-      }
+      bindEvents();
 
-      // Start der App
-      const hasInitialPlan = DAYS.some((d) => Boolean(state.weekPlan[d.key]));
-      if (!hasInitialPlan) {
+      const hasAnyPlanned = DAYS.some((d) => Boolean(state.weekPlan[d.key]));
+      if (!hasAnyPlanned) {
         generateWeekPlan();
       } else {
         renderAll();
       }
 
-      bindEvents();
-      registerServiceWorker();
-
-      if (syncConfig.projectUrl && syncConfig.apiKey) {
+      if (syncConfig.projectUrl && syncConfig.apiKey && syncConfig.roomId) {
         pullFromSupabase(true);
+      }
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
       }
     })();
   </script>
