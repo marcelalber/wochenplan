@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Topf & Zufall</title>
+  <title>Topf &amp; Zufall – Wochenplan</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#2f6f4e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Topf &amp; Zufall" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232f6f4e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='270'%3E%F0%9F%8D%B2%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-page: #f7f5ef;
@@ -903,9 +909,9 @@
     <header class="topbar">
       <div class="topbar-head">
         <div class="brand">
-          <div class="brand-icon" aria-hidden="true">🥗</div>
+          <div class="brand-icon" aria-hidden="true">🍲</div>
           <div>
-            <h1>Wochenplan – Topf & Zufall</h1>
+            <h1>Topf &amp; Zufall</h1>
             <div class="brand-sub">
               <span>2-Personen-Haushalt · Mo–So · 40 Rezepte + Mix-Generator</span>
               <span class="sync-pill" id="headerSyncBadge">Lokal (Offline-Modus)</span>
@@ -3678,6 +3684,15 @@
         pullFromSupabase(true);
       } else {
         updateSyncBadge();
+      }
+
+      /* PWA SERVICE WORKER REGISTRIERUNG */
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {
+            // In Vorschau- oder lokalen Umgebungen ohne sw.js still ignorieren
+          });
+        });
       }
     })();
   </script>
