@@ -1420,7 +1420,7 @@
         <div>
           <h2 id="prefsTitle">📋 KI-Prompt &amp; JSON-Import · No-Gos · Eigene Rezepte</h2>
           <p style="margin: 3px 0 0; font-size: 0.84rem; color: var(--text-secondary);">
-            Generiere einen strukturierten KI-Prompt ohne API-Key und importiere die JSON-Antwort direkt in eure Haushalts-Rezeptdatenbank.
+            Generiere einen massgeschneiderten KI-Prompt ohne API-Key und importiere die JSON-Antwort direkt in eure Haushalts-Rezeptdatenbank.
           </p>
         </div>
         <button type="button" class="close-btn" id="btnClosePrefs" aria-label="Schliessen">×</button>
@@ -1579,7 +1579,7 @@
             </div>
             <div>
               <label class="field-label" for="customGroup">Hauptzutaten-Gruppe / Stil</label>
-              <input type="text" class="text-input" id="customGroup" placeholder="z. B. Hülsenfrüchte, Pasta, Pizza, Bowl" />
+              <input type="text" class="text-input" id="customGroup" placeholder="z. B. Hülsenfrüchte, Ofengericht, Pizza, Bowl" />
             </div>
           </div>
 
@@ -4679,6 +4679,13 @@
           lines.push(`Zusätzlicher Hinweis: ${promptText}.`);
         }
 
+        const mentionsPastaExplicitly = /\bpasta\b|\bspaghetti\b|\bpenne\b|\btagliatelle\b|\bgnocchi\b|\bnudeln\b|\blasagne\b/i.test(promptText);
+        if (!mentionsPastaExplicitly) {
+          lines.push(
+            'ABWECHSLUNGS-REGEL: Schlage KEIN Pastagericht vor, ausser im Wunschfeld wurde explizit Pasta gewünscht. Bevorzuge abwechslungsreiche Gerichtformen wie Pizza/Flammkuchen, Ofengericht, Risotto, Bowl, Curry, Eintopf/Suppe oder Pfannengericht.'
+          );
+        }
+
         lines.push(
           'STRIKTES AUSSCHLUSSKRITERIUM: Verwende KEIN Geiss-/Ziegenfleisch, KEIN Schaf-/Lammfleisch und KEINE Milchprodukte von Ziege oder Schaf (kein Feta, Pecorino, Chèvre, Halloumi aus Schaf-/Ziegenmilch). Nutze bei Bedarf Kuhmilchprodukte (z. B. Mozzarella, Burrata, Ricotta, Parmesan, Gruyère, Hüttenkäse) oder pflanzliche Zutaten.'
         );
@@ -4693,7 +4700,7 @@
             title: 'Aussagekräftiger Rezepttitel',
             category: 'Vegetarisch',
             cuisine: 'Mediterran',
-            group: 'pasta',
+            group: 'bowl-grain',
             seasons: [currentSeason],
             time: 25,
             description: 'Kurze, appetitliche Beschreibung für 2 Personen.',
@@ -5057,7 +5064,7 @@
           state.seasonFilter = e.target.value;
           persistState(true);
           renderHeaderAndControls();
-          showBanner(`🧭 Saison-Filter aktualisiert.`);
+          showBanner('🧭 Saison-Filter aktualisiert.');
         });
 
         document.getElementById('btnCatalogSeasonOnly').addEventListener('click', () => {
@@ -5102,7 +5109,7 @@
             state.fridgeItems.push(val);
             persistState(true);
             renderAll();
-            refreshGeneratedPromptBox();
+            showBanner(`🧊 „${val}“ in „Was muss weg?“ aufgenommen.`);
           }
           input.value = '';
         });
@@ -5118,38 +5125,44 @@
           input.value = '';
         });
 
-        document.getElementById('btnClearChecks').addEventListener('click', () => {
-          state.checkedItems = {};
-          persistState(true);
-          renderShoppingList();
-        });
-
         document.getElementById('btnCopyList').addEventListener('click', () => {
           const items = computeShoppingItems();
-          if (!items.length) return;
+          if (!items.length) {
+            showBanner('Einkaufsliste ist leer.');
+            return;
+          }
           const lines = [`Einkaufsliste (${state.servings} Personen):`];
           AISLES.forEach((aisle) => {
-            const group = items.filter((i) => i.aisle === aisle);
-            if (!group.length) return;
+            const grp = items.filter((i) => i.aisle === aisle);
+            if (!grp.length) return;
             lines.push(`\n${aisle}:`);
-            group.forEach((it) => {
-              const mark = state.checkedItems[it.id] ? '[x]' : '[ ]';
-              const qty = it.amount > 0 ? `${formatAmount(it.amount)}${it.unit ? ` ${it.unit}` : ''} ` : '';
-              lines.push(`${mark} ${qty}${it.name}`);
+            grp.forEach((i) => {
+              const mark = state.checkedItems[i.id] ? '[x]' : '[ ]';
+              const qty = i.amount > 0 ? `${formatAmount(i.amount)}${i.unit ? ` ${i.unit}` : ''} ` : '';
+              lines.push(`${mark} ${qty}${i.name}`);
             });
           });
           const text = lines.join('\n');
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(
               () => showBanner('📋 Einkaufsliste in die Zwischenablage kopiert!'),
-              () => fallbackCopyText(text, '📋 Einkaufsliste in die Zwischenablage kopiert!')
+              () => fallbackCopyText(text, '📋 Einkaufsliste kopiert!')
             );
           } else {
-            fallbackCopyText(text, '📋 Einkaufsliste in die Zwischenablage kopiert!');
+            fallbackCopyText(text, '📋 Einkaufsliste kopiert!');
           }
         });
 
-        document.getElementById('catalogSearchInput').addEventListener('input', renderCatalogGrid);
+        document.getElementById('btnClearChecks').addEventListener('click', () => {
+          state.checkedItems = {};
+          persistState(true);
+          renderShoppingList();
+          showBanner('Alle Häkchen auf der Einkaufsliste zurückgesetzt.');
+        });
+
+        document.getElementById('catalogSearchInput').addEventListener('input', () => {
+          renderCatalogGrid();
+        });
 
         document.getElementById('btnCloseDetail').addEventListener('click', () => {
           document.getElementById('detailModal').classList.remove('open');
@@ -5180,13 +5193,14 @@
           });
         });
 
-        document.getElementById('aiModeSelect').addEventListener('change', refreshGeneratedPromptBox);
-        document.getElementById('aiCategorySelect').addEventListener('change', refreshGeneratedPromptBox);
-        document.getElementById('aiPromptInput').addEventListener('input', refreshGeneratedPromptBox);
-        document.getElementById('btnGeneratePrompt').addEventListener('click', () => {
-          refreshGeneratedPromptBox();
-          showBanner('✨ KI-Prompt aktualisiert.');
+        ['aiModeSelect', 'aiCategorySelect', 'aiPromptInput'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', refreshGeneratedPromptBox);
+            el.addEventListener('change', refreshGeneratedPromptBox);
+          }
         });
+        document.getElementById('btnGeneratePrompt').addEventListener('click', refreshGeneratedPromptBox);
         document.getElementById('btnCopyPrompt').addEventListener('click', copyGeneratedPrompt);
 
         document.getElementById('btnPreviewJson').addEventListener('click', () => {
@@ -5215,17 +5229,15 @@
 
         document.getElementById('btnMarkWeekCooked').addEventListener('click', () => {
           const now = Date.now();
-          let marked = 0;
           DAYS.forEach((d) => {
             if ((state.dayStatus[d.key] || 'cook') === 'cook' && state.weekPlan[d.key]) {
               state.lastUsed[state.weekPlan[d.key]] = now;
-              marked += 1;
             }
           });
-          state.cookedWeeksCount = Number(state.cookedWeeksCount || 0) + 1;
+          state.cookedWeeksCount = (state.cookedWeeksCount || 0) + 1;
           persistState(true);
           renderPrefsModalContent();
-          showBanner(`📌 ${marked} Gerichte dieser Woche als gekocht im Verlauf vermerkt.`);
+          showBanner('📌 Aktuelle Woche als gekocht im Verlauf vermerkt.');
         });
 
         document.getElementById('btnResetHistory').addEventListener('click', () => {
@@ -5242,38 +5254,36 @@
           if (!title) return;
 
           const category = document.getElementById('customCategory').value;
-          const time = Math.max(5, Number(document.getElementById('customTime').value) || 25);
-          const group = document.getElementById('customGroup').value.trim() || 'custom-dish';
-          const description = document.getElementById('customDesc').value.trim() || 'Eigenes Rezept für 2 Personen.';
+          const time = Number(document.getElementById('customTime').value) || 25;
+          const group = document.getElementById('customGroup').value.trim() || 'custom';
+          const description = document.getElementById('customDesc').value.trim() || 'Eigenes gespeichertes Rezept für 2 Personen.';
 
           const ingLines = document.getElementById('customIngredients').value
             .split('\n')
             .map((l) => l.trim())
             .filter(Boolean);
 
-          const ingredients = [];
-          for (let i = 0; i < ingLines.length; i += 1) {
-            const parts = ingLines[i].split('|').map((p) => p.trim());
-            const name = parts.length >= 3 ? parts[2] : parts[0];
-            if (!name) continue;
-            if (containsForbiddenAnimalOrigin(name)) {
-              showBanner(`⚠️ Zutat „${name}“ (Geiss/Schaf/Lamm) ist nicht erlaubt.`);
-              return;
-            }
-            ingredients.push({
-              amount: parts.length >= 3 ? (Number(parts[0].replace(',', '.')) || 0) : 0,
-              unit: parts.length >= 3 ? parts[1] : '',
-              name,
-              aisle: parts.length >= 4 && AISLES.includes(parts[3]) ? parts[3] : 'Vorrat & Trockenware'
-            });
-          }
+          const ingredients = ingLines.length
+            ? ingLines.map((line) => {
+                const parts = line.split('|').map((p) => p.trim());
+                if (parts.length >= 3) {
+                  return {
+                    amount: Number(String(parts[0]).replace(',', '.')) || 0,
+                    unit: parts[1] || '',
+                    name: parts[2],
+                    aisle: AISLES.includes(parts[3]) ? parts[3] : 'Vorrat & Trockenware'
+                  };
+                }
+                return { name: line, amount: 0, unit: '', aisle: 'Vorrat & Trockenware' };
+              })
+            : [{ name: title, amount: 2, unit: 'Port.', aisle: 'Vorrat & Trockenware' }];
 
-          const steps = document.getElementById('customSteps').value
+          const stepLines = document.getElementById('customSteps').value
             .split('\n')
-            .map((s) => s.trim())
+            .map((l) => l.trim())
             .filter(Boolean);
 
-          const newRecipe = {
+          const newRec = {
             id: `custom_${Date.now()}`,
             title,
             category,
@@ -5282,21 +5292,23 @@
             seasons: [getCurrentSeason()],
             time,
             description,
-            ingredients: ingredients.length ? ingredients : [{ name: title, amount: 2, unit: 'Port.', aisle: 'Vorrat & Trockenware' }],
-            steps: steps.length ? steps : ['Zutaten zubereiten und geniessen.'],
+            ingredients,
+            steps: stepLines.length ? stepLines : ['Zutaten zubereiten und servieren.'],
             isCustom: true
           };
 
-          if (hasNoGoIngredient(newRecipe)) {
-            showBanner('⚠️ Rezept enthält ein ausgeschlossenes No-Go oder Geiss/Schaf/Lamm.');
+          if (hasNoGoIngredient(newRec)) {
+            showBanner('⚠️ Rezept enthält Geiss, Schaf, Lamm oder ein ausgeschlossenes No-Go.');
             return;
           }
 
-          state.customRecipes.unshift(newRecipe);
-          state.favorites.push(newRecipe.id);
+          state.customRecipes.unshift(newRec);
+          if (!state.favorites.includes(newRec.id)) {
+            state.favorites.push(newRec.id);
+          }
           persistState(true);
-          renderAll();
           e.target.reset();
+          renderAll();
           document.getElementById('prefsModal').classList.remove('open');
           showBanner(`✍️ Eigenes Rezept „${title}“ gespeichert!`);
         });
@@ -5310,19 +5322,15 @@
         });
 
         document.getElementById('btnNewRoomCode').addEventListener('click', () => {
-          const code = generateRandomRoomCode();
-          document.getElementById('roomCodeInput').value = code;
-          document.getElementById('inviteLinkInput').value = getRoomUrl(code);
-        });
-
-        document.getElementById('roomCodeInput').addEventListener('input', (e) => {
-          const code = e.target.value.trim() || generateRandomRoomCode();
-          document.getElementById('inviteLinkInput').value = getRoomUrl(code);
+          const fresh = generateRandomRoomCode();
+          document.getElementById('roomCodeInput').value = fresh;
+          document.getElementById('inviteLinkInput').value = getRoomUrl(fresh);
         });
 
         document.getElementById('btnCopyInviteLink').addEventListener('click', () => {
-          const link = document.getElementById('inviteLinkInput').value;
-          if (!link) return;
+          const code = (document.getElementById('roomCodeInput').value || syncConfig.roomId).trim();
+          const link = getRoomUrl(code);
+          document.getElementById('inviteLinkInput').value = link;
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(link).then(
               () => showBanner('🔗 Einladungs-Link kopiert!'),
@@ -5335,20 +5343,37 @@
 
         document.getElementById('syncConfigForm').addEventListener('submit', async (e) => {
           e.preventDefault();
-          const projectUrl = document.getElementById('supabaseUrlInput').value.trim();
-          const apiKey = document.getElementById('supabaseKeyInput').value.trim();
-          const roomId = document.getElementById('roomCodeInput').value.trim() || generateRandomRoomCode();
+          const urlVal = document.getElementById('supabaseUrlInput').value.trim();
+          const keyVal = document.getElementById('supabaseKeyInput').value.trim();
+          const roomVal = (document.getElementById('roomCodeInput').value || '').trim() || generateRandomRoomCode();
 
-          syncConfig.projectUrl = projectUrl;
-          syncConfig.apiKey = apiKey;
-          syncConfig.roomId = roomId;
-          syncConfig.updatedAt = Date.now();
+          syncConfig.projectUrl = urlVal;
+          syncConfig.apiKey = keyVal;
+          syncConfig.roomId = roomVal;
           saveSyncConfig();
-          document.getElementById('inviteLinkInput').value = getRoomUrl(roomId);
+          document.getElementById('inviteLinkInput').value = getRoomUrl(roomVal);
           renderHeaderAndControls();
 
-          await pullFromSupabase(true);
-          showBanner(`☁️ Raum „${roomId}“ gespeichert und synchronisiert.`);
+          if (urlVal && keyVal) {
+            await pullFromSupabase(true);
+            showBanner(`☁️ Raum „${roomVal}“ verbunden & synchronisiert.`);
+          } else {
+            syncStateView = { mode: 'local', message: 'Lokal (Offline-Modus)' };
+            updateSyncBadge();
+            showBanner('Raum-Code gespeichert (Lokal-Modus aktiv).');
+          }
+        });
+
+        document.getElementById('btnClearCloudConfig').addEventListener('click', () => {
+          syncConfig.projectUrl = '';
+          syncConfig.apiKey = '';
+          syncConfig.pendingPush = false;
+          saveSyncConfig();
+          document.getElementById('supabaseUrlInput').value = '';
+          document.getElementById('supabaseKeyInput').value = '';
+          syncStateView = { mode: 'local', message: 'Lokal-Modus aktiv – keine Cloud-Zugangsdaten gesetzt.' };
+          updateSyncBadge();
+          showBanner('Lokal-Modus aktiviert.');
         });
 
         document.getElementById('btnSyncNow').addEventListener('click', async () => {
@@ -5360,36 +5385,21 @@
           state.updatedAt = Date.now();
           writeItem(STATE_KEY, state);
           await pushToSupabase(true);
-          showBanner('⬆️ Lokalen Stand an Supabase gesendet.');
-        });
-
-        document.getElementById('btnClearCloudConfig').addEventListener('click', () => {
-          syncConfig.projectUrl = '';
-          syncConfig.apiKey = '';
-          syncConfig.pendingPush = false;
-          saveSyncConfig();
-          document.getElementById('supabaseUrlInput').value = '';
-          document.getElementById('supabaseKeyInput').value = '';
-          syncStateView = {
-            mode: 'local',
-            message: 'Lokal-Modus aktiv – Daten bleiben auf diesem Gerät.'
-          };
-          updateSyncBadge();
-          showBanner('Lokal-Modus aktiviert.');
+          showBanner('⬆️ Lokalen Stand zu Supabase hochgeladen.');
         });
 
         document.getElementById('btnExportJson').addEventListener('click', () => {
-          const bundle = {
+          const payload = {
             app: 'Topf & Zufall – Wochenplan',
             exportedAt: new Date().toISOString(),
             roomId: syncConfig.roomId,
             state
           };
-          const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `topf-und-zufall-${syncConfig.roomId}.json`;
+          a.download = `wochenplan-${syncConfig.roomId}-${new Date().toISOString().slice(0, 10)}.json`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -5409,62 +5419,153 @@
             try {
               const parsed = JSON.parse(String(reader.result || '{}'));
               const incoming = parsed && parsed.state && typeof parsed.state === 'object' ? parsed.state : parsed;
-              if (!incoming || typeof incoming !== 'object') return;
+              if (!incoming || typeof incoming !== 'object') {
+                showBanner('Ungültige JSON-Backup-Datei.');
+                return;
+              }
               const defaults = createDefaultState();
-              const sanitizedCustomRecipes = Array.isArray(incoming.customRecipes)
-                ? incoming.customRecipes.filter((r) => !containsForbiddenAnimalOrigin(
-                    [r.title, r.description, ...(r.ingredients || []).map((i) => i.name)].join(' ')
-                  ))
-                : [];
               state = {
                 ...defaults,
                 ...incoming,
-                customRecipes: sanitizedCustomRecipes,
                 dayStatus: { ...defaults.dayStatus, ...(incoming.dayStatus || {}) },
+                fridgeItems: Array.isArray(incoming.fridgeItems) ? incoming.fridgeItems : [],
+                noGoItems: Array.isArray(incoming.noGoItems) ? incoming.noGoItems : [],
+                favorites: Array.isArray(incoming.favorites) ? incoming.favorites : defaults.favorites,
+                customRecipes: Array.isArray(incoming.customRecipes) ? incoming.customRecipes : [],
+                lastUsed: incoming.lastUsed && typeof incoming.lastUsed === 'object' ? incoming.lastUsed : {},
+                weekPlan: incoming.weekPlan && typeof incoming.weekPlan === 'object' ? incoming.weekPlan : {},
+                checkedItems: incoming.checkedItems && typeof incoming.checkedItems === 'object' ? incoming.checkedItems : {},
+                customShopItems: Array.isArray(incoming.customShopItems) ? incoming.customShopItems : [],
                 updatedAt: Date.now()
               };
               persistState(true);
               renderAll();
-              showBanner('⬆️ JSON-Backup importiert!');
+              showBanner('⬆️ JSON-Backup erfolgreich importiert!');
             } catch (err) {
-              showBanner('Ungültige JSON-Datei.');
+              showBanner('Fehler beim Lesen der JSON-Datei.');
             }
           };
           reader.readAsText(file);
           e.target.value = '';
         });
 
-        window.addEventListener('online', () => {
-          if (syncConfig.projectUrl && syncConfig.apiKey && syncConfig.pendingPush) {
-            pushToSupabase(true);
-          }
-        });
-
-        document.addEventListener('keydown', (e) => {
+        window.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
           }
         });
-      }
 
-      bindEvents();
-
-      const hasAnyPlanned = DAYS.some((d) => Boolean(state.weekPlan[d.key]));
-      if (!hasAnyPlanned) {
-        generateWeekPlan();
-      } else {
-        renderAll();
-      }
-
-      if (syncConfig.projectUrl && syncConfig.apiKey && syncConfig.roomId) {
-        pullFromSupabase(true);
-      }
-
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        window.addEventListener('online', () => {
+          if (syncConfig.pendingPush || (syncConfig.projectUrl && syncConfig.apiKey)) {
+            pullFromSupabase(true);
+          }
         });
       }
+
+      // PWA Manifest & Service Worker (nur über http/https, nicht unter file://)
+      function setupPwa() {
+        const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+        const manifestObj = {
+          name: 'Topf & Zufall – Wochenplan',
+          short_name: 'Topf & Zufall',
+          description: 'Saisonaler Wochenplan, KI-Prompt & JSON-Import sowie Einkaufsliste für 2 Personen.',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          background_color: '#f6f8f5',
+          theme_color: '#2f6f4e',
+          icons: [
+            {
+              src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%232f6f4e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='102'%3E%F0%9F%8D%B2%3C/text%3E%3C/svg%3E",
+              sizes: '192x192',
+              type: 'image/svg+xml',
+              purpose: 'any'
+            },
+            {
+              src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232f6f4e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='270'%3E%F0%9F%8D%B2%3C/text%3E%3C/svg%3E",
+              sizes: '512x512',
+              type: 'image/svg+xml',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        try {
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          let linkEl = document.querySelector('link[rel="manifest"]');
+          if (!linkEl) {
+            linkEl = document.createElement('link');
+            linkEl.rel = 'manifest';
+            document.head.appendChild(linkEl);
+          }
+          linkEl.href = manifestUrl;
+        } catch (err) {
+          // Ignorieren
+        }
+
+        if (isHttp && 'serviceWorker' in navigator) {
+          const swCode = `
+            const CACHE_NAME = 'topf-zufall-pwa-v2';
+            self.addEventListener('install', (event) => {
+              event.waitUntil(
+                caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', './index.html']).catch(() => {}))
+              );
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(
+                caches.keys().then((keys) => Promise.all(
+                  keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+                ))
+              );
+              self.clients.claim();
+            });
+            self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
+              const url = new URL(event.request.url);
+              if (url.origin !== self.location.origin) return;
+              event.respondWith(
+                caches.match(event.request).then((cached) => {
+                  const networkFetch = fetch(event.request).then((res) => {
+                    if (res && res.status === 200) {
+                      const copy = res.clone();
+                      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+                    }
+                    return res;
+                  }).catch(() => cached);
+                  return cached || networkFetch;
+                })
+              );
+            });
+          `;
+          try {
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          } catch (err) {
+            // Ignorieren
+          }
+        }
+      }
+
+      function init() {
+        bindEvents();
+        setupPwa();
+
+        const hasExistingPlan = DAYS.some((d) => Boolean(state.weekPlan[d.key]));
+        if (!hasExistingPlan) {
+          generateWeekPlan();
+        } else {
+          renderAll();
+        }
+
+        if (syncConfig.projectUrl && syncConfig.apiKey && syncConfig.roomId) {
+          pullFromSupabase(true);
+        }
+      }
+
+      init();
     })();
   </script>
 </body>
