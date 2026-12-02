@@ -12,19 +12,19 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232f6f4e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='270'%3E%F0%9F%8D%B2%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg-page: #f7f5ef;
+      --bg-page: #f6f8f5;
       --bg-surface: #ffffff;
-      --bg-subtle: #efece3;
-      --bg-hover: #e5e0d3;
-      --text-main: #1b221e;
-      --text-secondary: #515b55;
-      --text-muted: #78827c;
-      --border: #dfd9cb;
-      --border-strong: #c9c1af;
-      --primary: #1d5c42;
-      --primary-hover: #154531;
-      --primary-soft: #e6f2ec;
-      --primary-border: #b8dac9;
+      --bg-subtle: #edf2ec;
+      --bg-hover: #e1eae0;
+      --text-main: #18221d;
+      --text-secondary: #4e5d55;
+      --text-muted: #75847c;
+      --border: #d9e2d8;
+      --border-strong: #c2cfc1;
+      --primary: #2f6f4e;
+      --primary-hover: #24573d;
+      --primary-soft: #e4f1ea;
+      --primary-border: #b3d6c3;
       --amber: #c96a08;
       --amber-soft: #fef2dc;
       --amber-text: #8c4600;
@@ -35,8 +35,8 @@
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
-      --shadow-sm: 0 2px 8px rgba(27, 34, 30, 0.05);
-      --shadow-md: 0 12px 28px rgba(27, 34, 30, 0.1);
+      --shadow-sm: 0 2px 8px rgba(24, 34, 29, 0.05);
+      --shadow-md: 0 12px 28px rgba(24, 34, 29, 0.12);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -52,16 +52,20 @@
       font-family: var(--font-sans);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    button, input, select, textarea {
+    button, input, select, textarea, summary {
       font-family: inherit;
       font-size: inherit;
       color: inherit;
     }
 
-    button {
+    button, summary {
       cursor: pointer;
+    }
+
+    button {
       border: none;
       background: none;
       transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease, box-shadow 0.16s ease;
@@ -73,19 +77,20 @@
 
     .app-shell {
       max-width: 1360px;
+      width: 100%;
       margin: 0 auto;
-      padding: 20px 18px 56px;
+      padding: 18px 16px 56px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    /* HEADER & STEUERLEISTE */
+    /* HEADER & EINKLAPPBARES MENÜ ("OPTIONEN & EXTRAS") */
     .topbar {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 18px 22px;
+      padding: 18px 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -104,24 +109,27 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
+      flex: 1 1 320px;
     }
 
     .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: var(--primary);
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2f6f4e, #1f5137);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(47, 111, 78, 0.25);
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -131,8 +139,8 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-top: 3px;
-      font-size: 0.84rem;
+      margin-top: 4px;
+      font-size: 0.83rem;
       color: var(--text-secondary);
     }
 
@@ -142,7 +150,7 @@
       gap: 6px;
       padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       border: 1px solid var(--border);
       background: var(--bg-subtle);
@@ -184,7 +192,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      box-shadow: 0 2px 6px rgba(29, 92, 66, 0.22);
+      box-shadow: 0 2px 6px rgba(47, 111, 78, 0.22);
     }
 
     .btn-primary:hover {
@@ -196,7 +204,7 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       padding: 9px 13px;
       border-radius: var(--radius-md);
       display: inline-flex;
@@ -209,23 +217,114 @@
       border-color: var(--border-strong);
     }
 
+    /* EINKLAPPBARES MENÜ ("OPTIONEN & EXTRAS") */
+    .options-drawer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .options-summary {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    .options-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .options-summary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .summary-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .summary-chevron {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      transition: transform 0.18s ease;
+    }
+
+    details[open] .summary-chevron {
+      transform: rotate(180deg);
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .drawer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .drawer-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-card-full {
+      grid-column: 1 / -1;
+    }
+
+    .drawer-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
     .controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
     }
 
     .control-group {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--bg-page);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 6px 10px;
+      padding: 5px 10px;
     }
 
     .control-label {
@@ -238,17 +337,17 @@
     .stepper {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .stepper-btn {
       width: 26px;
       height: 26px;
       border-radius: 7px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      font-weight: 800;
-      display: flex;
+      background: var(--bg-subtle);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
     }
@@ -258,39 +357,34 @@
     }
 
     .stepper-val {
-      min-width: 18px;
+      min-width: 20px;
       text-align: center;
       font-weight: 800;
       font-size: 0.9rem;
     }
 
     .segmented {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: 4px;
-      background: var(--bg-page);
-      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 3px;
       border-radius: var(--radius-md);
-      padding: 4px;
+      border: 1px solid var(--border);
+      gap: 2px;
     }
 
     .seg-btn {
-      padding: 6px 11px;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    .seg-btn:hover {
-      color: var(--text-main);
     }
 
     .seg-btn.active {
       background: var(--primary);
       color: #ffffff;
-      box-shadow: var(--shadow-sm);
+      font-weight: 700;
     }
 
     .toggle-pill {
@@ -298,28 +392,34 @@
       align-items: center;
       gap: 6px;
       padding: 7px 12px;
-      border-radius: var(--radius-md);
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg-page);
-      font-size: 0.82rem;
+      background: var(--bg-surface);
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-secondary);
     }
 
+    .toggle-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
     .toggle-pill.active {
       background: var(--primary-soft);
-      border-color: var(--primary-border);
+      border-color: var(--primary);
       color: var(--primary);
+      font-weight: 700;
     }
 
     .status-banner {
       display: none;
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: var(--radius-md);
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
       color: var(--primary);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
     }
 
@@ -327,98 +427,90 @@
       display: block;
     }
 
-    /* KÜHLSCHRANK-LEISTE */
-    .fridge-bar {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 13px 20px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .fridge-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      flex: 1 1 320px;
-    }
-
-    .fridge-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
     .fridge-form {
       display: flex;
+      gap: 8px;
+      flex: 1 1 260px;
+    }
+
+    .fridge-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
-      flex: 1 1 250px;
-      max-width: 440px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .suggestion-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .suggestion-pill:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
     }
 
     .text-input, .select-input, .textarea-input {
       width: 100%;
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
       padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
       font-size: 0.86rem;
-      outline: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      color: var(--text-main);
     }
 
     .text-input:focus, .select-input:focus, .textarea-input:focus {
+      outline: none;
       border-color: var(--primary);
-      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(47, 111, 78, 0.14);
     }
 
     .chip-list {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      align-items: center;
     }
 
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
       background: var(--amber-soft);
       color: var(--amber-text);
-      font-size: 0.8rem;
+      border: 1px solid #f7d599;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
       font-weight: 700;
     }
 
-    .chip.danger {
+    .chip.nogo {
       background: var(--danger-soft);
       color: var(--danger);
+      border-color: #f9b4ae;
     }
 
     .chip button {
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       line-height: 1;
-      opacity: 0.75;
       padding: 0 2px;
     }
 
-    .chip button:hover {
-      opacity: 1;
-    }
-
-    /* 2-SPALTEN HAUPTLAYOUT */
+    /* HAUPTBEREICH: 2 SPALTEN */
     .main-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+      gap: 18px;
       align-items: start;
     }
 
@@ -432,15 +524,16 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 8px;
       margin-bottom: 12px;
     }
 
     .section-header h2 {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     .section-sub {
@@ -452,137 +545,151 @@
     .week-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .day-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
       box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: 116px auto minmax(0, 1fr) auto;
+      gap: 12px 14px;
+      align-items: center;
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .day-card:hover {
       border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 4px 12px rgba(24, 34, 29, 0.07);
     }
 
-    .day-card.inactive-mode {
-      background: var(--bg-subtle);
+    .day-card.is-muted {
+      background: #fafbfa;
       border-style: dashed;
     }
 
-    .day-top {
+    @media (max-width: 720px) {
+      .day-card {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .day-meta {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .day-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+      }
+    }
+
+    .day-meta {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .day-left-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .day-name {
-      font-weight: 800;
-      font-size: 0.95rem;
-      min-width: 86px;
-    }
-
-    .rhythm-btn {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--bg-page);
-      color: var(--text-secondary);
-    }
-
-    .rhythm-btn.cook {
-      background: var(--primary-soft);
-      border-color: var(--primary-border);
-      color: var(--primary);
-    }
-
-    .rhythm-btn.leftovers {
-      background: var(--amber-soft);
-      border-color: #fcd34d;
-      color: var(--amber-text);
-    }
-
-    .rhythm-btn.out {
-      background: #e5e7eb;
-      border-color: #d1d5db;
-      color: #374151;
-    }
-
-    .day-actions {
+    .day-name-row {
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .icon-btn {
-      padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+    .day-name {
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .weekend-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--info-soft);
+      color: var(--info-text);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .status-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      width: fit-content;
     }
 
-    .icon-btn:hover {
-      background: var(--bg-hover);
+    .status-cook {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .status-leftovers {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border-color: #f7d599;
+    }
+
+    .status-free {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .day-meal {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meal-title-btn {
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 700;
       color: var(--text-main);
-    }
-
-    .icon-btn.fav-active {
-      background: #fff1f2;
-      border-color: #fecdd3;
-      color: #be123c;
-    }
-
-    .recipe-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 800;
+      padding: 0;
       line-height: 1.32;
     }
 
-    .recipe-desc {
-      margin: 0;
-      font-size: 0.85rem;
+    .meal-title-btn:hover {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .meal-desc {
+      font-size: 0.81rem;
       color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .badge-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       background: var(--bg-subtle);
       color: var(--text-secondary);
@@ -594,37 +701,100 @@
     }
 
     .badge.veggie {
-      background: var(--info-soft);
-      color: var(--info-text);
+      background: #e6f4ea;
+      color: #1e5631;
     }
 
     .badge.fish {
-      background: #e0e7ff;
-      color: #3730a3;
+      background: #e0f2fe;
+      color: #075985;
     }
 
     .badge.meat {
-      background: var(--danger-soft);
-      color: #991b1b;
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .badge.season {
+      background: #f3f7ed;
+      color: #3f6212;
+      border: 1px solid #d9e8c5;
     }
 
     .badge.fridge-hit {
       background: var(--amber-soft);
       color: var(--amber-text);
+      border: 1px solid #f5cf87;
     }
 
-    .badge.double-portions {
-      background: var(--primary-soft);
-      color: var(--primary);
+    .badge.leftover-note {
+      background: #fef3c7;
+      color: #92400e;
     }
 
-    .badge.season {
-      background: #f3f0e6;
-      color: #4f4632;
-      border: 1px solid #e2dac4;
+    .day-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    /* EINKAUFSLISTE (RECHTE SPALTE) */
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.fav-active {
+      background: #ffe4e6;
+      border-color: #fda4af;
+      color: #be123c;
+    }
+
+    /* SVG THUMBNAILS */
+    .recipe-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 6px rgba(24, 34, 29, 0.06);
+    }
+
+    .recipe-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .recipe-thumb-lg {
+      width: 86px;
+      height: 86px;
+      border-radius: 16px;
+    }
+
+    .recipe-thumb-sm {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+    }
+
+    /* EINKAUFSLISTE */
     .shopping-panel {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -633,9 +803,12 @@
       box-shadow: var(--shadow-sm);
       position: sticky;
       top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .shopping-panel {
+        position: static;
+      }
     }
 
     .shopping-top {
@@ -644,6 +817,7 @@
       gap: 10px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
     }
 
     .shopping-title-row {
@@ -655,7 +829,7 @@
 
     .shopping-title-row h2 {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 800;
     }
 
@@ -670,71 +844,138 @@
       gap: 6px;
     }
 
-    .aisle-block {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .aisle-group {
+      margin-bottom: 14px;
+    }
+
+    .aisle-group:last-child {
+      margin-bottom: 0;
     }
 
     .aisle-title {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
-      margin: 4px 0 2px;
+      margin-bottom: 6px;
+    }
+
+    .shop-items {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .shop-item {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 10px;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 8px;
       border-radius: var(--radius-sm);
-      background: var(--bg-page);
-      border: 1px solid transparent;
-      font-size: 0.85rem;
+      font-size: 0.87rem;
+      cursor: pointer;
     }
 
     .shop-item:hover {
-      border-color: var(--border);
+      background: var(--bg-page);
     }
 
-    .shop-item.checked {
-      opacity: 0.55;
-    }
-
-    .shop-item.checked .shop-name {
-      text-decoration: line-through;
-    }
-
-    .shop-label {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      cursor: pointer;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .shop-label input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+    .shop-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
       accent-color: var(--primary);
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .shop-name {
-      font-weight: 600;
+    .shop-item.checked .shop-label {
+      text-decoration: line-through;
+      color: var(--text-muted);
     }
 
-    .shop-amount {
-      font-size: 0.8rem;
+    .shop-qty {
       font-weight: 700;
+      color: var(--text-main);
+      margin-right: 4px;
+    }
+
+    .empty-shop {
+      text-align: center;
+      padding: 24px 12px;
       color: var(--text-secondary);
-      white-space: nowrap;
+      font-size: 0.88rem;
+    }
+
+    /* REZEPT-KATALOG UNTEN */
+    .catalog-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 12px;
+    }
+
+    .catalog-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .catalog-card:hover {
+      border-color: var(--border-strong);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .catalog-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .catalog-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .catalog-meta {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .catalog-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
     }
 
     /* MODALS */
@@ -776,6 +1017,12 @@
       gap: 12px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
     .modal-head h2 {
@@ -911,79 +1158,112 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- HEADER & STEUERLEISTE -->
+    <!-- HEADER & EINKLAPPBARES MENÜ ("OPTIONEN & EXTRAS") -->
     <header class="topbar">
       <div class="topbar-head">
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">🍲</div>
           <div>
-            <h1>Topf &amp; Zufall</h1>
+            <h1>Topf &amp; Zufall – Wochenplan</h1>
             <div class="brand-sub">
-              <span>2-Personen-Haushalt · Mo–So · 64 Rezepte + Mix-Generator</span>
+              <span>2-Personen-Haushalt · Mo–So · 64 saisonale Rezepte</span>
               <span class="sync-pill" id="headerSyncBadge">Lokal (Offline-Modus)</span>
               <span class="badge" id="headerRoomBadge">Raum: –</span>
             </div>
           </div>
         </div>
         <div class="primary-actions">
-          <button type="button" class="btn-secondary" id="btnOpenSync">☁️ Sync &amp; Backup</button>
-          <button type="button" class="btn-secondary" id="btnOpenPrefs">⚙️ Einstellungen &amp; Ideen</button>
           <button type="button" class="btn-primary" id="btnGenerateWeek">✨ Neuer Wochenplan</button>
         </div>
       </div>
 
-      <div class="controls-row">
-        <div class="control-group">
-          <span class="control-label">👥 Personen:</span>
-          <div class="stepper">
-            <button type="button" class="stepper-btn" id="btnServingsMinus" aria-label="Weniger Personen">−</button>
-            <span class="stepper-val" id="servingsValue">2</span>
-            <button type="button" class="stepper-btn" id="btnServingsPlus" aria-label="Mehr Personen">+</button>
+      <!-- Standardmässig eingeklapptes Menü: Optionen & Extras -->
+      <details class="options-drawer" id="optionsDrawer">
+        <summary class="options-summary" aria-label="Optionen und Extras ein- oder ausklappen">
+          <span class="summary-left">
+            <span>⚙️ Optionen &amp; Extras</span>
+            <span class="summary-tags" id="drawerSummaryTags"></span>
+          </span>
+          <span class="summary-chevron" aria-hidden="true">▼</span>
+        </summary>
+
+        <div class="drawer-grid">
+          <!-- 1. Grundeinstellungen & Saison -->
+          <div class="drawer-card drawer-card-full">
+            <div class="drawer-card-head">
+              <span>1. Grundeinstellungen &amp; Saison</span>
+              <span class="badge season" id="currentSeasonBadge">Saison wird erkannt...</span>
+            </div>
+            <div class="controls-row">
+              <div class="control-group">
+                <span class="control-label">👥 Personen:</span>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" id="btnServingsMinus" aria-label="Weniger Personen">−</button>
+                  <span class="stepper-val" id="servingsValue">2</span>
+                  <button type="button" class="stepper-btn" id="btnServingsPlus" aria-label="Mehr Personen">+</button>
+                </div>
+              </div>
+
+              <div class="segmented" role="group" aria-label="Ernährungs-Modus">
+                <button type="button" class="seg-btn active" data-diet="flex">🌿 Flexitarisch</button>
+                <button type="button" class="seg-btn" data-diet="veg">🌱 Vegetarisch</button>
+                <button type="button" class="seg-btn" data-diet="quick">⚡ Schnell &amp; Leicht</button>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">🧭 Saison:</span>
+                <select class="select-input" id="seasonFilterSelect" style="width: auto; padding: 5px 10px; font-weight: 600;" aria-label="Saison-Filter">
+                  <option value="current">Aktuelle Saison bevorzugen</option>
+                  <option value="all">Alle Jahreszeiten</option>
+                  <option value="Frühling">🌱 Frühling</option>
+                  <option value="Sommer">☀️ Sommer</option>
+                  <option value="Herbst">🍂 Herbst</option>
+                  <option value="Winter">❄️ Winter</option>
+                </select>
+              </div>
+
+              <button type="button" class="toggle-pill" id="btnToggleMax30">⏱️ Unter der Woche max. 30 Min.</button>
+              <button type="button" class="toggle-pill" id="btnToggleOnlyFav">❤️ Nur Favoriten</button>
+            </div>
+          </div>
+
+          <!-- 2. Was muss weg? -->
+          <div class="drawer-card">
+            <div class="drawer-card-head">
+              <span>2. Was muss weg? (Kühlschrank &amp; Reste)</span>
+            </div>
+            <form class="fridge-form" id="fridgeForm">
+              <input
+                type="text"
+                class="text-input"
+                id="fridgeInput"
+                placeholder="Vorhandene Zutat eingeben, z. B. Zucchini, Kürbis..."
+                aria-label="Vorhandene Zutat"
+              />
+              <button type="submit" class="btn-secondary">Einplanen</button>
+            </form>
+            <div class="chip-list" id="fridgeChips"></div>
+            <div class="fridge-suggestions" id="fridgeSuggestions"></div>
+          </div>
+
+          <!-- 3. Ideen & No-Gos sowie 4. Sync & Backup -->
+          <div class="drawer-card">
+            <div class="drawer-card-head">
+              <span>3. Ideen &amp; No-Gos · 4. Sync &amp; Backup</span>
+            </div>
+            <p style="margin: 0; font-size: 0.81rem; color: var(--text-secondary);">
+              Mix-Rezepte generieren, No-Gos pflegen, eigenen Rezeptverlauf prüfen sowie Raum-Sync und JSON-Backups verwalten.
+            </p>
+            <div class="controls-row">
+              <button type="button" class="btn-secondary" id="btnOpenPrefs">🎲 Ideen &amp; No-Gos</button>
+              <button type="button" class="btn-secondary" id="btnOpenSync">☁️ Sync &amp; Backup</button>
+            </div>
           </div>
         </div>
-
-        <div class="segmented" role="group" aria-label="Ernährungs-Modus">
-          <button type="button" class="seg-btn active" data-diet="flex">🌿 Flexitarisch / Ausgewogen</button>
-          <button type="button" class="seg-btn" data-diet="veg">🌱 Vegetarisch</button>
-          <button type="button" class="seg-btn" data-diet="quick">⚡ Schnell &amp; Leicht</button>
-        </div>
-
-        <div class="control-group">
-          <span class="control-label" id="seasonControlLabel">🧭 Saison:</span>
-          <select class="select-input" id="seasonFilterSelect" style="width: auto; padding: 5px 10px; font-weight: 600;" aria-label="Saison-Filter">
-            <option value="current">Aktuelle Saison bevorzugen</option>
-            <option value="all">Alle Jahreszeiten</option>
-            <option value="Frühling">🌱 Frühling</option>
-            <option value="Sommer">☀️ Sommer</option>
-            <option value="Herbst">🍂 Herbst</option>
-            <option value="Winter">❄️ Winter</option>
-          </select>
-        </div>
-
-        <button type="button" class="toggle-pill" id="btnToggleMax30">⏱️ Unter der Woche max. 30 Min.</button>
-        <button type="button" class="toggle-pill" id="btnToggleOnlyFav">❤️ Nur Favoriten</button>
-      </div>
+      </details>
 
       <div class="status-banner" id="statusBanner" role="status"></div>
     </header>
-
-    <!-- "WAS MUSS WEG?" KÜHLSCHRANKLEISTE -->
-    <section class="fridge-bar" aria-label="Was muss weg? Kühlschrank-Reste">
-      <div class="fridge-left">
-        <span class="fridge-title">🧊 Was muss weg?</span>
-        <form class="fridge-form" id="fridgeForm">
-          <input
-            type="text"
-            class="text-input"
-            id="fridgeInput"
-            placeholder="Vorhandene Zutat eintippen, z. B. Zucchini, Mozzarella, Brokkoli..."
-            aria-label="Vorhandene Zutat"
-          />
-          <button type="submit" class="btn-secondary">Einplanen</button>
-        </form>
-        <div class="chip-list" id="fridgeChips"></div>
-      </div>
-    </section>
 
     <!-- 2-SPALTEN HAUPTBEREICH -->
     <main class="main-grid">
@@ -1025,15 +1305,40 @@
         <div id="shoppingListBody"></div>
       </aside>
     </main>
+
+    <!-- REZEPT-ÜBERSICHT (64 SAISONALE REZEPTE + EIGENE REZEPTE) -->
+    <section class="catalog-panel" aria-label="Rezeptübersicht">
+      <div class="catalog-toolbar">
+        <div>
+          <h2 style="margin: 0; font-size: 1.08rem; font-weight: 800;">📚 Rezeptübersicht</h2>
+          <span class="section-sub" id="catalogCountLabel">64 saisonale Rezepte · Ohne Geiss, Schaf oder Lamm</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <input
+            type="search"
+            class="text-input"
+            id="catalogSearchInput"
+            placeholder="Rezept oder Zutat suchen..."
+            style="width: 220px;"
+            aria-label="Rezepte durchsuchen"
+          />
+          <button type="button" class="toggle-pill" id="btnCatalogSeasonOnly">🧭 Nur aktuelle Saison</button>
+        </div>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
   </div>
 
   <!-- MODAL 1: REZEPT-DETAILS -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <div>
-          <h2 id="detailTitle">Rezepttitel</h2>
-          <div class="badge-row" id="detailBadges" style="margin-top: 6px;"></div>
+        <div class="modal-head-main">
+          <div class="recipe-thumb recipe-thumb-lg" id="detailThumb"></div>
+          <div>
+            <h2 id="detailTitle">Rezepttitel</h2>
+            <div class="badge-row" id="detailBadges" style="margin-top: 6px;"></div>
+          </div>
         </div>
         <button type="button" class="close-btn" id="btnCloseDetail" aria-label="Schliessen">×</button>
       </div>
@@ -1049,12 +1354,12 @@
     </div>
   </div>
 
-  <!-- MODAL 2: EINSTELLUNGEN, KREATIVER MIX-GENERATOR & VERLAUF -->
+  <!-- MODAL 2: IDEEN, NO-GOS & VERLAUF -->
   <div class="modal-backdrop" id="prefsModal" role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h2 id="prefsTitle">Einstellungen, Mix-Generator &amp; Verlauf</h2>
+          <h2 id="prefsTitle">Ideen, No-Gos &amp; Verlauf</h2>
           <p style="margin: 3px 0 0; font-size: 0.84rem; color: var(--text-secondary);">
             Kombiniere neue Rezepte, verwalte No-Gos, speichere eigene Gerichte und prüfe die Nutzungshistorie.
           </p>
@@ -1073,7 +1378,7 @@
         <div class="detail-section">
           <h3>Kreative Rezept-Kombination erstellen</h3>
           <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
-            Mischt Kohlenhydrat-Basis, Hauptprotein/Gemüse, Aroma/Gewürzprofil und Zubereitungsart zu einem vollständigen Rezept – ohne eure No-Go-Zutaten.
+            Mischt Kohlenhydrat-Basis, Hauptzutat, Saison/Aroma und Zubereitungsart zu einem vollständigen Rezept – ohne Zutaten von Ziege/Geiss, Schaf oder Lamm und ohne eure No-Gos.
           </p>
           <div class="form-grid">
             <div>
@@ -1106,7 +1411,7 @@
         <div class="detail-section">
           <h3>No-Go-Zutaten ausschliessen</h3>
           <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
-            Gerichte mit diesen Zutaten werden beim Planen, Tauschen und Mixen automatisch ausgefiltert.
+            Zutaten von Ziege/Geiss, Schaf und Lamm sind bereits strikt ausgeschlossen. Weitere Ausschlüsse kannst du hier ergänzen:
           </p>
           <form style="display: flex; gap: 8px;" id="noGoForm">
             <input
@@ -1176,7 +1481,7 @@
               class="textarea-input"
               id="customIngredients"
               rows="4"
-              placeholder="200 | g | Kichererbsen | Vorrat &amp; Trockenware&#10;150 | g | Babyspinat | Gemüse &amp; Kräuter&#10;120 | g | Mozzarella | Kühlregal &amp; Milchprodukte&#10;2 | EL | Olivenöl | Gewürze &amp; Öle"
+              placeholder="200 | g | Kichererbsen | Vorrat &amp; Trockenware&#10;150 | g | Babyspinat | Gemüse &amp; Kräuter&#10;120 | g | Mozzarella (Kuhmilch) | Kühlregal &amp; Milchprodukte&#10;2 | EL | Olivenöl | Gewürze &amp; Öle"
             ></textarea>
             <div class="field-hint">
               Kategorien: Gemüse &amp; Kräuter · Kühlregal &amp; Milchprodukte · Vorrat &amp; Trockenware · Gewürze &amp; Öle · Sonstiges
@@ -1189,7 +1494,7 @@
               class="textarea-input"
               id="customSteps"
               rows="3"
-              placeholder="Zwiebel und Kichererbsen in Olivenöl anbraten.&#10;Spinat unterheben, mit Feta toppen und servieren."
+              placeholder="Zwiebel und Kichererbsen in Olivenöl anbraten.&#10;Spinat unterheben, mit Mozzarella toppen und servieren."
             ></textarea>
           </div>
 
@@ -1224,6 +1529,7 @@
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
           <button type="button" class="btn-secondary" id="btnSyncNow">🔄 Jetzt synchronisieren</button>
+          <button type="button" class="btn-secondary" id="btnPushNow">⬆️ Jetzt hochladen (Push)</button>
           <button type="button" class="btn-secondary" id="btnClearCloudConfig">Lokal-Modus aktivieren</button>
         </div>
       </div>
@@ -1237,7 +1543,7 @@
               type="url"
               class="text-input"
               id="supabaseUrlInput"
-              placeholder="https://gffnzfrxgtqowdko.supabase.co"
+              placeholder="https://xuftgffnzfrxgtqowdko.supabase.co"
             />
             <div class="field-hint">Endpunkt nutzt automatisch <code>/rest/v1/household_plans</code>.</div>
           </div>
@@ -1312,7 +1618,7 @@
 
       // Automatische Saison-Erkennung anhand des Systemdatums
       function getCurrentSeason() {
-        const month = new Date().getMonth() + 1; // 1..12
+        const month = new Date().getMonth() + 1;
         if (month >= 3 && month <= 5) return 'Frühling';
         if (month >= 6 && month <= 8) return 'Sommer';
         if (month >= 9 && month <= 11) return 'Herbst';
@@ -1334,7 +1640,7 @@
         return seasons.map((s) => `${getSeasonIcon(s)} ${s}`).join(' · ');
       }
 
-      // Strikter Filter gegen Zutaten von Ziege (Geiss), Schaf oder Lamm
+      // Strikter Schutzfilter gegen sämtliche Zutaten von Ziege/Geiss, Schaf und Lamm
       const FORBIDDEN_OVINE_CAPRINE = [
         'geiss',
         'ziege',
@@ -1355,8 +1661,8 @@
         return FORBIDDEN_OVINE_CAPRINE.some((term) => lower.includes(term));
       }
 
-      // 64 abwechslungsreiche, saisonale & gesunde Rezepte (ohne Geiss-/Schaf-/Lamm-Zutaten, Basis für 2 Personen)
-      const RECIPES_40 = [
+      // 64 saisonale Rezepte (ohne Geiss, Schaf oder Lamm, Basis für 2 Personen)
+      const RECIPES_64 = [
         {
           id: 'r01',
           title: 'Mediterrane Zucchini-Mozzarella-Pfanne mit Couscous',
@@ -1711,7 +2017,7 @@
           ingredients: [
             { name: 'Cherrytomaten', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Frisches Basilikum', amount: 1, unit: 'Topf', aisle: 'Gemüse & Kräuter' },
-            { name: 'Mozzarella', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Mozzarella (Kuhmilch)', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Gnocchi (Kühlregal)', amount: 400, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Olivenöl & Knoblauch', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
@@ -1891,7 +2197,7 @@
         },
         {
           id: 'r25',
-          title: 'Grillkäse-Pfirsich-Salat mit Rucola & Walnüssen',
+          title: 'Kuhmilch-Grillkäse-Pfirsich-Salat mit Rucola & Walnüssen',
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
           group: 'bowl-grain',
@@ -2244,8 +2550,6 @@
             'Schwarze Bohnen kurz mitwärmen, mit Limettensaft abschmecken und in erwärmte Tortillas füllen.'
           ]
         },
-
-        // NEUE SAISONALE REZEPTE (r41 - r64)
         {
           id: 'r41',
           title: 'Grünes Spargel-Risotto mit Parmesan & Zitrone',
@@ -2647,134 +2951,294 @@
         },
         {
           id: 'r59',
-          title: 'Lauch-Kartoffel-Gratin mit Gruyère & Blattsalat',
-          category: 'Vegetarisch',
+          title: 'Grünkohl-Linsen-Eintopf mit Kartoffeln & Kümmel',
+          category: 'Vegan',
           cuisine: 'Alpin',
-          group: 'pan-roast',
-          seasons: ['Winter', 'Herbst'],
-          time: 35,
-          description: 'Herzhafter Winterauflauf aus Kartoffelscheiben, Lauch, Halbrahm und würzigem Gruyère.',
+          group: 'curry-stew',
+          seasons: ['Winter'],
+          time: 32,
+          description: 'Kräftiger Wintereintopf aus zartem Grünkohl, braunen Linsen, Kartoffeln und Vollkornbrot.',
           ingredients: [
-            { name: 'Kartoffeln', amount: 400, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Lauch', amount: 1.5, unit: 'Stangen', aisle: 'Gemüse & Kräuter' },
-            { name: 'Blattsalat', amount: 80, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Gruyère', amount: 70, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Halbrahm', amount: 150, unit: 'ml', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Rapsöl & Muskat', amount: 1, unit: 'EL', aisle: 'Gewürze & Öle' }
+            { name: 'Grünkohl', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kartoffeln', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Braune Linsen', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkornbrot', amount: 2, unit: 'Scheiben', aisle: 'Vorrat & Trockenware' },
+            { name: 'Rapsöl & Kümmel', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
-            'Kartoffeln in dünne Scheiben schneiden und Lauch in Ringe schneiden; beides in eine Auflaufform schichten.',
-            'Halbrahm mit Muskat, Salz und Pfeffer darüber giessen, Gruyère streuen und bei 200 °C ca. 28 Minuten backen.'
+            'Zwiebel und Kartoffelwürfel in Rapsöl anbraten, Linsen und 600 ml Gemüsebrühe zugeben und 15 Minuten köcheln.',
+            'Fein geschnittenen Grünkohl und Kümmel einrühren und weitere 10 Minuten weich garen.'
           ]
         },
         {
           id: 'r60',
-          title: 'Rosenkohl-Orangen-Pfanne mit Kichererbsen & Quinoa',
-          category: 'Vegan',
-          cuisine: 'Orientalisch',
-          group: 'legumes',
+          title: 'Rosenkohl-Kartoffel-Pfanne mit Haselnüssen & Bergkäse',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'pan-roast',
           seasons: ['Winter'],
-          time: 28,
-          description: 'Goldbraun gerösteter Rosenkohl und Kichererbsen mit fruchtiger Orangenglasur auf Quinoa.',
+          time: 30,
+          description: 'Nussig gebratene Rosenkohlhälften und Kartoffeln mit gerösteten Haselnüssen und Bergkäse.',
           ingredients: [
-            { name: 'Rosenkohl', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Bio-Orange', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Olivenöl & Ahornsirup', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+            { name: 'Rosenkohl', amount: 320, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kartoffeln', amount: 280, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Bergkäse', amount: 50, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Haselnüsse (gehackt)', amount: 30, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Rapsöl & Muskat', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
-            'Quinoa 15 Minuten garen. Rosenkohl halbieren und mit Kichererbsen in Olivenöl 10 Minuten kräftig anbraten.',
-            'Mit Orangensaft und etwas Ahornsirup ablöschen, glasieren und auf dem Quinoa anrichten.'
+            'Kartoffelwürfel und halbierte Rosenkohlröschen in Rapsöl ca. 16–18 Minuten goldbraun braten.',
+            'Gehackte Haselnüsse kurz mitschwenken, Bergkäse darüber streuen und mit Muskat abschmecken.'
           ]
         },
         {
           id: 'r61',
-          title: 'Grünkohl-Süsskartoffel-Eintopf mit weissen Bohnen',
+          title: 'Cremige Pastinaken-Apfel-Suppe mit Kürbiskernen',
           category: 'Vegan',
-          cuisine: 'Nordisch',
+          cuisine: 'Alpin',
           group: 'curry-stew',
-          seasons: ['Winter'],
-          time: 30,
-          description: 'Wärmender Wintereintopf mit Süsskartoffeln, frischem Grünkohl, weissen Bohnen und Vollkornbrot.',
+          seasons: ['Winter', 'Herbst'],
+          time: 26,
+          description: 'Samtige Wintersuppe aus süssen Pastinaken, säuerlichem Apfel, Ingwer und gerösteten Kürbiskernen.',
           ingredients: [
-            { name: 'Süsskartoffeln', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Grünkohl', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Weisse Bohnen', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Pastinaken', amount: 380, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Säuerlicher Apfel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kürbiskerne', amount: 30, unit: 'g', aisle: 'Vorrat & Trockenware' },
             { name: 'Vollkornbrot', amount: 4, unit: 'Scheiben', aisle: 'Vorrat & Trockenware' },
-            { name: 'Olivenöl & Paprikapulver', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+            { name: 'Rapsöl & Ingwer', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
-            'Süsskartoffeln würfeln und in Olivenöl mit Paprikapulver 4 Minuten anbraten.',
-            'Mit 450 ml Gemüsebrühe 12 Minuten köcheln, gezupften Grünkohl und weisse Bohnen 6 Minuten mitgaren.'
+            'Zwiebel, Pastinaken und Apfel würfeln und in Rapsöl 4 Minuten andünsten.',
+            'Mit 550 ml Gemüsebrühe 15 Minuten weich kochen, fein pürieren und mit Kürbiskernen und Brot servieren.'
           ]
         },
         {
           id: 'r62',
-          title: 'Käsespätzle mit Röstzwiebeln, Bergkäse & Blattsalat',
+          title: 'Lauch-Käse-Kartoffel-Gratin mit frischem Thymian',
           category: 'Vegetarisch',
           cuisine: 'Alpin',
-          group: 'pasta',
-          seasons: ['Winter', 'Herbst'],
-          time: 25,
-          description: 'Herzhafte Pfannen-Spätzle mit geschmolzenem Schweizer Bergkäse, knusprigen Zwiebeln und Salat.',
+          group: 'pan-roast',
+          seasons: ['Winter'],
+          time: 35,
+          description: 'Wärmendes Wintergratin aus dünnen Kartoffelscheiben, mildem Lauch, Halbrahm und Gruyère.',
           ingredients: [
-            { name: 'Zwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Blattsalat', amount: 100, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Spätzli (Kühlregal)', amount: 400, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Bergkäse (gerieben)', amount: 110, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Rapsöl & Essig', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+            { name: 'Kartoffeln', amount: 420, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Lauch', amount: 1.5, unit: 'Stangen', aisle: 'Gemüse & Kräuter' },
+            { name: 'Halbrahm', amount: 150, unit: 'ml', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Gruyère', amount: 80, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Butter (Kuhmilch) & Thymian', amount: 1, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
-            'Zwiebeln in Ringe schneiden und in Rapsöl goldbraun und knusprig braten.',
-            'Spätzli erhitzen, Bergkäse schichtweise unterheben bis er Fäden zieht und mit Röstzwiebeln und Salat servieren.'
+            'Kartoffeln und Lauch in dünne Scheiben schneiden und in eine gebutterte Auflaufform schichten.',
+            'Halbrahm mit Gewürzen verrühren, darüber giessen, mit Gruyère bestreuen und bei 190 °C ca. 25 Minuten backen.'
           ]
         },
         {
           id: 'r63',
-          title: 'Pastinaken-Apfel-Cremesuppe mit gerösteten Kürbiskernen',
+          title: 'Wärmendes Schwarzwurzel-Gersten-Risotto mit Petersilie',
           category: 'Vegan',
           cuisine: 'Alpin',
-          group: 'curry-stew',
+          group: 'bowl-grain',
           seasons: ['Winter'],
-          time: 28,
-          description: 'Samtige Wintersuppe aus Pastinaken und leicht säuerlichem Apfel mit Kürbiskernen und Vollkornbrot.',
+          time: 35,
+          description: 'Nussige Rollgerste mit zarten Schwarzwurzeln, Gemüsebrühe, Zitronensaft und frischer Petersilie.',
           ingredients: [
-            { name: 'Pastinaken', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Apfel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Kürbiskerne', amount: 30, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Vollkornbrot', amount: 4, unit: 'Scheiben', aisle: 'Vorrat & Trockenware' },
-            { name: 'Rapsöl & Muskat', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+            { name: 'Schwarzwurzeln', amount: 280, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Petersilie', amount: 0.5, unit: 'Bund', aisle: 'Gemüse & Kräuter' },
+            { name: 'Rollgerste', amount: 170, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Zitronensaft', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
-            'Pastinaken, Apfel und Zwiebel würfeln und in Rapsöl 4 Minuten andünsten.',
-            'Mit 550 ml Gemüsebrühe 16 Minuten weich kochen, fein pürieren und mit gerösteten Kürbiskernen servieren.'
+            'Rollgerste in Olivenöl kurz anrösten und nach und nach mit heisser Gemüsebrühe ca. 25 Minuten weich garen.',
+            'Schwarzwurzeln in Stücke schneiden, in den letzten 12 Minuten mitgaren und mit Petersilie und Zitrone abschmecken.'
           ]
         },
         {
           id: 'r64',
-          title: 'Blumenkohl-Tikka-Masala mit Naturjoghurt & Basmatireis',
-          category: 'Vegetarisch',
-          cuisine: 'Orientalisch',
+          title: 'Rote-Bete-Bohnen-Eintopf mit Meerrettich & Dill',
+          category: 'Vegan',
+          cuisine: 'Nordisch',
           group: 'curry-stew',
           seasons: ['Winter', 'Herbst'],
-          time: 30,
-          description: 'Würzig geschmorter Blumenkohl in cremiger Tomaten-Joghurt-Masala-Sauce mit duftendem Basmatireis.',
+          time: 26,
+          description: 'Kräftiger Wintereintopf aus Randen, weissen Bohnen, Kartoffeln, Dill und einem Hauch Meerrettich.',
           ingredients: [
-            { name: 'Blumenkohl', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Naturjoghurt (Kuhmilch)', amount: 120, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Passierte Tomaten', amount: 300, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Garam Masala & Rapsöl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+            { name: 'Randen (vorgekocht)', amount: 280, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kartoffeln', amount: 200, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Frischer Dill', amount: 0.5, unit: 'Bund', aisle: 'Gemüse & Kräuter' },
+            { name: 'Weisse Bohnen', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Rapsöl & Meerrettich', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
-            'Basmatireis garen. Blumenkohlröschen und Zwiebel in Öl mit Garam Masala 5 Minuten anrösten.',
-            'Passierte Tomaten zugeben, 14 Minuten weich köcheln, Naturjoghurt einrühren und mit Reis servieren.'
+            'Kartoffelwürfel und Randenwürfel in Rapsöl 4 Minuten anbraten.',
+            'Weisse Bohnen und 450 ml Gemüsebrühe zugeben, 15 Minuten köcheln und mit Dill und Meerrettich abschmecken.'
           ]
         }
       ];
+
+      // Gestochen scharfe, rezeptspezifische SVG-Thumbnails passend zu Gefässform & Hauptzutaten
+      function getRecipeSvgThumbnail(recipe) {
+        const rec = recipe || {};
+        const titleLower = String(rec.title || '').toLowerCase();
+        const descLower = String(rec.description || '').toLowerCase();
+        const ingNames = (rec.ingredients || []).map((i) => String(i.name || '').toLowerCase()).join(' ');
+        const corpus = `${titleLower} ${descLower} ${ingNames}`;
+        const seedStr = String(rec.id || 'r01');
+        const safeId = seedStr.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+        // Gefäss- & Stil-Erkennung passend zum tatsächlichen Gericht
+        let vessel = 'bowl';
+        if (corpus.includes('suppe') || corpus.includes('cremesuppe') || corpus.includes('laksa')) {
+          vessel = 'soup';
+        } else if (corpus.includes('curry') || corpus.includes('dal') || corpus.includes('masala') || corpus.includes('eintopf') || corpus.includes('bolognese') || corpus.includes('ratatouille')) {
+          vessel = 'pot';
+        } else if (corpus.includes('spaghetti') || corpus.includes('penne') || corpus.includes('tagliatelle') || corpus.includes('pasta') || corpus.includes('gnocchi') || corpus.includes('spätzle') || corpus.includes('nudeln') || corpus.includes('lasagne')) {
+          vessel = 'pasta';
+        } else if (corpus.includes('risotto') || corpus.includes('polenta') || corpus.includes('reis') || corpus.includes('quinoa') || corpus.includes('couscous') || corpus.includes('bulgur') || corpus.includes('rollgerste')) {
+          vessel = 'grain';
+        } else if (corpus.includes('rösti') || corpus.includes('puffer') || corpus.includes('frittata') || corpus.includes('quesadillas') || corpus.includes('tacos') || corpus.includes('gratin')) {
+          vessel = 'skillet';
+        } else if (corpus.includes('salat') || corpus.includes('bowl') || corpus.includes('ceviche')) {
+          vessel = 'salad';
+        }
+
+        // Farbwelt & Zutaten-Akzente aus dem tatsächlichen Rezept ableiten
+        const hasPumpkin = corpus.includes('kürbis') || corpus.includes('hokkaido');
+        const hasMushroom = corpus.includes('champignon') || corpus.includes('pilz') || corpus.includes('marroni');
+        const hasTomato = corpus.includes('tomat') || corpus.includes('shakshuka') || corpus.includes('caprese');
+        const hasSpinachHerb = corpus.includes('spinat') || corpus.includes('bärlauch') || corpus.includes('pesto') || corpus.includes('grünkohl') || corpus.includes('rucola') || corpus.includes('spargel') || corpus.includes('brokkoli');
+        const hasAvocado = corpus.includes('avocado') || corpus.includes('guacamole');
+        const hasCitrus = corpus.includes('zitron') || corpus.includes('limett') || corpus.includes('orang');
+        const hasSalmonFish = rec.category === 'Fisch' || corpus.includes('lachs') || corpus.includes('forell') || corpus.includes('kabeljau');
+        const hasCheeseEgg = corpus.includes('mozzarella') || corpus.includes('ricotta') || corpus.includes('parmesan') || corpus.includes('gruyère') || corpus.includes('bergkäse') || corpus.includes('hüttenkäse') || corpus.includes('eier');
+
+        let bgTop = '#eef5ee';
+        let bgBottom = '#d7e7d8';
+        if (hasPumpkin) {
+          bgTop = '#fff3e4';
+          bgBottom = '#fbd6a8';
+        } else if (hasTomato) {
+          bgTop = '#fff0ee';
+          bgBottom = '#fad0ca';
+        } else if (hasCitrus) {
+          bgTop = '#fffbe6';
+          bgBottom = '#f9ebb2';
+        } else if (hasSalmonFish) {
+          bgTop = '#eaf5fb';
+          bgBottom = '#cde5f5';
+        } else if (hasSpinachHerb) {
+          bgTop = '#ebf7ee';
+          bgBottom = '#cce8d4';
+        }
+
+        let mainColor = '#65a30d';
+        if (hasPumpkin) mainColor = '#ea580c';
+        else if (hasMushroom) mainColor = '#854d0e';
+        else if (hasTomato) mainColor = '#dc2626';
+        else if (hasSalmonFish) mainColor = '#f97316';
+        else if (hasSpinachHerb) mainColor = '#15803d';
+
+        let accentColor = '#16a34a';
+        if (hasAvocado) accentColor = '#4d7c0f';
+        else if (hasCitrus) accentColor = '#eab308';
+        else if (hasCheeseEgg) accentColor = '#fef08a';
+        else if (hasTomato) accentColor = '#22c55e';
+
+        // Detail-Elemente für sichtbare Zutaten-Merkmale
+        const extraDetails = [];
+        if (hasTomato) {
+          extraDetails.push('<circle cx="25" cy="34" r="4.2" fill="#ef4444" stroke="#991b1b" stroke-width="0.8" />');
+          extraDetails.push('<circle cx="46" cy="36" r="3.8" fill="#dc2626" stroke="#991b1b" stroke-width="0.8" />');
+        }
+        if (hasAvocado) {
+          extraDetails.push('<ellipse cx="48" cy="33" rx="5.5" ry="3.8" transform="rotate(-18 48 33)" fill="#65a30d" stroke="#365314" stroke-width="0.8" />');
+          extraDetails.push('<circle cx="48" cy="33" r="1.8" fill="#78350f" />');
+        }
+        if (hasCitrus) {
+          extraDetails.push('<path d="M50 22 A5.5 5.5 0 0 1 56 28 L50 28 Z" fill="#facc15" stroke="#ca8a04" stroke-width="0.8" />');
+        }
+        if (hasSpinachHerb) {
+          extraDetails.push('<ellipse cx="24" cy="38" rx="4.5" ry="2.4" transform="rotate(-28 24 38)" fill="#16a34a" />');
+          extraDetails.push('<ellipse cx="47" cy="40" rx="4.5" ry="2.4" transform="rotate(24 47 40)" fill="#22c55e" />');
+        }
+        if (hasSalmonFish) {
+          extraDetails.push('<path d="M23 36 Q36 27 49 36 Q36 45 23 36 Z" fill="#fb923c" stroke="#c2410c" stroke-width="0.9" />');
+          extraDetails.push('<path d="M29 34 Q36 37 42 34" fill="none" stroke="#ffedd5" stroke-width="1.1" stroke-linecap="round" />');
+        }
+
+        let vesselArt = '';
+        if (vessel === 'pot') {
+          vesselArt = `
+            <rect x="24" y="13" width="4" height="7" rx="2" fill="#94a3b8" opacity="0.55" />
+            <rect x="34" y="11" width="4" height="8" rx="2" fill="#94a3b8" opacity="0.55" />
+            <rect x="44" y="13" width="4" height="7" rx="2" fill="#94a3b8" opacity="0.55" />
+            <rect x="14" y="30" width="5" height="4" rx="2" fill="#334155" />
+            <rect x="53" y="30" width="5" height="4" rx="2" fill="#334155" />
+            <path d="M19 26 H53 V44 C53 49.5 48.5 53 43 53 H29 C23.5 53 19 49.5 19 44 Z" fill="url(#vessel_${safeId})" stroke="#334155" stroke-width="1.4" />
+            <ellipse cx="36" cy="26.5" rx="17" ry="4.5" fill="${mainColor}" />
+            <ellipse cx="34" cy="26" rx="11" ry="2.5" fill="${accentColor}" opacity="0.65" />
+          `;
+        } else if (vessel === 'soup') {
+          vesselArt = `
+            <ellipse cx="36" cy="49" rx="15" ry="3.5" fill="#18221d" opacity="0.14" />
+            <path d="M16 33 H56 C54 45 46 50 36 50 C26 50 18 45 16 33 Z" fill="url(#vessel_${safeId})" stroke="#475569" stroke-width="1.4" />
+            <ellipse cx="36" cy="33" rx="20" ry="5.5" fill="${mainColor}" />
+            <ellipse cx="36" cy="33" rx="12" ry="3" fill="${accentColor}" opacity="0.55" />
+          `;
+        } else if (vessel === 'pasta') {
+          vesselArt = `
+            <ellipse cx="36" cy="50" rx="20" ry="4" fill="#18221d" opacity="0.14" />
+            <ellipse cx="36" cy="38" rx="22" ry="12" fill="url(#vessel_${safeId})" stroke="#64748b" stroke-width="1.3" />
+            <ellipse cx="36" cy="36.5" rx="15" ry="7.5" fill="#f8fafc" />
+            <path d="M23 36 Q30 27 37 35 T50 35" fill="none" stroke="${mainColor}" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M25 39 Q33 31 40 38 T49 38" fill="none" stroke="${accentColor}" stroke-width="2.4" stroke-linecap="round" />
+          `;
+        } else if (vessel === 'grain') {
+          vesselArt = `
+            <ellipse cx="36" cy="50" rx="17" ry="3.8" fill="#18221d" opacity="0.14" />
+            <path d="M17 32 H55 C52.5 44.5 45 50 36 50 C27 50 19.5 44.5 17 32 Z" fill="url(#vessel_${safeId})" stroke="#475569" stroke-width="1.3" />
+            <ellipse cx="36" cy="32" rx="19" ry="5.5" fill="#fefce8" stroke="#e2e8f0" stroke-width="1" />
+            <circle cx="31" cy="31.5" r="5" fill="${mainColor}" opacity="0.85" />
+            <circle cx="42" cy="32" r="4.5" fill="${accentColor}" opacity="0.85" />
+          `;
+        } else if (vessel === 'skillet') {
+          vesselArt = `
+            <line x1="51" y1="36" x2="64" y2="27" stroke="#334155" stroke-width="3.4" stroke-linecap="round" />
+            <circle cx="36" cy="36" r="16.5" fill="#334155" />
+            <circle cx="36" cy="36" r="13.5" fill="${mainColor}" />
+            <circle cx="34" cy="34" r="6.5" fill="${accentColor}" opacity="0.75" />
+            <path d="M26 28 A11 11 0 0 1 39 25" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.55" />
+          `;
+        } else {
+          vesselArt = `
+            <ellipse cx="36" cy="50" rx="17" ry="3.8" fill="#18221d" opacity="0.14" />
+            <path d="M17 31 H55 C52.5 44 45 49.5 36 49.5 C27 49.5 19.5 44 17 31 Z" fill="url(#vessel_${safeId})" stroke="#475569" stroke-width="1.3" />
+            <ellipse cx="36" cy="31" rx="19" ry="5.5" fill="${accentColor}" />
+            <circle cx="30" cy="30.5" r="5" fill="${mainColor}" />
+            <circle cx="41" cy="31" r="4.5" fill="#22c55e" />
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 72 72" width="72" height="72" role="img" aria-label="${escapeHtml(rec.title || 'Rezept')}">
+            <defs>
+              <linearGradient id="bg_${safeId}" x1="0" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="${bgTop}" />
+                <stop offset="100%" stop-color="${bgBottom}" />
+              </linearGradient>
+              <linearGradient id="vessel_${safeId}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+            </defs>
+            <rect width="72" height="72" rx="14" fill="url(#bg_${safeId})" />
+            ${vesselArt}
+            ${extraDetails.join('')}
+          </svg>
+        `;
+      }
 
       // Speicher mit localStorage + In-Memory-Fallback
       const STATE_KEY = 'wochenplan_2p_state_v2';
@@ -2867,8 +3331,9 @@
       function createDefaultState() {
         return {
           servings: 2,
-          dietMode: 'flex', // 'flex' | 'veg' | 'quick'
-          seasonFilter: 'current', // 'current' | 'all' | 'Frühling' | 'Sommer' | 'Herbst' | 'Winter'
+          dietMode: 'flex',
+          seasonFilter: 'current',
+          catalogSeasonOnly: false,
           max30Weekday: false,
           onlyFavorites: false,
           hidePantry: false,
@@ -2916,9 +3381,17 @@
 
       let lastMixRecipe = null;
       let syncStateView = {
-        mode: 'local', // 'local' | 'connected' | 'syncing' | 'error'
+        mode: 'local',
         message: 'Lokal (Offline-Modus)'
       };
+
+      function normalizeRestEndpoint(projectUrl) {
+        const clean = String(projectUrl || '').trim().replace(/\/+$/, '');
+        if (!clean) return '';
+        if (clean.endsWith('/rest/v1/household_plans')) return clean;
+        if (clean.endsWith('/rest/v1')) return `${clean}/household_plans`;
+        return `${clean}/rest/v1/household_plans`;
+      }
 
       function updateSyncBadge() {
         const hasCloud = Boolean(syncConfig.projectUrl && syncConfig.apiKey && syncConfig.roomId);
@@ -2931,9 +3404,6 @@
         } else if (syncStateView.mode === 'error') {
           badgeClass = 'error';
           badgeText = 'Fehler';
-        } else if (hasCloud && syncStateView.mode === 'connected') {
-          badgeClass = 'connected';
-          badgeText = 'Verbunden mit Supabase';
         } else if (hasCloud && syncConfig.pendingPush) {
           badgeClass = 'syncing';
           badgeText = 'Offline-Puffer (wartet auf Sync)';
@@ -2943,8 +3413,10 @@
         }
 
         const hBadge = document.getElementById('headerSyncBadge');
-        hBadge.className = `sync-pill ${badgeClass}`;
-        hBadge.textContent = badgeText;
+        if (hBadge) {
+          hBadge.className = `sync-pill ${badgeClass}`;
+          hBadge.textContent = badgeText;
+        }
 
         const mBadge = document.getElementById('modalSyncStatus');
         if (mBadge) {
@@ -2963,30 +3435,17 @@
         }
       }
 
-      function normalizeRestEndpoint(rawUrl) {
-        const clean = String(rawUrl || '').trim().replace(/\/+$/, '');
-        if (!clean) return '';
-        if (clean.includes('/rest/v1/household_plans')) return clean;
-        if (clean.endsWith('/rest/v1')) return `${clean}/household_plans`;
-        return `${clean}/rest/v1/household_plans`;
-      }
-
       async function pushToSupabase(force = false) {
         if (!syncConfig.projectUrl || !syncConfig.apiKey || !syncConfig.roomId) {
-          syncStateView = {
-            mode: 'local',
-            message: 'Lokal (Offline-Modus) – Änderungen werden lokal gespeichert.'
-          };
           updateSyncBadge();
           return;
         }
-
         if (typeof navigator !== 'undefined' && navigator.onLine === false && !force) {
           syncConfig.pendingPush = true;
           saveSyncConfig();
           syncStateView = {
-            mode: 'syncing',
-            message: 'Kein Netz – Änderung im Offline-Puffer gespeichert und wird beim nächsten Sync gesendet.'
+            mode: 'local',
+            message: 'Offline – Änderungen im lokalen Puffer gespeichert.'
           };
           updateSyncBadge();
           return;
@@ -2995,26 +3454,25 @@
         const endpoint = normalizeRestEndpoint(syncConfig.projectUrl);
         syncStateView = {
           mode: 'syncing',
-          message: `Synchronisiere Raum „${syncConfig.roomId}“ mit Supabase...`
+          message: `Sende Änderungen an Raum „${syncConfig.roomId}“...`
         };
         updateSyncBadge();
 
         try {
+          const body = [{
+            room_id: syncConfig.roomId,
+            payload: state,
+            updated_at: new Date(state.updatedAt || Date.now()).toISOString()
+          }];
           const res = await fetch(`${endpoint}?on_conflict=room_id`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
               apikey: syncConfig.apiKey,
               Authorization: `Bearer ${syncConfig.apiKey}`,
-              Prefer: 'resolution=merge-duplicates,return=minimal'
+              Prefer: 'resolution=merge-duplicates,return=representation'
             },
-            body: JSON.stringify([
-              {
-                room_id: syncConfig.roomId,
-                payload: state,
-                updated_at: new Date(state.updatedAt || Date.now()).toISOString()
-              }
-            ])
+            body: JSON.stringify(body)
           });
 
           if (!res.ok) {
@@ -3027,7 +3485,7 @@
           saveSyncConfig();
           syncStateView = {
             mode: 'connected',
-            message: `Verbunden mit Supabase · Raum „${syncConfig.roomId}“ zuletzt gesendet um ${new Date().toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' })}.`
+            message: `Verbunden mit Supabase · Raum „${syncConfig.roomId}“ synchronisiert.`
           };
           updateSyncBadge();
         } catch (err) {
@@ -3035,7 +3493,7 @@
           saveSyncConfig();
           syncStateView = {
             mode: 'error',
-            message: `Fehler beim Senden (${err.message}). Daten bleiben lokal erhalten.`
+            message: `Sync fehlgeschlagen (${err.message}). Im Offline-Puffer gesichert.`
           };
           updateSyncBadge();
         }
@@ -3110,7 +3568,6 @@
               message: `Verbunden mit Supabase · Raum „${syncConfig.roomId}“ aktuell.`
             };
           } else {
-            // Raum existiert noch nicht in Supabase -> aktuellen Stand hochladen
             await pushToSupabase(true);
             return;
           }
@@ -3150,7 +3607,9 @@
       }
 
       function getAllRecipes() {
-        return [...state.customRecipes, ...RECIPES_40];
+        return [...state.customRecipes, ...RECIPES_64].filter((r) => !containsForbiddenAnimalOrigin(
+          [r.title, r.description, ...(r.ingredients || []).map((i) => i.name)].join(' ')
+        ));
       }
 
       function findRecipeById(id) {
@@ -3171,7 +3630,6 @@
           .join(' ')
           .toLowerCase();
 
-        // Striktes Ausschlusskriterium: niemals Geiss, Schaf oder Lamm
         if (containsForbiddenAnimalOrigin(text)) return true;
 
         if (!state.noGoItems.length) return false;
@@ -3234,7 +3692,6 @@
         return pool;
       }
 
-      // Gewichtete Auswahl: bevorzugt nie genutzte und lange nicht genutzte Rezepte (lastUsed) sowie passende Saison-Rezepte
       function selectWeightedRecipe(candidates, prevRecipe) {
         if (!candidates.length) return null;
         const now = Date.now();
@@ -3244,7 +3701,7 @@
           let weight = 18;
           const ts = Number(state.lastUsed[rec.id] || 0);
           if (!ts) {
-            weight += 16; // Noch nie verwendet
+            weight += 16;
           } else {
             const daysSince = (now - ts) / (1000 * 60 * 60 * 24);
             if (daysSince >= 21) weight += 12;
@@ -3253,7 +3710,7 @@
           }
 
           if (targetSeason !== 'all' && Array.isArray(rec.seasons) && rec.seasons.includes(targetSeason)) {
-            weight += 14; // Explizite Saison-Rezepte gegenüber Ganzjährig bevorzugen
+            weight += 14;
           }
 
           if (state.favorites.includes(rec.id)) weight += 7;
@@ -3299,7 +3756,6 @@
             if (plantOnly.length) candidates = plantOnly;
           }
 
-          // Keine zwei aufeinanderfolgenden Tage mit derselben Hauptzutaten-Gruppe / Stil
           if (prevRecipe && prevRecipe.group) {
             const distinctGroup = candidates.filter((r) => r.group !== prevRecipe.group);
             if (distinctGroup.length) candidates = distinctGroup;
@@ -3390,7 +3846,6 @@
         renderAll();
       }
 
-      // Multiplikator für "Kochen"-Tage, wenn Folgetage als "Reste" markiert sind
       function getCookMultiplier(dayIndex) {
         const day = DAYS[dayIndex];
         if (!day || (state.dayStatus[day.key] || 'cook') !== 'cook') return 0;
@@ -3412,12 +3867,23 @@
         return 'meat';
       }
 
+      function getDietLabel(mode) {
+        if (mode === 'veg') return '🌱 Vegetarisch';
+        if (mode === 'quick') return '⚡ Schnell & Leicht';
+        return '🌿 Flexitarisch';
+      }
+
       /* RENDERING */
       function renderHeaderAndControls() {
         updateSyncBadge();
         document.getElementById('servingsValue').textContent = String(state.servings);
 
         const currentSeason = getCurrentSeason();
+        const seasonBadge = document.getElementById('currentSeasonBadge');
+        if (seasonBadge) {
+          seasonBadge.textContent = `Aktuelle Saison: ${getSeasonIcon(currentSeason)} ${currentSeason}`;
+        }
+
         const seasonSelect = document.getElementById('seasonFilterSelect');
         if (seasonSelect) {
           const currentOpt = seasonSelect.querySelector('option[value="current"]');
@@ -3434,6 +3900,27 @@
         document.getElementById('btnToggleMax30').classList.toggle('active', Boolean(state.max30Weekday));
         document.getElementById('btnToggleOnlyFav').classList.toggle('active', Boolean(state.onlyFavorites));
         document.getElementById('btnTogglePantry').classList.toggle('active', Boolean(state.hidePantry));
+        document.getElementById('btnCatalogSeasonOnly').classList.toggle('active', Boolean(state.catalogSeasonOnly));
+
+        const activeSeasonDisplay = state.seasonFilter === 'current'
+          ? `${getSeasonIcon(currentSeason)} ${currentSeason}`
+          : state.seasonFilter === 'all'
+            ? '🔄 Alle Saisons'
+            : `${getSeasonIcon(state.seasonFilter)} ${state.seasonFilter}`;
+
+        const tags = [
+          `👥 ${state.servings}P`,
+          getDietLabel(state.dietMode),
+          activeSeasonDisplay
+        ];
+        if (state.max30Weekday) tags.push('⏱️ ≤30 Min.');
+        if (state.onlyFavorites) tags.push('❤️ Favoriten');
+        if (state.fridgeItems.length) tags.push(`🧊 ${state.fridgeItems.length} Reste`);
+        if (state.noGoItems.length) tags.push(`🚫 ${state.noGoItems.length} No-Gos`);
+
+        document.getElementById('drawerSummaryTags').innerHTML = tags
+          .map((t) => `<span class="badge">${escapeHtml(t)}</span>`)
+          .join('');
 
         const fridgeEl = document.getElementById('fridgeChips');
         fridgeEl.innerHTML = '';
@@ -3448,113 +3935,211 @@
           });
           fridgeEl.appendChild(chip);
         });
+
+        const suggContainer = document.getElementById('fridgeSuggestions');
+        if (suggContainer) {
+          const seasonalSuggestions = {
+            Frühling: ['Grüner Spargel', 'Kohlrabi', 'Babyspinat', 'Frühlingszwiebeln'],
+            Sommer: ['Zucchini', 'Cherrytomaten', 'Aubergine', 'Avocado'],
+            Herbst: ['Hokkaido-Kürbis', 'Braune Champignons', 'Rote Paprika', 'Randen'],
+            Winter: ['Rosenkohl', 'Brokkoli', 'Lauch', 'Pastinaken']
+          };
+          const picks = seasonalSuggestions[currentSeason] || seasonalSuggestions.Winter;
+          suggContainer.innerHTML = '<span>Saisonale Treffer-Vorschläge:</span>' + picks
+            .map((name) => `<button type="button" class="suggestion-pill" data-sugg="${escapeHtml(name)}">+ ${escapeHtml(name)}</button>`)
+            .join('');
+          suggContainer.querySelectorAll('.suggestion-pill').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const val = btn.dataset.sugg;
+              if (val && !state.fridgeItems.some((x) => x.toLowerCase() === val.toLowerCase())) {
+                state.fridgeItems.push(val);
+                persistState(true);
+                renderAll();
+                showBanner(`🧊 „${val}“ in „Was muss weg?“ übernommen.`);
+              }
+            });
+          });
+        }
       }
 
-      function renderWeekList() {
+      function renderWeekPlan() {
         const container = document.getElementById('weekList');
         container.innerHTML = '';
+
+        let leftoverSourceRecipe = null;
+        let leftoverSourceDayLabel = '';
 
         DAYS.forEach((day, idx) => {
           const status = state.dayStatus[day.key] || 'cook';
           const card = document.createElement('article');
-          card.className = 'day-card' + (status !== 'cook' ? ' inactive-mode' : '');
+          card.className = `day-card ${status !== 'cook' ? 'is-muted' : ''}`;
 
-          const statusLabel =
-            status === 'cook'
-              ? '🍳 Kochen'
-              : status === 'leftovers'
-                ? '♻️ Reste'
-                : '🕊️ Frei';
+          const metaDiv = document.createElement('div');
+          metaDiv.className = 'day-meta';
 
-          if (status !== 'cook') {
-            card.innerHTML = `
-              <div class="day-top">
-                <div class="day-left-meta">
-                  <span class="day-name">${escapeHtml(day.label)}</span>
-                  <button type="button" class="rhythm-btn ${status}">${statusLabel}</button>
-                </div>
-              </div>
-              <p class="recipe-desc">${
-                status === 'leftovers'
-                  ? 'Reste vom Vortag – die Portionen des vorherigen Kochtags werden automatisch angepasst.'
-                  : 'Freier Tag – kein Kochen und keine neuen Einkaufszutaten für diesen Tag.'
-              }</p>
-            `;
-            card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayStatus(day.key));
-            container.appendChild(card);
-            return;
+          const nameRow = document.createElement('div');
+          nameRow.className = 'day-name-row';
+          nameRow.innerHTML = `<span class="day-name">${escapeHtml(day.label)}</span>${
+            day.isWeekend ? '<span class="weekend-tag">WE</span>' : ''
+          }`;
+
+          const stBtn = document.createElement('button');
+          stBtn.type="button";
+          if (status === 'cook') {
+            stBtn.className = 'status-btn status-cook';
+            stBtn.textContent = '🍳 Kochen';
+          } else if (status === 'leftovers') {
+            stBtn.className = 'status-btn status-leftovers';
+            stBtn.textContent = '🥡 Reste';
+          } else {
+            stBtn.className = 'status-btn status-free';
+            stBtn.textContent = '🍽️ Frei';
           }
+          stBtn.title = 'Status wechseln: Kochen · Reste · Frei';
+          stBtn.addEventListener('click', () => cycleDayStatus(day.key));
 
-          const recipe = findRecipeById(state.weekPlan[day.key]);
-          if (!recipe) {
-            card.innerHTML = `
-              <div class="day-top">
-                <div class="day-left-meta">
-                  <span class="day-name">${escapeHtml(day.label)}</span>
-                  <button type="button" class="rhythm-btn cook">${statusLabel}</button>
-                </div>
-                <button type="button" class="icon-btn">🔄 Tauschen</button>
-              </div>
-            `;
-            card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayStatus(day.key));
-            card.querySelector('.icon-btn').addEventListener('click', () => swapDayRecipe(day.key));
-            container.appendChild(card);
-            return;
-          }
+          metaDiv.appendChild(nameRow);
+          metaDiv.appendChild(stBtn);
 
-          const mult = getCookMultiplier(idx);
-          const totalPortions = state.servings * mult;
-          const isFav = state.favorites.includes(recipe.id);
-          const fridgeHits = getFridgeMatches(recipe);
+          const thumbDiv = document.createElement('div');
+          thumbDiv.className = 'recipe-thumb';
 
-          card.innerHTML = `
-            <div class="day-top">
-              <div class="day-left-meta">
-                <span class="day-name">${escapeHtml(day.label)}</span>
-                <button type="button" class="rhythm-btn cook" title="Status wechseln">${statusLabel}</button>
-                ${
-                  mult > 1
-                    ? `<span class="badge double-portions">👥 ${totalPortions} Portionen (inkl. Reste)</span>`
-                    : ''
+          const mealDiv = document.createElement('div');
+          mealDiv.className = 'day-meal';
+
+          const actionsDiv = document.createElement('div');
+          actionsDiv.className = 'day-actions';
+
+          if (status === 'cook') {
+            const recipe = findRecipeById(state.weekPlan[day.key]) || getFilteredPool(day)[0];
+            if (recipe) {
+              state.weekPlan[day.key] = recipe.id;
+              leftoverSourceRecipe = recipe;
+              leftoverSourceDayLabel = day.label;
+
+              thumbDiv.innerHTML = getRecipeSvgThumbnail(recipe);
+              thumbDiv.style.cursor = 'pointer';
+              thumbDiv.addEventListener('click', () => openRecipeDetail(recipe, idx));
+
+              const mult = getCookMultiplier(idx);
+              const fridgeHits = getFridgeMatches(recipe);
+              const isFav = state.favorites.includes(recipe.id);
+
+              const titleBtn = document.createElement('button');
+              titleBtn.type = 'button';
+              titleBtn.className = 'meal-title-btn';
+              titleBtn.textContent = recipe.title;
+              titleBtn.addEventListener('click', () => openRecipeDetail(recipe, idx));
+
+              const desc = document.createElement('div');
+              desc.className = 'meal-desc';
+              desc.textContent = recipe.description;
+
+              const badges = document.createElement('div');
+              badges.className = 'badge-row';
+
+              const catBadge = document.createElement('span');
+              catBadge.className = `badge ${getCategoryBadgeClass(recipe.category)}`;
+              catBadge.textContent = recipe.category;
+              badges.appendChild(catBadge);
+
+              const timeBadge = document.createElement('span');
+              timeBadge.className = 'badge';
+              timeBadge.textContent = `⏱️ ${recipe.time} Min.`;
+              badges.appendChild(timeBadge);
+
+              const seasonBadge = document.createElement('span');
+              seasonBadge.className = 'badge season';
+              seasonBadge.textContent = formatSeasonLabel(recipe.seasons);
+              badges.appendChild(seasonBadge);
+
+              if (mult > 1) {
+                const portBadge = document.createElement('span');
+                portBadge.className = 'badge leftover-note';
+                portBadge.textContent = `Portionen für ${mult} Tage`;
+                badges.appendChild(portBadge);
+              }
+
+              if (fridgeHits.length) {
+                const fBadge = document.createElement('span');
+                fBadge.className = 'badge fridge-hit';
+                fBadge.textContent = `🧊 Nutzt: ${fridgeHits.join(', ')}`;
+                badges.appendChild(fBadge);
+              }
+
+              mealDiv.appendChild(titleBtn);
+              mealDiv.appendChild(desc);
+              mealDiv.appendChild(badges);
+
+              const favBtn = document.createElement('button');
+              favBtn.type = 'button';
+              favBtn.className = `icon-btn ${isFav ? 'fav-active' : ''}`;
+              favBtn.textContent = isFav ? '♥' : '♡';
+              favBtn.title = isFav ? 'Aus Favoriten entfernen' : 'Als Favorit merken';
+              favBtn.setAttribute('aria-label', 'Favorit umschalten');
+              favBtn.addEventListener('click', () => {
+                if (state.favorites.includes(recipe.id)) {
+                  state.favorites = state.favorites.filter((id) => id !== recipe.id);
+                } else {
+                  state.favorites.push(recipe.id);
                 }
-              </div>
-              <div class="day-actions">
-                <button type="button" class="icon-btn btn-fav ${isFav ? 'fav-active' : ''}" title="Favorit">${
-                  isFav ? '❤️' : '🤍'
-                }</button>
-                <button type="button" class="icon-btn btn-details">📖 Details</button>
-                <button type="button" class="icon-btn btn-swap">🔄 Tauschen</button>
-              </div>
-            </div>
-            <h3 class="recipe-title">${escapeHtml(recipe.title)}</h3>
-            <p class="recipe-desc">${escapeHtml(recipe.description)}</p>
-            <div class="badge-row">
-              <span class="badge ${getCategoryBadgeClass(recipe.category)}">${escapeHtml(recipe.category)}</span>
-              <span class="badge">⏱️ ${escapeHtml(recipe.time)} Min.</span>
-              <span class="badge season">${escapeHtml(formatSeasonLabel(recipe.seasons))}</span>
-              ${recipe.cuisine ? `<span class="badge">🧭 ${escapeHtml(recipe.cuisine)}</span>` : ''}
-              ${fridgeHits.map((hit) => `<span class="badge fridge-hit">🧊 Nutzt: ${escapeHtml(hit)}</span>`).join('')}
-            </div>
-          `;
+                persistState(true);
+                renderWeekPlan();
+                renderCatalogGrid();
+              });
 
-          card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayStatus(day.key));
-          card.querySelector('.btn-fav').addEventListener('click', () => {
-            const pos = state.favorites.indexOf(recipe.id);
-            if (pos >= 0) state.favorites.splice(pos, 1);
-            else state.favorites.push(recipe.id);
-            persistState(true);
-            renderWeekList();
-          });
-          card.querySelector('.btn-details').addEventListener('click', () => openDetailModal(recipe, totalPortions));
-          card.querySelector('.btn-swap').addEventListener('click', () => swapDayRecipe(day.key));
+              const swapBtn = document.createElement('button');
+              swapBtn.type = 'button';
+              swapBtn.className = 'icon-btn';
+              swapBtn.textContent = '🔄';
+              swapBtn.title = 'Anderes passendes Gericht für diesen Tag vorschlagen';
+              swapBtn.setAttribute('aria-label', `${day.label} neu vorschlagen`);
+              swapBtn.addEventListener('click', () => swapDayRecipe(day.key));
 
+              actionsDiv.appendChild(favBtn);
+              actionsDiv.appendChild(swapBtn);
+            }
+          } else if (status === 'leftovers') {
+            thumbDiv.innerHTML = getRecipeSvgThumbnail(leftoverSourceRecipe || { id: 'leftover', title: 'Reste', category: 'Vegetarisch' });
+            const titleEl = document.createElement('div');
+            titleEl.style.fontWeight = '700';
+            titleEl.style.fontSize = '0.93rem';
+            titleEl.textContent = leftoverSourceRecipe
+              ? `Reste von ${leftoverSourceDayLabel}: ${leftoverSourceRecipe.title}`
+              : 'Reste vom Vortag geniessen';
+
+            const subEl = document.createElement('div');
+            subEl.className = 'meal-desc';
+            subEl.textContent = 'Keine zusätzlichen Zutaten auf der Einkaufsliste nötig.';
+
+            mealDiv.appendChild(titleEl);
+            mealDiv.appendChild(subEl);
+          } else {
+            thumbDiv.innerHTML = getRecipeSvgThumbnail({ id: 'free', title: 'Frei', category: 'Vegetarisch' });
+            const titleEl = document.createElement('div');
+            titleEl.style.fontWeight = '700';
+            titleEl.style.fontSize = '0.93rem';
+            titleEl.textContent = 'Auswärts / Frei / Spontan';
+
+            const subEl = document.createElement('div');
+            subEl.className = 'meal-desc';
+            subEl.textContent = 'Dieser Tag wird bei der Einkaufsliste ausgelassen.';
+
+            mealDiv.appendChild(titleEl);
+            mealDiv.appendChild(subEl);
+          }
+
+          card.appendChild(metaDiv);
+          card.appendChild(thumbDiv);
+          card.appendChild(mealDiv);
+          card.appendChild(actionsDiv);
           container.appendChild(card);
         });
       }
 
       function computeShoppingItems() {
-        const map = {};
-        const fridgeLower = state.fridgeItems.map((f) => f.trim().toLowerCase()).filter(Boolean);
+        const aggregated = new Map();
+        const scaleFactor = state.servings / 2;
 
         DAYS.forEach((day, idx) => {
           const mult = getCookMultiplier(idx);
@@ -3562,45 +4147,47 @@
           const recipe = findRecipeById(state.weekPlan[day.key]);
           if (!recipe) return;
 
-          const scale = (state.servings * mult) / 2;
           (recipe.ingredients || []).forEach((ing) => {
-            const name = String(ing.name || '').trim();
-            if (!name) return;
+            const aisle = AISLES.includes(ing.aisle) ? ing.aisle : 'Vorrat & Trockenware';
+            const unit = (ing.unit || '').trim();
+            const key = `${ing.name.trim().toLowerCase()}__${unit.toLowerCase()}__${aisle}`;
+            const addAmt = (Number(ing.amount) || 0) * scaleFactor * mult;
 
-            if (fridgeLower.some((f) => name.toLowerCase().includes(f))) return;
-
-            const aisle = AISLES.includes(ing.aisle) ? ing.aisle : 'Sonstiges';
-            if (state.hidePantry && aisle === 'Gewürze & Öle') return;
-
-            const key = `${aisle}__${name.toLowerCase()}__${String(ing.unit || '').toLowerCase()}`;
-            if (!map[key]) {
-              map[key] = {
-                key,
-                name,
-                amount: 0,
-                unit: ing.unit || '',
+            if (!aggregated.has(key)) {
+              aggregated.set(key, {
+                id: key,
+                name: ing.name.trim(),
+                amount: addAmt,
+                unit,
                 aisle,
                 isCustom: false
-              };
+              });
+            } else {
+              aggregated.get(key).amount += addAmt;
             }
-            map[key].amount += (Number(ing.amount) || 0) * scale;
           });
         });
 
-        state.customShopItems.forEach((item, idx) => {
-          const key = `custom_${idx}_${item.toLowerCase()}`;
-          map[key] = {
-            key,
-            name: item,
+        state.customShopItems.forEach((customName, idx) => {
+          const clean = String(customName || '').trim();
+          if (!clean) return;
+          const key = `custom__${idx}__${clean.toLowerCase()}`;
+          aggregated.set(key, {
+            id: key,
+            name: clean,
             amount: 0,
             unit: '',
             aisle: 'Sonstiges',
             isCustom: true,
             customIndex: idx
-          };
+          });
         });
 
-        return Object.values(map);
+        let list = Array.from(aggregated.values());
+        if (state.hidePantry) {
+          list = list.filter((item) => item.aisle !== 'Gewürze & Öle');
+        }
+        return list;
       }
 
       function renderShoppingList() {
@@ -3608,135 +4195,187 @@
         const counter = document.getElementById('shoppingCounter');
         const items = computeShoppingItems();
 
-        counter.textContent = `${items.length} ${items.length === 1 ? 'Artikel' : 'Artikel'}`;
-        body.innerHTML = '';
+        const checkedCount = items.filter((i) => Boolean(state.checkedItems[i.id])).length;
+        counter.textContent = `${checkedCount}/${items.length} erledigt`;
 
         if (!items.length) {
-          body.innerHTML =
-            '<p style="margin: 8px 0 0; font-size: 0.85rem; color: var(--text-muted);">Keine Artikel auf der Einkaufsliste.</p>';
+          body.innerHTML = '<div class="empty-shop">Keine Einkaufsartikel für die aktuelle Auswahl vorhanden.</div>';
           return;
         }
 
+        body.innerHTML = '';
         AISLES.forEach((aisle) => {
-          const list = items.filter((i) => i.aisle === aisle);
-          if (!list.length) return;
+          const groupItems = items.filter((i) => i.aisle === aisle);
+          if (!groupItems.length) return;
 
-          const block = document.createElement('div');
-          block.className = 'aisle-block';
-          block.innerHTML = `<div class="aisle-title">${escapeHtml(aisle)}</div>`;
+          const groupEl = document.createElement('div');
+          groupEl.className = 'aisle-group';
 
-          list.forEach((item) => {
-            const checked = Boolean(state.checkedItems[item.key]);
-            const row = document.createElement('div');
-            row.className = 'shop-item' + (checked ? ' checked' : '');
-            const qty = item.amount > 0 ? `${formatAmount(item.amount)} ${item.unit}`.trim() : '';
+          const titleEl = document.createElement('div');
+          titleEl.className = 'aisle-title';
+          titleEl.textContent = aisle;
+          groupEl.appendChild(titleEl);
 
-            row.innerHTML = `
-              <label class="shop-label">
-                <input type="checkbox" ${checked ? 'checked' : ''} />
-                <span class="shop-name">${escapeHtml(item.name)}</span>
-              </label>
-              ${qty ? `<span class="shop-amount">${escapeHtml(qty)}</span>` : ''}
-              ${
-                item.isCustom
-                  ? '<button type="button" class="icon-btn" style="padding: 2px 6px;" title="Entfernen">×</button>'
-                  : ''
+          const listEl = document.createElement('div');
+          listEl.className = 'shop-items';
+
+          groupItems.forEach((item) => {
+            const isChecked = Boolean(state.checkedItems[item.id]);
+            const row = document.createElement('label');
+            row.className = `shop-item ${isChecked ? 'checked' : ''}`;
+
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = isChecked;
+            cb.addEventListener('change', () => {
+              if (cb.checked) {
+                state.checkedItems[item.id] = true;
+              } else {
+                delete state.checkedItems[item.id];
               }
-            `;
-
-            row.querySelector('input[type="checkbox"]').addEventListener('change', (ev) => {
-              state.checkedItems[item.key] = ev.target.checked;
               persistState(true);
               renderShoppingList();
             });
 
+            const span = document.createElement('span');
+            span.className = 'shop-label';
+            const qtyStr = item.amount > 0 ? `${formatAmount(item.amount)}${item.unit ? ` ${item.unit}` : ''}` : '';
+            span.innerHTML = `${qtyStr ? `<span class="shop-qty">${escapeHtml(qtyStr)}</span>` : ''}${escapeHtml(item.name)}`;
+
+            row.appendChild(cb);
+            row.appendChild(span);
+
             if (item.isCustom) {
-              row.querySelector('button').addEventListener('click', () => {
+              const delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.textContent = '×';
+              delBtn.title = 'Eigenen Artikel entfernen';
+              delBtn.style.marginLeft = 'auto';
+              delBtn.style.fontWeight = '700';
+              delBtn.style.color = 'var(--text-muted)';
+              delBtn.addEventListener('click', (ev) => {
+                ev.preventDefault();
+                ev.stopPropagation();
                 state.customShopItems.splice(item.customIndex, 1);
                 persistState(true);
                 renderShoppingList();
               });
+              row.appendChild(delBtn);
             }
 
-            block.appendChild(row);
+            listEl.appendChild(row);
           });
 
-          body.appendChild(block);
+          groupEl.appendChild(listEl);
+          body.appendChild(groupEl);
         });
       }
 
-      function renderPrefsAndHistory() {
-        const noGoEl = document.getElementById('noGoChips');
-        noGoEl.innerHTML = '';
-        state.noGoItems.forEach((term, idx) => {
-          const chip = document.createElement('span');
-          chip.className = 'chip danger';
-          chip.innerHTML = `<span>${escapeHtml(term)}</span><button type="button" aria-label="${escapeHtml(term)} entfernen">×</button>`;
-          chip.querySelector('button').addEventListener('click', () => {
-            state.noGoItems.splice(idx, 1);
+      function renderCatalogGrid() {
+        const grid = document.getElementById('catalogGrid');
+        const q = (document.getElementById('catalogSearchInput').value || '').trim().toLowerCase();
+        const currentSeason = getCurrentSeason();
+        const all = getAllRecipes();
+
+        const filtered = all.filter((r) => {
+          if (state.catalogSeasonOnly && !matchesTargetSeason(r, currentSeason)) return false;
+          if (!q) return true;
+          const hay = [
+            r.title,
+            r.category,
+            r.cuisine,
+            ...(r.seasons || []),
+            ...(r.ingredients || []).map((i) => i.name)
+          ]
+            .join(' ')
+            .toLowerCase();
+          return hay.includes(q);
+        });
+
+        document.getElementById('catalogCountLabel').textContent =
+          `${filtered.length} von ${all.length} Rezepten sichtbar · Saison: ${getSeasonIcon(currentSeason)} ${currentSeason} · Ohne Geiss, Schaf oder Lamm`;
+
+        grid.innerHTML = '';
+        filtered.slice(0, 64).forEach((rec) => {
+          const card = document.createElement('div');
+          card.className = 'catalog-card';
+          const isFav = state.favorites.includes(rec.id);
+
+          card.innerHTML = `
+            <div class="catalog-top">
+              <div class="recipe-thumb">${getRecipeSvgThumbnail(rec)}</div>
+              <div>
+                <h3 class="catalog-title">${escapeHtml(rec.title)}</h3>
+                <div class="catalog-meta">${escapeHtml(rec.category)} · ${escapeHtml(rec.time)} Min. · ${escapeHtml(formatSeasonLabel(rec.seasons))}</div>
+              </div>
+            </div>
+            <div class="catalog-actions">
+              <button type="button" class="btn-secondary btn-detail" style="padding: 5px 10px; font-size: 0.78rem;">Rezept öffnen</button>
+              <div style="display: flex; gap: 6px;">
+                <button type="button" class="icon-btn btn-fav ${isFav ? 'fav-active' : ''}" title="Favorit">${isFav ? '♥' : '♡'}</button>
+                <button type="button" class="btn-secondary btn-assign" style="padding: 5px 10px; font-size: 0.78rem;">Auf Mo setzen</button>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('.catalog-top').style.cursor = 'pointer';
+          card.querySelector('.catalog-top').addEventListener('click', () => openRecipeDetail(rec, 0));
+          card.querySelector('.btn-detail').addEventListener('click', () => openRecipeDetail(rec, 0));
+          card.querySelector('.btn-fav').addEventListener('click', () => {
+            if (state.favorites.includes(rec.id)) {
+              state.favorites = state.favorites.filter((id) => id !== rec.id);
+            } else {
+              state.favorites.push(rec.id);
+            }
             persistState(true);
-            renderPrefsAndHistory();
+            renderCatalogGrid();
+            renderWeekPlan();
           });
-          noGoEl.appendChild(chip);
+          card.querySelector('.btn-assign').addEventListener('click', () => {
+            state.dayStatus.Mo = 'cook';
+            state.weekPlan.Mo = rec.id;
+            state.lastUsed[rec.id] = Date.now();
+            persistState(true);
+            renderAll();
+            showBanner(`„${rec.title}“ auf Montag gesetzt.`);
+          });
+
+          grid.appendChild(card);
         });
-
-        const entries = Object.entries(state.lastUsed || {})
-          .map(([id, ts]) => {
-            const rec = findRecipeById(id);
-            return rec ? { title: rec.title, ts: Number(ts || 0) } : null;
-          })
-          .filter(Boolean)
-          .sort((a, b) => b.ts - a.ts);
-
-        document.getElementById('historySummary').textContent =
-          `${entries.length} Gerichte im Verlauf erfasst · ${state.cookedWeeksCount} gemerkte Wochen.`;
-
-        const histList = document.getElementById('historyList');
-        histList.innerHTML = '';
-        entries.slice(0, 12).forEach((entry) => {
-          const tag = document.createElement('span');
-          tag.className = 'badge';
-          const dateStr = entry.ts ? new Date(entry.ts).toLocaleDateString('de-CH') : '';
-          tag.textContent = `${entry.title}${dateStr ? ` (${dateStr})` : ''}`;
-          histList.appendChild(tag);
-        });
-      }
-
-      function renderSyncModal() {
-        updateSyncBadge();
-        document.getElementById('supabaseUrlInput').value = syncConfig.projectUrl || '';
-        document.getElementById('supabaseKeyInput').value = syncConfig.apiKey || '';
-        document.getElementById('roomCodeInput').value = syncConfig.roomId || '';
-        document.getElementById('inviteLinkInput').value = getRoomUrl(syncConfig.roomId);
       }
 
       function renderAll() {
         renderHeaderAndControls();
-        renderWeekList();
+        renderWeekPlan();
         renderShoppingList();
+        renderCatalogGrid();
       }
 
-      /* DETAIL MODAL */
-      function openDetailModal(recipe, portions) {
+      function openRecipeDetail(recipe, dayIndex = 0) {
+        if (!recipe) return;
+        const mult = Math.max(1, getCookMultiplier(dayIndex));
+        const scale = (state.servings / 2) * mult;
+
+        document.getElementById('detailThumb').innerHTML = getRecipeSvgThumbnail(recipe);
         document.getElementById('detailTitle').textContent = recipe.title;
         document.getElementById('detailDesc').textContent = recipe.description;
+        document.getElementById('detailIngredientsHeading').textContent =
+          `Zutaten (${state.servings} ${state.servings === 1 ? 'Person' : 'Personen'}${mult > 1 ? ` · für ${mult} Tage` : ''})`;
+
         document.getElementById('detailBadges').innerHTML = `
           <span class="badge ${getCategoryBadgeClass(recipe.category)}">${escapeHtml(recipe.category)}</span>
           <span class="badge">⏱️ ${escapeHtml(recipe.time)} Min.</span>
           <span class="badge season">${escapeHtml(formatSeasonLabel(recipe.seasons))}</span>
-          ${recipe.cuisine ? `<span class="badge">🧭 ${escapeHtml(recipe.cuisine)}</span>` : ''}
-          <span class="badge double-portions">👥 Für ${portions} ${portions === 1 ? 'Person' : 'Portionen'}</span>
+          <span class="badge">🧭 ${escapeHtml(recipe.cuisine)}</span>
         `;
-        document.getElementById('detailIngredientsHeading').textContent =
-          `Zutaten (für ${portions} ${portions === 1 ? 'Person' : 'Portionen'})`;
 
-        const factor = portions / 2;
         const ingList = document.getElementById('detailIngredients');
         ingList.innerHTML = '';
         (recipe.ingredients || []).forEach((ing) => {
           const li = document.createElement('li');
-          const qty = ing.amount ? `${formatAmount(Number(ing.amount) * factor)} ${ing.unit || ''}`.trim() : '';
-          li.textContent = qty ? `${qty} ${ing.name}` : ing.name;
+          const amt = (Number(ing.amount) || 0) * scale;
+          const qty = amt > 0 ? `<strong>${escapeHtml(formatAmount(amt))}${ing.unit ? ` ${escapeHtml(ing.unit)}` : ''}</strong> ` : '';
+          li.innerHTML = `${qty}${escapeHtml(ing.name)}`;
           ingList.appendChild(li);
         });
 
@@ -3753,177 +4392,178 @@
 
       /* KREATIVER MIX-GENERATOR */
       function generateMixRecipe() {
-        const focusText = document.getElementById('mixFocusInput').value.trim();
-        const chosenStyle = document.getElementById('mixStyleSelect').value;
-        const activeSeason = state.seasonFilter === 'current' || state.seasonFilter === 'all'
-          ? getCurrentSeason()
-          : state.seasonFilter;
+        const focusRaw = (document.getElementById('mixFocusInput').value || '').trim();
+        const styleSel = document.getElementById('mixStyleSelect').value;
 
-        let category = chosenStyle;
-        if (category === 'auto') {
-          if (state.dietMode === 'veg') {
-            category = Math.random() < 0.5 ? 'Vegan' : 'Vegetarisch';
-          } else {
-            const pool = ['Vegetarisch', 'Vegan', 'Vegetarisch', 'Fisch', 'Fleisch'];
-            category = pool[Math.floor(Math.random() * pool.length)];
-          }
+        let category = 'Vegetarisch';
+        if (styleSel !== 'auto') {
+          category = styleSel;
+        } else if (state.dietMode === 'veg') {
+          category = Math.random() < 0.55 ? 'Vegan' : 'Vegetarisch';
+        } else {
+          const poolCats = ['Vegan', 'Vegetarisch', 'Fisch', 'Fleisch'];
+          category = poolCats[Math.floor(Math.random() * poolCats.length)];
         }
 
-        const isAllowed = (name) => {
-          if (containsForbiddenAnimalOrigin(name)) return false;
-          return !state.noGoItems.some((n) => {
-            const t = n.trim().toLowerCase();
-            return t && name.toLowerCase().includes(t);
-          });
-        };
-
-        const carbBases = [
-          { name: 'Quinoa', group: 'bowl-grain', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', step: 'in der doppelten Menge Salzwasser 15 Min. garen' },
-          { name: 'Vollkorn-Couscous', group: 'bowl-grain', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', step: 'mit heisser Gemüsebrühe übergießen und 5 Min. quellen lassen' },
-          { name: 'Jasminreis', group: 'bowl-grain', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', step: 'nach Packungsanleitung locker garen' },
-          { name: 'Vollkorn-Penne', group: 'pasta', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware', step: 'in reichlich Salzwasser bissfest kochen' },
-          { name: 'Gnocchi (Kühlregal)', group: 'pasta', amount: 380, unit: 'g', aisle: 'Kühlregal & Milchprodukte', step: 'in der Pfanne goldbraun anbraten' },
-          { name: 'Kleine Kartoffeln', group: 'pan-roast', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter', step: 'halbieren und kross rösten' }
-        ].filter((b) => isAllowed(b.name));
-
-        // Ausschliesslich Kuhmilch-, pflanzliche, Fisch- oder Geflügel-/Rinds-Proteine (kein Schaf/Geiss/Lamm)
-        const proteinsByCat = {
-          Vegan: [
-            { name: 'Kichererbsen', group: 'legumes', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Räuchertofu', group: 'pan-roast', amount: 220, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Belugalinsen', group: 'legumes', amount: 150, unit: 'g', aisle: 'Vorrat & Trockenware' },
-            { name: 'Edamame (TK)', group: 'bowl-grain', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' }
-          ],
-          Vegetarisch: [
-            { name: 'Mozzarella (Kuhmilch)', group: 'bowl-grain', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Hüttenkäse', group: 'pan-roast', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Ricotta', group: 'pasta', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Bergkäse', group: 'pan-roast', amount: 90, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Eier', group: 'pan-roast', amount: 4, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' }
-          ],
-          Fisch: [
-            { name: 'Lachsfilet', group: 'pan-roast', amount: 260, unit: 'g', aisle: 'Sonstiges' },
-            { name: 'Forellenfilets', group: 'pan-roast', amount: 260, unit: 'g', aisle: 'Sonstiges' },
-            { name: 'Kabeljaufilet', group: 'curry-stew', amount: 280, unit: 'g', aisle: 'Sonstiges' }
-          ],
-          Fleisch: [
-            { name: 'Pouletbrustfilet', group: 'pan-roast', amount: 250, unit: 'g', aisle: 'Sonstiges' },
-            { name: 'Trutengeschnetzeltes', group: 'curry-stew', amount: 250, unit: 'g', aisle: 'Sonstiges' },
-            { name: 'Rindsgeschnetzeltes', group: 'pan-roast', amount: 240, unit: 'g', aisle: 'Sonstiges' }
-          ]
-        };
-
-        const seasonalVeggies = {
-          Frühling: [
-            { name: 'Grüner Spargel', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Kohlrabi', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Babyspinat', amount: 120, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Frühlingszwiebeln', amount: 3, unit: 'Stk.', aisle: 'Gemüse & Kräuter' }
-          ],
-          Sommer: [
-            { name: 'Zucchini', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Cherrytomaten', amount: 180, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Aubergine', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Grüne Bohnen', amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' }
-          ],
-          Herbst: [
-            { name: 'Hokkaido-Kürbis', amount: 280, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Braune Champignons', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Rote Paprika', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Fenchel', amount: 1, unit: 'Knolle', aisle: 'Gemüse & Kräuter' }
-          ],
-          Winter: [
-            { name: 'Rosenkohl', amount: 260, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Brokkoli', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Lauch', amount: 1.5, unit: 'Stangen', aisle: 'Gemüse & Kräuter' },
-            { name: 'Pastinaken', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' }
-          ]
-        };
-
-        const veggies = (seasonalVeggies[activeSeason] || seasonalVeggies.Winter).filter((v) => isAllowed(v.name));
-
-        const flavorProfiles = [
-          {
-            cuisine: 'Mediterran',
-            spices: 'Zitrone, Oregano & Olivenöl',
-            citrus: { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            seasoning: { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
-          },
-          {
-            cuisine: 'Asiatisch',
-            spices: 'Ingwer, Sojasauce & Sesamöl',
-            citrus: { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            seasoning: { name: 'Sojasauce & Sesamöl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
-          },
-          {
-            cuisine: 'Orientalisch',
-            spices: 'Kreuzkümmel & Limette',
-            citrus: { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            seasoning: { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
-          },
-          {
-            cuisine: 'Alpin & Kräuter',
-            spices: 'Thymian, Frühlingszwiebeln & Rapsöl',
-            citrus: { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            seasoning: { name: 'Rapsöl & Thymian', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
-          }
+        const bases = [
+          { label: 'Vollkorn-Spaghetti', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware', verb: 'bissfest kochen' },
+          { label: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', verb: 'locker garen' },
+          { label: 'Vollkorn-Couscous', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', verb: 'mit heisser Brühe quellen lassen' },
+          { label: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', verb: '15 Minuten garen' },
+          { label: 'Kartoffeln', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter', verb: 'goldbraun braten' },
+          { label: 'Gnocchi (Kühlregal)', amount: 400, unit: 'g', aisle: 'Kühlregal & Milchprodukte', verb: 'knusprig anbraten' }
         ];
 
-        const cookMethods = [
-          { name: 'Pfanne', time: 20, verb: 'in einer grossen Pfanne kräftig anbraten' },
-          { name: 'Bowl', time: 22, verb: 'bissfest garen und frisch in Schalen anrichten' },
-          { name: 'Ofenblech', time: 28, verb: 'auf einem Backblech bei 200 °C ca. 20 Min. rösten' }
+        const proteins = {
+          Vegan: [
+            { label: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { label: 'Rote Linsen', amount: 170, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { label: 'Naturtofu', amount: 240, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { label: 'Schwarze Bohnen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' }
+          ],
+          Vegetarisch: [
+            { label: 'Mozzarella (Kuhmilch)', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { label: 'Hüttenkäse', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { label: 'Ricotta', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { label: 'Eier', amount: 4, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' }
+          ],
+          Fisch: [
+            { label: 'Lachsfilet', amount: 260, unit: 'g', aisle: 'Sonstiges' },
+            { label: 'Kabeljaufilet', amount: 260, unit: 'g', aisle: 'Sonstiges' },
+            { label: 'Forellenfilets', amount: 260, unit: 'g', aisle: 'Sonstiges' }
+          ],
+          Fleisch: [
+            { label: 'Pouletbrustfilet', amount: 250, unit: 'g', aisle: 'Sonstiges' },
+            { label: 'Rindsgeschnetzeltes', amount: 240, unit: 'g', aisle: 'Sonstiges' },
+            { label: 'Trutengeschnetzeltes', amount: 250, unit: 'g', aisle: 'Sonstiges' }
+          ]
+        };
+
+        const veggies = [
+          { label: 'Zucchini', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+          { label: 'Brokkoli', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+          { label: 'Rote Paprika', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+          { label: 'Babyspinat', amount: 140, unit: 'g', aisle: 'Gemüse & Kräuter' },
+          { label: 'Karotten', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+          { label: 'Hokkaido-Kürbis', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' }
+        ];
+
+        const aromas = [
+          { cuisine: 'Mediterran', spice: 'Olivenöl, Knoblauch & Oregano', extra: 'Cherrytomaten', amt: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
+          { cuisine: 'Asiatisch', spice: 'Sojasauce, Sesamöl & Ingwer', extra: 'Frühlingszwiebeln', amt: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+          { cuisine: 'Orientalisch', spice: 'Kreuzkümmel, Kurkuma & Zitrone', extra: 'Bio-Zitrone', amt: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+          { cuisine: 'Alpin', spice: 'Rapsöl, Thymian & Schwarzer Pfeffer', extra: 'Parmesan', amt: 35, unit: 'g', aisle: 'Kühlregal & Milchprodukte' }
         ];
 
         const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-        const shuffledVeg = veggies.slice().sort(() => Math.random() - 0.5);
-        const vegPair = shuffledVeg.slice(0, 2);
+        const isSafe = (label) => {
+          if (containsForbiddenAnimalOrigin(label)) return false;
+          return !state.noGoItems.some((n) => n.trim() && label.toLowerCase().includes(n.trim().toLowerCase()));
+        };
 
-        if (focusText) {
-          const firstFocus = focusText.split(',')[0].trim();
-          if (firstFocus && isAllowed(firstFocus)) {
-            vegPair[0] = { name: firstFocus, amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' };
-          }
-        }
+        const safeBases = bases.filter((b) => isSafe(b.label));
+        const safeProts = (proteins[category] || proteins.Vegetarisch).filter((p) => isSafe(p.label));
+        const safeVegs = veggies.filter((v) => isSafe(v.label));
+        const safeAromas = aromas.filter((a) => isSafe(a.spice) && isSafe(a.extra));
 
-        const base = pick(
-          carbBases.length
-            ? carbBases
-            : [{ name: 'Quinoa', group: 'bowl-grain', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', step: '15 Min. garen' }]
-        );
-        const protPool = (proteinsByCat[category] || proteinsByCat.Vegetarisch).filter((p) => isAllowed(p.name));
-        const protein = pick(protPool.length ? protPool : proteinsByCat.Vegetarisch);
-        const flavor = pick(flavorProfiles);
-        const method = pick(cookMethods);
+        const base = pick(safeBases.length ? safeBases : bases);
+        const prot = pick(safeProts.length ? safeProts : proteins.Vegetarisch);
+        const veg = pick(safeVegs.length ? safeVegs : veggies);
+        const aroma = pick(safeAromas.length ? safeAromas : aromas);
+
+        const cleanFocus = focusRaw && !containsForbiddenAnimalOrigin(focusRaw) ? focusRaw : '';
+        const title = cleanFocus
+          ? `${aroma.cuisine}e ${cleanFocus}-Pfanne mit ${prot.label} & ${base.label}`
+          : `${aroma.cuisine}e ${veg.label}-Pfanne mit ${prot.label} & ${base.label}`;
 
         const ingredients = [
-          ...vegPair,
-          protein,
-          { name: base.name, amount: base.amount, unit: base.unit, aisle: base.aisle },
-          ...(isAllowed(flavor.citrus.name) ? [flavor.citrus] : []),
-          flavor.seasoning
+          { name: veg.label, amount: veg.amount, unit: veg.unit, aisle: veg.aisle },
+          { name: prot.label, amount: prot.amount, unit: prot.unit, aisle: prot.aisle },
+          { name: aroma.extra, amount: aroma.amt, unit: aroma.unit, aisle: aroma.aisle },
+          { name: base.label, amount: base.amount, unit: base.unit, aisle: base.aisle },
+          { name: aroma.spice, amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
         ];
+
+        if (cleanFocus && !ingredients.some((i) => i.name.toLowerCase().includes(cleanFocus.toLowerCase()))) {
+          ingredients.splice(1, 0, {
+            name: cleanFocus,
+            amount: 150,
+            unit: 'g',
+            aisle: 'Gemüse & Kräuter'
+          });
+        }
+
+        const currentSeason = getCurrentSeason();
 
         return {
           id: `mix_${Date.now()}`,
-          title: `${flavor.cuisine}: ${vegPair[0].name}-${protein.name}-${method.name} mit ${base.name}`,
+          title,
           category,
-          cuisine: flavor.cuisine,
-          group: base.group || protein.group || 'bowl-grain',
-          seasons: [activeSeason],
-          time: state.dietMode === 'quick' ? Math.min(method.time, 22) : method.time,
-          description: `Kreative ${activeSeason}-Mix-Idee (${flavor.spices}) mit ${vegPair.map((v) => v.name).join(' & ')}, ${protein.name} und ${base.name}.`,
+          cuisine: aroma.cuisine,
+          group: `mix_${base.label.toLowerCase()}`,
+          seasons: [currentSeason],
+          time: 25,
+          description: `Kreativer Mix aus ${veg.label}, ${prot.label} und ${base.label} mit ${aroma.spice}.`,
           ingredients,
           steps: [
-            `${base.name} vorbereiten (${base.step}).`,
-            `${vegPair.map((v) => v.name).join(' und ')} klein schneiden und zusammen mit ${protein.name} und ${flavor.seasoning.name} ${method.verb}.`,
-            `Mit ${flavor.citrus.name} abschmecken und zusammen mit ${base.name} servieren.`
+            `${base.label} vorbereiten und ${base.verb}.`,
+            `${veg.label} und ${prot.label} mit ${aroma.spice} in der Pfanne aromatisch anbraten.`,
+            `${aroma.extra} unterheben, abschmecken und gemeinsam geniessen.`
           ]
         };
       }
 
+      /* PREFS & VERLAUF RENDERING */
+      function renderPrefsAndHistory() {
+        const noGoChips = document.getElementById('noGoChips');
+        noGoChips.innerHTML = '';
+        if (!state.noGoItems.length) {
+          noGoChips.innerHTML = '<span style="font-size: 0.8rem; color: var(--text-muted);">Keine zusätzlichen No-Gos hinterlegt.</span>';
+        } else {
+          state.noGoItems.forEach((item, idx) => {
+            const chip = document.createElement('span');
+            chip.className = 'chip nogo';
+            chip.innerHTML = `<span>${escapeHtml(item)}</span><button type="button" aria-label="${escapeHtml(item)} entfernen">×</button>`;
+            chip.querySelector('button').addEventListener('click', () => {
+              state.noGoItems.splice(idx, 1);
+              persistState(true);
+              renderPrefsAndHistory();
+            });
+            noGoChips.appendChild(chip);
+          });
+        }
+
+        const entries = Object.entries(state.lastUsed || {})
+          .map(([id, ts]) => ({ recipe: findRecipeById(id), ts: Number(ts) || 0 }))
+          .filter((x) => x.recipe && x.ts > 0)
+          .sort((a, b) => b.ts - a.ts);
+
+        document.getElementById('historySummary').textContent =
+          `Markierte Kochwochen: ${state.cookedWeeksCount} · Erfasste Rezepte im Verlauf: ${entries.length}`;
+
+        const histList = document.getElementById('historyList');
+        histList.innerHTML = '';
+        entries.slice(0, 14).forEach(({ recipe, ts }) => {
+          const d = new Date(ts);
+          const dateStr = `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.`;
+          const b = document.createElement('span');
+          b.className = 'badge';
+          b.textContent = `${recipe.title} (${dateStr})`;
+          histList.appendChild(b);
+        });
+      }
+
+      /* SYNC MODAL */
+      function renderSyncModal() {
+        updateSyncBadge();
+        document.getElementById('supabaseUrlInput').value = syncConfig.projectUrl || '';
+        document.getElementById('supabaseKeyInput').value = syncConfig.apiKey || '';
+        document.getElementById('roomCodeInput').value = syncConfig.roomId || '';
+        document.getElementById('inviteLinkInput').value = getRoomUrl(syncConfig.roomId || '');
+      }
+
       function copyTextWithFallback(text, successMsg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
+        if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(
             () => showBanner(successMsg),
             () => execCopyFallback(text, successMsg)
@@ -4007,6 +4647,18 @@
           persistState(true);
           renderHeaderAndControls();
           renderShoppingList();
+        });
+
+        // Rezept-Katalog Suche & Saison-Toggle
+        document.getElementById('catalogSearchInput').addEventListener('input', () => {
+          renderCatalogGrid();
+        });
+
+        document.getElementById('btnCatalogSeasonOnly').addEventListener('click', () => {
+          state.catalogSeasonOnly = !state.catalogSeasonOnly;
+          persistState(true);
+          renderHeaderAndControls();
+          renderCatalogGrid();
         });
 
         // Kühlschrank "Was muss weg?"
@@ -4097,7 +4749,10 @@
           const box = document.getElementById('mixOutput');
           box.style.display = 'flex';
           box.innerHTML = `
-            <strong style="font-size: 1rem;">${escapeHtml(lastMixRecipe.title)}</strong>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="recipe-thumb recipe-thumb-sm">${getRecipeSvgThumbnail(lastMixRecipe)}</div>
+              <strong style="font-size: 1rem;">${escapeHtml(lastMixRecipe.title)}</strong>
+            </div>
             <span style="font-size: 0.84rem; color: var(--text-secondary);">${escapeHtml(lastMixRecipe.description)}</span>
             <div class="badge-row">
               <span class="badge ${getCategoryBadgeClass(lastMixRecipe.category)}">${escapeHtml(lastMixRecipe.category)}</span>
@@ -4119,6 +4774,7 @@
           state.customRecipes.unshift(lastMixRecipe);
           state.favorites.push(lastMixRecipe.id);
           persistState(true);
+          renderCatalogGrid();
           document.getElementById('btnSaveMixRecipe').style.display = 'none';
           document.getElementById('prefsModal').classList.remove('open');
           showBanner(`🎲 „${lastMixRecipe.title}“ in den Rezept-Pool übernommen!`);
@@ -4137,6 +4793,7 @@
           });
           input.value = '';
           persistState(true);
+          renderHeaderAndControls();
           renderPrefsAndHistory();
         });
 
@@ -4159,7 +4816,7 @@
           showBanner('Verlauf zurückgesetzt.');
         });
 
-        // Eigenes Rezept speichern
+        // Eigenes Rezept speichern (inkl. strikter Prüfung gegen Geiss, Schaf & Lamm)
         document.getElementById('customRecipeForm').addEventListener('submit', (ev) => {
           ev.preventDefault();
           const title = document.getElementById('customTitle').value.trim();
@@ -4168,10 +4825,16 @@
           const time = Math.max(5, Number(document.getElementById('customTime').value) || 25);
           const group = document.getElementById('customGroup').value.trim() || title.toLowerCase();
           const description = document.getElementById('customDesc').value.trim() || 'Eigenes gespeichertes Rezept.';
+          const rawIngredients = document.getElementById('customIngredients').value;
+          const rawSteps = document.getElementById('customSteps').value;
 
-          const ingredients = document
-            .getElementById('customIngredients')
-            .value.split('\n')
+          if (containsForbiddenAnimalOrigin(`${title} ${description} ${rawIngredients} ${rawSteps}`)) {
+            showBanner('🚫 Zutaten von Ziege/Geiss, Schaf oder Lamm sind nicht erlaubt.');
+            return;
+          }
+
+          const ingredients = rawIngredients
+            .split('\n')
             .map((l) => l.trim())
             .filter(Boolean)
             .map((line) => {
@@ -4187,9 +4850,8 @@
               return { amount: 0, unit: '', name: line, aisle: 'Vorrat & Trockenware' };
             });
 
-          const steps = document
-            .getElementById('customSteps')
-            .value.split('\n')
+          const steps = rawSteps
+            .split('\n')
             .map((s) => s.trim())
             .filter(Boolean);
 
@@ -4209,6 +4871,7 @@
           state.customRecipes.unshift(created);
           state.favorites.push(created.id);
           persistState(true);
+          renderCatalogGrid();
           ev.target.reset();
           document.getElementById('customTime').value = '25';
           document.getElementById('prefsModal').classList.remove('open');
@@ -4276,6 +4939,16 @@
             return;
           }
           await pullFromSupabase(true);
+        });
+
+        document.getElementById('btnPushNow').addEventListener('click', async () => {
+          if (!syncConfig.projectUrl || !syncConfig.apiKey) {
+            showBanner('Bitte zuerst Supabase Project URL und API Key speichern.');
+            return;
+          }
+          state.updatedAt = Date.now();
+          writeItem(STATE_KEY, state);
+          await pushToSupabase(true);
         });
 
         document.getElementById('btnClearCloudConfig').addEventListener('click', () => {
@@ -4361,7 +5034,6 @@
             }
           });
 
-          // Periodischer Live-Refresh alle 25 Sekunden, wenn mit Supabase verbunden
           window.setInterval(() => {
             if (
               syncConfig.projectUrl &&
