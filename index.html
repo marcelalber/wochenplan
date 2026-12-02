@@ -6,29 +6,31 @@
   <title>Wochenplan – Gesund, vegetarisch &amp; flexibel</title>
   <style>
     :root {
-      --bg-page: #f7f6f2;
+      --bg-page: #f7f5ef;
       --bg-surface: #ffffff;
-      --bg-subtle: #f1efe9;
-      --bg-hover: #eae6dc;
+      --bg-subtle: #efece3;
+      --bg-hover: #e5e0d3;
       --text-main: #1b221e;
-      --text-secondary: #535d57;
-      --text-muted: #7c8680;
-      --border: #e3dfd4;
-      --border-strong: #cfc9ba;
-      --primary: #1f5c43;
-      --primary-hover: #174733;
-      --primary-soft: #e8f3ee;
-      --primary-border: #bddbc9;
-      --amber: #d97706;
-      --amber-soft: #fef3c7;
-      --amber-text: #92400e;
-      --danger: #b91c1c;
-      --danger-soft: #fee2e2;
+      --text-secondary: #515b55;
+      --text-muted: #78827c;
+      --border: #dfd9cb;
+      --border-strong: #c9c1af;
+      --primary: #1d5c42;
+      --primary-hover: #154531;
+      --primary-soft: #e6f2ec;
+      --primary-border: #b8dac9;
+      --amber: #c96a08;
+      --amber-soft: #fef2dc;
+      --amber-text: #8c4600;
+      --danger: #b42318;
+      --danger-soft: #fee4e2;
+      --info-soft: #e0f2fe;
+      --info-text: #075985;
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
       --shadow-sm: 0 2px 8px rgba(27, 34, 30, 0.05);
-      --shadow-md: 0 10px 28px rgba(27, 34, 30, 0.09);
+      --shadow-md: 0 12px 28px rgba(27, 34, 30, 0.1);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -64,12 +66,12 @@
     }
 
     .app-shell {
-      max-width: 1340px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
+      padding: 20px 18px 56px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     /* HEADER & STEUERLEISTE */
@@ -81,7 +83,7 @@
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .topbar-head {
@@ -113,16 +115,50 @@
 
     .brand h1 {
       margin: 0;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--text-main);
     }
 
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.86rem;
+    .brand-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 3px;
+      font-size: 0.84rem;
       color: var(--text-secondary);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .sync-pill.connected {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .sync-pill.syncing {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+      color: var(--amber-text);
+    }
+
+    .sync-pill.error {
+      background: var(--danger-soft);
+      border-color: #fda29b;
+      color: var(--danger);
     }
 
     .primary-actions {
@@ -136,13 +172,13 @@
       background: var(--primary);
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       padding: 10px 16px;
       border-radius: var(--radius-md);
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      box-shadow: 0 2px 6px rgba(31, 92, 67, 0.22);
+      box-shadow: 0 2px 6px rgba(29, 92, 66, 0.22);
     }
 
     .btn-primary:hover {
@@ -154,12 +190,12 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 9px 14px;
+      font-size: 0.86rem;
+      padding: 9px 13px;
       border-radius: var(--radius-md);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .btn-secondary:hover {
@@ -171,8 +207,8 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      padding-top: 14px;
+      gap: 10px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
     }
 
@@ -196,13 +232,13 @@
     .stepper {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .stepper-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       font-weight: 800;
@@ -216,10 +252,10 @@
     }
 
     .stepper-val {
-      min-width: 20px;
+      min-width: 18px;
       text-align: center;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .segmented {
@@ -254,7 +290,7 @@
     .toggle-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       padding: 7px 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
@@ -277,7 +313,7 @@
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
       color: var(--primary);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
     }
 
@@ -290,7 +326,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px 20px;
+      padding: 13px 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
@@ -308,20 +344,16 @@
     }
 
     .fridge-title {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       white-space: nowrap;
     }
 
     .fridge-form {
       display: flex;
       gap: 6px;
-      flex: 1 1 240px;
-      max-width: 420px;
+      flex: 1 1 250px;
+      max-width: 440px;
     }
 
     .text-input, .select-input, .textarea-input {
@@ -403,7 +435,6 @@
       margin: 0;
       font-size: 1.08rem;
       font-weight: 800;
-      color: var(--text-main);
     }
 
     .section-sub {
@@ -458,7 +489,6 @@
     .day-name {
       font-weight: 800;
       font-size: 0.95rem;
-      color: var(--text-main);
       min-width: 86px;
     }
 
@@ -522,15 +552,14 @@
 
     .recipe-title {
       margin: 0;
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--text-main);
       line-height: 1.32;
     }
 
     .recipe-desc {
       margin: 0;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-secondary);
     }
 
@@ -559,8 +588,8 @@
     }
 
     .badge.veggie {
-      background: #e0f2fe;
-      color: #075985;
+      background: var(--info-soft);
+      color: var(--info-text);
     }
 
     .badge.fish {
@@ -569,7 +598,7 @@
     }
 
     .badge.meat {
-      background: #fee2e2;
+      background: var(--danger-soft);
       color: #991b1b;
     }
 
@@ -636,7 +665,7 @@
     }
 
     .aisle-title {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -653,7 +682,7 @@
       border-radius: var(--radius-sm);
       background: var(--bg-page);
       border: 1px solid transparent;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .shop-item:hover {
@@ -687,7 +716,6 @@
 
     .shop-name {
       font-weight: 600;
-      color: var(--text-main);
     }
 
     .shop-amount {
@@ -707,7 +735,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 120;
     }
 
     .modal-backdrop.open {
@@ -720,7 +748,7 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 22px;
@@ -740,7 +768,7 @@
 
     .modal-head h2 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
     }
 
@@ -780,7 +808,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
 
     .tabs-bar {
@@ -794,7 +822,7 @@
     }
 
     .tab-btn {
-      flex: 1 1 150px;
+      flex: 1 1 140px;
       padding: 8px 10px;
       border-radius: var(--radius-sm);
       font-size: 0.84rem;
@@ -839,6 +867,12 @@
       margin-bottom: 4px;
     }
 
+    .field-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
     .gen-box {
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
@@ -847,6 +881,19 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .link-copy-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
     }
   </style>
 </head>
@@ -859,11 +906,16 @@
           <div class="brand-icon" aria-hidden="true">🥗</div>
           <div>
             <h1>Wochenplan – Gesund, vegetarisch &amp; flexibel</h1>
-            <p>Abwechslungsreiche Wochenplanung mit Anti-Wiederholungsschutz &amp; automatischer Einkaufsliste</p>
+            <div class="brand-sub">
+              <span>2-Personen-Haushalt · Mo–So · 40 Rezepte + Mix-Generator</span>
+              <span class="sync-pill" id="headerSyncBadge">Lokal (Offline-Modus)</span>
+              <span class="badge" id="headerRoomBadge">Raum: –</span>
+            </div>
           </div>
         </div>
         <div class="primary-actions">
-          <button type="button" class="btn-secondary" id="btnOpenModal">⚙️ Einstellungen &amp; Ideen</button>
+          <button type="button" class="btn-secondary" id="btnOpenSync">☁️ Sync &amp; Backup</button>
+          <button type="button" class="btn-secondary" id="btnOpenPrefs">⚙️ Einstellungen &amp; Ideen</button>
           <button type="button" class="btn-primary" id="btnGenerateWeek">✨ Neuer Wochenplan</button>
         </div>
       </div>
@@ -879,9 +931,9 @@
         </div>
 
         <div class="segmented" role="group" aria-label="Ernährungs-Modus">
-          <button type="button" class="seg-btn" data-diet="veg">🌱 Rein vegetarisch</button>
-          <button type="button" class="seg-btn active" data-diet="flex">🌿 Flexitarisch</button>
-          <button type="button" class="seg-btn" data-diet="balanced">🍽️ Ausgewogen (Fleisch &amp; Fisch)</button>
+          <button type="button" class="seg-btn active" data-diet="flex">🌿 Flexitarisch / Ausgewogen</button>
+          <button type="button" class="seg-btn" data-diet="veg">🌱 Vegetarisch</button>
+          <button type="button" class="seg-btn" data-diet="quick">⚡ Schnell &amp; Leicht</button>
         </div>
 
         <button type="button" class="toggle-pill" id="btnToggleMax30">⏱️ Unter der Woche max. 30 Min.</button>
@@ -892,7 +944,7 @@
     </header>
 
     <!-- "WAS MUSS WEG?" KÜHLSCHRANKLEISTE -->
-    <section class="fridge-bar" aria-label="Kühlschrank-Reste">
+    <section class="fridge-bar" aria-label="Was muss weg? Kühlschrank-Reste">
       <div class="fridge-left">
         <span class="fridge-title">🧊 Was muss weg?</span>
         <form class="fridge-form" id="fridgeForm">
@@ -900,7 +952,7 @@
             type="text"
             class="text-input"
             id="fridgeInput"
-            placeholder="Zutat eintippen, z. B. Zucchini, Feta, Kichererbsen..."
+            placeholder="Vorhandene Zutat eintippen, z. B. Zucchini, Feta, Brokkoli..."
             aria-label="Vorhandene Zutat"
           />
           <button type="submit" class="btn-secondary">Einplanen</button>
@@ -915,8 +967,8 @@
       <section aria-label="Wochenplan Montag bis Sonntag">
         <div class="section-header">
           <div>
-            <h2>Dein Wochenplan (Mo – So)</h2>
-            <span class="section-sub">Klicke auf den Rhythmus-Badge pro Tag, um zwischen Frisch kochen, Resten oder Auswärts zu wechseln.</span>
+            <h2>Wochenplan (Montag – Sonntag)</h2>
+            <span class="section-sub">Klicke auf den Status pro Tag (Kochen · Reste · Frei) oder tausche einzelne Gerichte aus.</span>
           </div>
         </div>
         <div class="week-list" id="weekList"></div>
@@ -930,7 +982,7 @@
             <span class="section-sub" id="shoppingCounter">0 Artikel</span>
           </div>
           <div class="shopping-tools">
-            <button type="button" class="toggle-pill" id="btnTogglePantry">🧂 Vorratsschrank ausblenden</button>
+            <button type="button" class="toggle-pill" id="btnTogglePantry">🧂 Gewürze &amp; Öle ausblenden</button>
             <button type="button" class="btn-secondary" id="btnCopyList">📋 Kopieren</button>
             <button type="button" class="btn-secondary" id="btnClearChecks">↺ Reset</button>
           </div>
@@ -939,7 +991,7 @@
               type="text"
               class="text-input"
               id="customShopInput"
-              placeholder="Eigenen Artikel ergänzen (z. B. Hafermilch)..."
+              placeholder="Eigenen Artikel hinzufügen (z. B. Hafermilch)..."
               aria-label="Eigenen Artikel hinzufügen"
             />
             <button type="submit" class="btn-secondary">+</button>
@@ -967,72 +1019,106 @@
         <ul class="detail-list" id="detailIngredients"></ul>
       </div>
       <div class="detail-section">
-        <h3>Zubereitung</h3>
+        <h3>Zubereitungsschritte</h3>
         <ol class="detail-list" id="detailSteps"></ol>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: EINSTELLUNGEN & IDEEN (3 TABS) -->
+  <!-- MODAL 2: EINSTELLUNGEN, KREATIVER MIX-GENERATOR & VERLAUF -->
   <div class="modal-backdrop" id="prefsModal" role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h2 id="prefsTitle">Einstellungen &amp; kreative Rezeptideen</h2>
+          <h2 id="prefsTitle">Einstellungen, Mix-Generator &amp; Verlauf</h2>
           <p style="margin: 3px 0 0; font-size: 0.84rem; color: var(--text-secondary);">
-            Verwalte No-Go-Zutaten, speichere eigene Lieblingsgerichte oder generiere komplett neue Rezepte.
+            Kombiniere neue Rezepte, verwalte No-Gos, speichere eigene Gerichte und prüfe die Nutzungshistorie.
           </p>
         </div>
-        <button type="button" class="close-btn" id="btnCloseModal" aria-label="Schliessen">×</button>
+        <button type="button" class="close-btn" id="btnClosePrefs" aria-label="Schliessen">×</button>
       </div>
 
       <div class="tabs-bar" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="tabPrefs">🚫 Vorlieben &amp; Verlauf</button>
-        <button type="button" class="tab-btn" data-tab="tabCustom">✍️ Eigenes Rezept</button>
-        <button type="button" class="tab-btn" data-tab="tabGenerator">🎲 Kreativer Generator</button>
+        <button type="button" class="tab-btn active" data-tab="tabMixGen">🎲 Kreativer Mix-Generator</button>
+        <button type="button" class="tab-btn" data-tab="tabPrefsHistory">🚫 No-Gos &amp; Verlauf</button>
+        <button type="button" class="tab-btn" data-tab="tabCustomRecipe">✍️ Eigenes Rezept</button>
       </div>
 
-      <!-- TAB A: VORLIEBEN & NO-GO-ZUTATEN -->
-      <div class="tab-content active" id="tabPrefs">
+      <!-- TAB 1: KREATIVER MIX-GENERATOR -->
+      <div class="tab-content active" id="tabMixGen">
+        <div class="detail-section">
+          <h3>Kreative Rezept-Kombination erstellen</h3>
+          <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
+            Mischt Kohlenhydrat-Basis, Hauptprotein/Gemüse, Aroma/Gewürzprofil und Zubereitungsart zu einem vollständigen Rezept – ohne eure No-Go-Zutaten.
+          </p>
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="mixFocusInput">Wunsch-Zutat oder Fokus (optional)</label>
+              <input type="text" class="text-input" id="mixFocusInput" placeholder="z. B. Süsskartoffel, Halloumi, Lachs, Linsen" />
+            </div>
+            <div>
+              <label class="field-label" for="mixStyleSelect">Richtung / Stil</label>
+              <select class="select-input" id="mixStyleSelect">
+                <option value="auto">Passend zum aktuellen Ernährungsmodus</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Vegetarisch">Vegetarisch</option>
+                <option value="Fisch">Fisch</option>
+                <option value="Fleisch">Fleisch</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+            <button type="button" class="btn-primary" id="btnCreateMix">🎲 Neues Mix-Rezept generieren</button>
+            <button type="button" class="btn-secondary" id="btnSaveMixRecipe" style="display: none;">➕ In Rezept-Pool übernehmen</button>
+          </div>
+
+          <div class="gen-box" id="mixOutput" style="display: none; margin-top: 12px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: NO-GOS & VERLAUF (lastUsed) -->
+      <div class="tab-content" id="tabPrefsHistory">
         <div class="detail-section">
           <h3>No-Go-Zutaten ausschliessen</h3>
           <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
-            Rezepte mit diesen Zutaten werden bei neuen Plänen und beim Tauschen automatisch übersprungen.
+            Gerichte mit diesen Zutaten werden beim Planen, Tauschen und Mixen automatisch ausgefiltert.
           </p>
           <form style="display: flex; gap: 8px;" id="noGoForm">
             <input
               type="text"
               class="text-input"
               id="noGoInput"
-              placeholder="z. B. Pilze, Koriander, Oliven, Sellerie..."
+              placeholder="z. B. Koriander, Oliven, Sellerie, Pilze..."
               aria-label="No-Go-Zutat"
             />
-            <button type="submit" class="btn-secondary">Ausschliessen</button>
+            <button type="submit" class="btn-secondary">Hinzufügen</button>
           </form>
           <div class="chip-list" id="noGoChips" style="margin-top: 10px;"></div>
         </div>
 
         <div class="detail-section">
-          <h3>Wiederholungsschutz &amp; Verlauf</h3>
+          <h3>Verlauf &amp; Anti-Wiederholungsschutz (lastUsed)</h3>
           <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
-            Merke dir die aktuelle Woche als gekocht, damit diese Gerichte in den nächsten Wochen seltener vorgeschlagen werden.
+            Lange nicht genutzte oder neue Rezepte werden automatisch höher gewichtet. Du kannst die aktuelle Woche auch explizit als gekocht markieren.
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
             <button type="button" class="btn-primary" id="btnMarkWeekCooked">📌 Aktuelle Woche als gekocht merken</button>
             <button type="button" class="btn-secondary" id="btnResetHistory">Verlauf zurücksetzen</button>
           </div>
           <p id="historySummary" style="margin: 10px 0 0; font-size: 0.82rem; color: var(--text-secondary);"></p>
+          <div class="history-list" id="historyList"></div>
         </div>
       </div>
 
-      <!-- TAB B: EIGENES REZEPT HINZUFÜGEN -->
-      <div class="tab-content" id="tabCustom">
+      <!-- TAB 3: EIGENES REZEPT HINZUFÜGEN -->
+      <div class="tab-content" id="tabCustomRecipe">
         <form class="detail-section" id="customRecipeForm">
-          <h3>Eigenes Rezept hinzufügen (Basis für 2 Personen)</h3>
+          <h3>Eigenes Rezept speichern (Basis für 2 Personen)</h3>
           <div class="form-grid">
             <div>
               <label class="field-label" for="customTitle">Rezepttitel *</label>
-              <input type="text" class="text-input" id="customTitle" required placeholder="z. B. Kürbis-Linsen-Curry" />
+              <input type="text" class="text-input" id="customTitle" required placeholder="z. B. Kichererbsen-Spinat-Pfanne" />
             </div>
             <div>
               <label class="field-label" for="customCategory">Kategorie</label>
@@ -1048,14 +1134,14 @@
               <input type="number" class="text-input" id="customTime" min="5" max="180" value="25" />
             </div>
             <div>
-              <label class="field-label" for="customCuisine">Küchenstil / Richtung</label>
-              <input type="text" class="text-input" id="customCuisine" placeholder="z. B. Mediterran, Asiatisch, Alpin" />
+              <label class="field-label" for="customGroup">Hauptzutaten-Gruppe / Stil</label>
+              <input type="text" class="text-input" id="customGroup" placeholder="z. B. Hülsenfrüchte, Pasta, Bowl" />
             </div>
           </div>
 
           <div style="margin-top: 10px;">
             <label class="field-label" for="customDesc">Kurzbeschreibung</label>
-            <input type="text" class="text-input" id="customDesc" placeholder="Kurzer Appetizer zum Gericht..." />
+            <input type="text" class="text-input" id="customDesc" placeholder="Kurze Beschreibung des Gerichts..." />
           </div>
 
           <div style="margin-top: 10px;">
@@ -1066,8 +1152,11 @@
               class="textarea-input"
               id="customIngredients"
               rows="4"
-              placeholder="250 | g | Hokkaido-Kürbis | Gemüse &amp; Kräuter&#10;150 | g | Rote Linsen | Vorrat&#10;200 | ml | Kokosmilch | Vorrat&#10;1 | EL | Olivenöl | Vorratsschrank"
+              placeholder="200 | g | Kichererbsen | Vorrat &amp; Trockenware&#10;150 | g | Babyspinat | Gemüse &amp; Kräuter&#10;120 | g | Feta | Kühlregal &amp; Milchprodukte&#10;2 | EL | Olivenöl | Gewürze &amp; Öle"
             ></textarea>
+            <div class="field-hint">
+              Kategorien: Gemüse &amp; Kräuter · Kühlregal &amp; Milchprodukte · Vorrat &amp; Trockenware · Gewürze &amp; Öle · Sonstiges
+            </div>
           </div>
 
           <div style="margin-top: 10px;">
@@ -1076,7 +1165,7 @@
               class="textarea-input"
               id="customSteps"
               rows="3"
-              placeholder="Kürbis würfeln und in Öl kurz anrösten.&#10;Linsen und Kokosmilch zugeben und 15 Minuten köcheln lassen."
+              placeholder="Zwiebel und Kichererbsen in Olivenöl anbraten.&#10;Spinat unterheben, mit Feta toppen und servieren."
             ></textarea>
           </div>
 
@@ -1085,37 +1174,91 @@
           </div>
         </form>
       </div>
+    </div>
+  </div>
 
-      <!-- TAB C: KREATIVER REZEPT-GENERATOR -->
-      <div class="tab-content" id="tabGenerator">
-        <div class="detail-section">
-          <h3>Kreativer Rezept-Generator</h3>
-          <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
-            Kombiniert Sättigungsbasis, Hauptzutat, Gemüse, Aroma/Gewürz und Zubereitungsart zu einem brandneuen Rezept – passend zu eurem Ernährungsmodus und ohne eure No-Go-Zutaten.
+  <!-- MODAL 3: CLOUD SYNC & BACKUP -->
+  <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="syncTitle">☁️ Sync &amp; Backup (Haushalts-Raum)</h2>
+          <p style="margin: 3px 0 0; font-size: 0.84rem; color: var(--text-secondary);">
+            Teile euren Wochenplan und die Einkaufsliste über <code>?haushalt=...</code> mit Supabase REST API oder sichere als JSON.
           </p>
-          <div class="form-grid">
-            <div>
-              <label class="field-label" for="genWishInput">Wunsch-Zutat (optional)</label>
-              <input type="text" class="text-input" id="genWishInput" placeholder="z. B. Brokkoli, Halloumi, Lachs, Süsskartoffel" />
-            </div>
-            <div>
-              <label class="field-label" for="genCatSelect">Gewünschte Kategorie</label>
-              <select class="select-input" id="genCatSelect">
-                <option value="auto">Passend zum aktuellen Ernährungsmodus</option>
-                <option value="Vegan">Vegan</option>
-                <option value="Vegetarisch">Vegetarisch</option>
-                <option value="Fisch">Fisch</option>
-                <option value="Fleisch">Fleisch</option>
-              </select>
-            </div>
-          </div>
+        </div>
+        <button type="button" class="close-btn" id="btnCloseSync" aria-label="Schliessen">×</button>
+      </div>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
-            <button type="button" class="btn-primary" id="btnRunGenerator">🎲 Neues Rezept kombinieren</button>
-            <button type="button" class="btn-secondary" id="btnSaveGenRecipe" style="display: none;">➕ In Sammlung übernehmen</button>
-          </div>
+      <div class="detail-section">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <h3>Live-Sync Status</h3>
+          <span class="sync-pill" id="modalSyncStatus">Lokal (Offline-Modus)</span>
+        </div>
+        <p id="syncDetailMessage" style="margin: 0 0 10px; font-size: 0.83rem; color: var(--text-secondary);">
+          Ohne Supabase-Zugangsdaten arbeitet die App lokal im Browser (inkl. Offline-Puffer).
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn-secondary" id="btnSyncNow">🔄 Jetzt synchronisieren</button>
+          <button type="button" class="btn-secondary" id="btnClearCloudConfig">Lokal-Modus aktivieren</button>
+        </div>
+      </div>
 
-          <div class="gen-box" id="genOutput" style="display: none; margin-top: 12px;"></div>
+      <form class="detail-section" id="syncConfigForm">
+        <h3>Supabase REST API &amp; Haushalts-Raum</h3>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="supabaseUrlInput">Supabase Project URL</label>
+            <input
+              type="url"
+              class="text-input"
+              id="supabaseUrlInput"
+              placeholder="https://gffnzfrxgtqowdko.supabase.co"
+            />
+            <div class="field-hint">Endpunkt nutzt automatisch <code>/rest/v1/household_plans</code>.</div>
+          </div>
+          <div>
+            <label class="field-label" for="supabaseKeyInput">API Key (anon / publishable)</label>
+            <input
+              type="password"
+              class="text-input"
+              id="supabaseKeyInput"
+              placeholder="Öffentlicher anon / publishable Key"
+            />
+            <div class="field-hint">Wird nur im Browser dieses Geräts gespeichert.</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 10px;">
+          <label class="field-label" for="roomCodeInput">Raum-Code (?haushalt=...)</label>
+          <div class="link-copy-row">
+            <input type="text" class="text-input" id="roomCodeInput" placeholder="z. B. heim-k7m2-p9x4" />
+            <button type="button" class="btn-secondary" id="btnNewRoomCode">🎲 Neu</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <label class="field-label" for="inviteLinkInput">Einladungs-Link für den 2-Personen-Haushalt</label>
+          <div class="link-copy-row">
+            <input type="text" class="text-input" id="inviteLinkInput" readonly />
+            <button type="button" class="btn-secondary" id="btnCopyInviteLink">🔗 Einladungs-Link kopieren</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px; display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="submit" class="btn-primary">💾 Verbindung speichern &amp; syncen</button>
+        </div>
+      </form>
+
+      <div class="detail-section">
+        <h3>JSON-Backup (Export &amp; Import)</h3>
+        <p style="margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary);">
+          Exportiert oder importiert Wochenplan, Favoriten, eigene Rezepte, No-Gos, Verlauf und Einkaufsliste als JSON.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn-secondary" id="btnExportJson">⬇️ JSON exportieren</button>
+          <button type="button" class="btn-secondary" id="btnImportJsonTrigger">⬆️ JSON importieren</button>
+          <input type="file" id="importJsonFile" accept="application/json,.json" style="display: none;" />
         </div>
       </div>
     </div>
@@ -1135,23 +1278,22 @@
         { key: 'So', label: 'Sonntag', isWeekend: true }
       ];
 
-      const AISLE_ORDER = [
+      const AISLES = [
         'Gemüse & Kräuter',
         'Kühlregal & Milchprodukte',
-        'Vorrat',
-        'Fleisch & Fisch',
-        'Vorratsschrank',
+        'Vorrat & Trockenware',
+        'Gewürze & Öle',
         'Sonstiges'
       ];
 
-      // 40 abwechslungsreiche Rezepte (Basis für 2 Personen)
-      const INITIAL_RECIPES = [
+      // 40 abwechslungsreiche, gesunde Rezepte (Basis für 2 Personen)
+      const RECIPES_40 = [
         {
           id: 'r01',
           title: 'Mediterrane Zucchini-Feta-Pfanne mit Couscous',
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
-          group: 'Couscous',
+          group: 'bowl-grain',
           time: 22,
           description: 'Knackige Zucchini, Cherrytomaten und cremiger Feta auf lockerem Zitronen-Couscous.',
           ingredients: [
@@ -1159,12 +1301,12 @@
             { name: 'Cherrytomaten', amount: 180, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Bio-Zitrone', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Feta', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Vollkorn-Couscous', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Vollkorn-Couscous', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Couscous mit heisser Gemüsebrühe übergiessen und 5 Minuten zugedeckt quellen lassen.',
-            'Zucchini in Halbmonde schneiden, Tomaten halbieren und in Olivenöl 7 Minuten kräftig anbraten.',
+            'Zucchini in Halbmonde schneiden, Tomaten halbieren und in Olivenöl 7 Minuten anbraten.',
             'Couscous auflockern, mit Gemüse anrichten, Feta darüber bröckeln und mit Zitronensaft verfeinern.'
           ]
         },
@@ -1173,21 +1315,21 @@
           title: 'Aromatisches Rotlinsen-Dal mit Babyspinat',
           category: 'Vegan',
           cuisine: 'Orientalisch',
-          group: 'Hülsenfrüchte',
+          group: 'legumes',
           time: 25,
           description: 'Wärmende rote Linsen in cremiger Kokos-Curry-Sauce mit frischem Babyspinat und Basmatireis.',
           ingredients: [
             { name: 'Babyspinat', amount: 120, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Rote Linsen', amount: 180, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Kokosmilch', amount: 250, unit: 'ml', aisle: 'Vorrat' },
-            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Currypulver & Öl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Rote Linsen', amount: 180, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Kokosmilch', amount: 250, unit: 'ml', aisle: 'Vorrat & Trockenware' },
+            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Currypulver & Rapsöl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Basmatireis nach Packungsanleitung garen.',
             'Zwiebel würfeln, in Öl glasig dünsten und Currypulver kurz mitrösten.',
-            'Rote Linsen, Kokosmilch und 200 ml Wasser zugeben, 15 Minuten köcheln lassen und zum Schluss den Spinat unterheben.'
+            'Rote Linsen, Kokosmilch und 200 ml Wasser zugeben, 15 Minuten köcheln lassen und Spinat unterheben.'
           ]
         },
         {
@@ -1195,7 +1337,7 @@
           title: 'Würzige Shakshuka mit Feta & Vollkornbrot',
           category: 'Vegetarisch',
           cuisine: 'Orientalisch',
-          group: 'Eier',
+          group: 'curry-stew',
           time: 25,
           description: 'In fruchtiger Paprika-Tomaten-Sauce pochierte Eier mit Feta, Kreuzkümmel und geröstetem Brot.',
           ingredients: [
@@ -1203,14 +1345,14 @@
             { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Eier', amount: 4, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Feta', amount: 80, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Gehackte Tomaten', amount: 400, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Vollkornbrot', amount: 4, unit: 'Scheiben', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Gehackte Tomaten', amount: 400, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkornbrot', amount: 4, unit: 'Scheiben', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Paprika und Zwiebel würfeln und in Olivenöl 5 Minuten anbraten.',
             'Tomaten und Kreuzkümmel einrühren und 8 Minuten sanft einköcheln lassen.',
-            'Vier Mulden formen, Eier hineinschlagen, Feta darüber streuen und zugedeckt stocken lassen.'
+            'Vier Mulden formen, Eier hineinschlagen, Feta streuen und zugedeckt stocken lassen.'
           ]
         },
         {
@@ -1218,15 +1360,15 @@
           title: 'Vollkorn-Penne mit Brokkoli-Walnuss-Pesto',
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
-          group: 'Pasta',
+          group: 'pasta',
           time: 20,
           description: 'Sämiges grünes Pesto aus Brokkoli, gerösteten Walnüssen und Parmesan auf Vollkorn-Pasta.',
           ingredients: [
             { name: 'Brokkoli', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Parmesan', amount: 45, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Vollkorn-Penne', amount: 220, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Walnüsse', amount: 40, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl', amount: 3, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Vollkorn-Penne', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Walnüsse', amount: 40, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Pfeffer', amount: 3, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Pasta kochen und Brokkoliröschen in den letzten 4 Minuten mitgaren.',
@@ -1239,16 +1381,16 @@
           title: 'Knuspriger Sesam-Tofu mit Brokkoli & Jasminreis',
           category: 'Vegan',
           cuisine: 'Asiatisch',
-          group: 'Reis',
+          group: 'pan-roast',
           time: 25,
           description: 'Goldbraun gebratene Tofuwürfel in Soja-Sesam-Glasur mit knackigem Brokkoli und Duftreis.',
           ingredients: [
             { name: 'Brokkoli', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Naturtofu', amount: 260, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Jasminreis', amount: 150, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Sesamsamen', amount: 2, unit: 'EL', aisle: 'Vorrat' },
-            { name: 'Sojasauce & Sesamöl', amount: 3, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Jasminreis', amount: 150, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Sesamsamen', amount: 2, unit: 'EL', aisle: 'Vorrat & Trockenware' },
+            { name: 'Sojasauce & Sesamöl', amount: 3, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Jasminreis garen. Tofuwürfel trocken tupfen und in etwas Öl rundherum knusprig anbraten.',
@@ -1261,16 +1403,16 @@
           title: 'Süsskartoffel-Schwarzbohnen-Tacos mit Avocado',
           category: 'Vegan',
           cuisine: 'Mexikanisch',
-          group: 'Tortillas',
+          group: 'pan-roast',
           time: 28,
           description: 'Geröstete Süsskartoffelwürfel und schwarze Bohnen in warmen Tortillas mit Limetten-Avocado.',
           ingredients: [
             { name: 'Süsskartoffeln', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Avocado', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Schwarze Bohnen', amount: 240, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Vollkorn-Tortillas', amount: 6, unit: 'Stk.', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Paprikapulver', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Schwarze Bohnen', amount: 240, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkorn-Tortillas', amount: 6, unit: 'Stk.', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Paprikapulver', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Süsskartoffelwürfel mit Öl und Paprikapulver mischen und bei 200 °C ca. 20 Minuten rösten.',
@@ -1283,15 +1425,15 @@
           title: 'Zitronen-Ricotta-Spaghetti mit gebratener Zucchini',
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
-          group: 'Pasta',
+          group: 'pasta',
           time: 20,
           description: 'Leichte, cremige Pasta mit Zitronen-Ricotta, goldbraunen Zucchinischeiben und frischen Kräutern.',
           ingredients: [
             { name: 'Zucchini', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Ricotta', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Vollkorn-Spaghetti', amount: 220, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Vollkorn-Spaghetti', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Kräuter', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Spaghetti bissfest kochen; eine kleine Tasse Kochwasser auffangen.',
@@ -1304,16 +1446,16 @@
           title: 'Kichererbsen-Masala mit warmem Vollkorn-Naan',
           category: 'Vegan',
           cuisine: 'Orientalisch',
-          group: 'Hülsenfrüchte',
+          group: 'curry-stew',
           time: 25,
           description: 'Aromatische Tomaten-Kokos-Sauce mit Kichererbsen und Garam Masala, serviert mit Vollkorn-Naan.',
           ingredients: [
             { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Kichererbsen', amount: 300, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Passierte Tomaten', amount: 300, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Kokosmilch', amount: 150, unit: 'ml', aisle: 'Vorrat' },
-            { name: 'Vollkorn-Naan', amount: 2, unit: 'Stk.', aisle: 'Vorrat' },
-            { name: 'Rapsöl & Garam Masala', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Kichererbsen', amount: 300, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Passierte Tomaten', amount: 300, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Kokosmilch', amount: 150, unit: 'ml', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkorn-Naan', amount: 2, unit: 'Stk.', aisle: 'Vorrat & Trockenware' },
+            { name: 'Rapsöl & Garam Masala', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Zwiebel fein hacken, in Öl anbraten und Garam Masala kurz mitrösten.',
@@ -1326,7 +1468,7 @@
           title: 'Erdnuss-Nudel-Bowl mit Edamame & Karotten',
           category: 'Vegan',
           cuisine: 'Asiatisch',
-          group: 'Pasta',
+          group: 'bowl-grain',
           time: 20,
           description: 'Vollkorn-Nudeln in cremiger Erdnuss-Limetten-Sauce mit Edamame, knackigen Karotten und Gurke.',
           ingredients: [
@@ -1334,9 +1476,9 @@
             { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Edamame (TK)', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Vollkorn-Nudeln', amount: 180, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Erdnussmus', amount: 3, unit: 'EL', aisle: 'Vorrat' },
-            { name: 'Sojasauce & Sesamöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Vollkorn-Nudeln', amount: 180, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Erdnussmus', amount: 3, unit: 'EL', aisle: 'Vorrat & Trockenware' },
+            { name: 'Sojasauce & Sesamöl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Nudeln kochen und Edamame in den letzten 3 Minuten mitgaren.',
@@ -1349,7 +1491,7 @@
           title: 'Buntes Ofengemüse mit Feta, Karotten & Kichererbsen',
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
-          group: 'Ofengemüse',
+          group: 'pan-roast',
           time: 30,
           description: 'Geröstete Zucchini, Karotten und Paprika vom Blech mit cremig gebackenem Feta.',
           ingredients: [
@@ -1357,8 +1499,8 @@
             { name: 'Karotten', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Rote Paprika', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Feta', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Kichererbsen', amount: 180, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Kichererbsen', amount: 180, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Gemüse und Kichererbsen auf einem Backblech verteilen und mit Olivenöl und Oregano mischen.',
@@ -1371,7 +1513,7 @@
           title: 'Cremiges Champignon-Risotto mit Petersilie',
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
-          group: 'Reis',
+          group: 'bowl-grain',
           time: 35,
           description: 'Sämiges Risotto mit kräftig angebratenen Champignons, frischer Petersilie und Parmesan.',
           ingredients: [
@@ -1379,12 +1521,12 @@
             { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Petersilie', amount: 0.5, unit: 'Bund', aisle: 'Gemüse & Kräuter' },
             { name: 'Parmesan', amount: 50, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Risottoreis', amount: 180, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Risottoreis', amount: 180, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Pfeffer', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Champignons in Scheiben schneiden, kräftig anbraten und beiseitestellen.',
-            'Zwiebel und Risottoreis andünsten, nach und nach heisse Gemüsebrühe unter Rühren einarbeiten (ca. 20 Min.).',
+            'Zwiebel und Risottoreis andünsten, nach und nach heisse Gemüsebrühe einarbeiten (ca. 20 Min.).',
             'Pilze, Parmesan und gehackte Petersilie unterheben.'
           ]
         },
@@ -1393,7 +1535,7 @@
           title: 'Ofen-Frittata mit Kartoffeln, Erbsen & Blattsalat',
           category: 'Vegetarisch',
           cuisine: 'Alpin',
-          group: 'Eier',
+          group: 'pan-roast',
           time: 30,
           description: 'Saftige Eier-Kartoffel-Frittata mit süssen Erbsen, Bergkäse und knackigem Blattsalat.',
           ingredients: [
@@ -1402,11 +1544,11 @@
             { name: 'Eier', amount: 5, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Bergkäse', amount: 50, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Erbsen (TK)', amount: 100, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Olivenöl & Essig', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Feine Kartoffelscheiben in Olivenöl 10 Minuten anbraten, Erbsen kurz mitgaren.',
-            'Verquirlte Eier mit Bergkäse darüber giessen und bei 180 °C ca. 10 Minuten fertig stocken lassen.',
+            'Verquirlte Eier mit Bergkäse darüber giessen und bei 180 °C ca. 10 Minuten stocken lassen.',
             'Mit angemachtem Blattsalat servieren.'
           ]
         },
@@ -1415,16 +1557,16 @@
           title: 'Herzhafte Linsen-Bolognese auf Vollkorn-Spaghetti',
           category: 'Vegan',
           cuisine: 'Mediterran',
-          group: 'Pasta',
+          group: 'legumes',
           time: 28,
           description: 'Vollmundige Bolognese aus braunen Linsen, Karotten und Tomaten auf Vollkorn-Spaghetti.',
           ingredients: [
             { name: 'Karotten', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Braune Linsen', amount: 180, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Passierte Tomaten', amount: 350, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Vollkorn-Spaghetti', amount: 220, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Braune Linsen', amount: 180, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Passierte Tomaten', amount: 350, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkorn-Spaghetti', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Spaghetti in Salzwasser bissfest kochen.',
@@ -1437,14 +1579,14 @@
           title: 'Hüttenkäse-Spinat-Pfanne mit Röstkartoffeln',
           category: 'Vegetarisch',
           cuisine: 'Alpin',
-          group: 'Kartoffeln',
+          group: 'pan-roast',
           time: 25,
           description: 'Goldbraune Bratkartoffeln mit jungem Spinat und cremigem, proteinreichem Hüttenkäse.',
           ingredients: [
             { name: 'Kartoffeln', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Babyspinat', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Hüttenkäse', amount: 200, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Rapsöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Rapsöl & Kümmel', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Kartoffeln würfeln und in Rapsöl ca. 15 Minuten knusprig braten.',
@@ -1457,16 +1599,16 @@
           title: 'Kichererbsen-Gurken-Bowl mit Quinoa & Tahini',
           category: 'Vegan',
           cuisine: 'Orientalisch',
-          group: 'Quinoa',
+          group: 'bowl-grain',
           time: 18,
-          description: 'Frische Bowl mit Gurke, Cherrytomaten, Kichererbsen, Quinoa und cremigem Tahini-Zitronen-Dressing.',
+          description: 'Frische Bowl mit Gurke, Cherrytomaten, Kichererbsen, Quinoa und Tahini-Zitronen-Dressing.',
           ingredients: [
             { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Cherrytomaten', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Tahini', amount: 2, unit: 'EL', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Zitronensaft', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Tahini', amount: 2, unit: 'EL', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Zitronensaft', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Quinoa abspülen und in der doppelten Menge Salzwasser 15 Minuten garen.',
@@ -1479,7 +1621,7 @@
           title: 'Gnocchi-Pfanne mit Cherrytomaten & Mozzarella',
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
-          group: 'Kartoffeln',
+          group: 'pasta',
           time: 20,
           description: 'Knusprig gebratene Gnocchi mit saftigen Cherrytomaten, Basilikum und geschmolzenem Mozzarella.',
           ingredients: [
@@ -1487,7 +1629,7 @@
             { name: 'Frisches Basilikum', amount: 1, unit: 'Topf', aisle: 'Gemüse & Kräuter' },
             { name: 'Mozzarella', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Gnocchi (Kühlregal)', amount: 400, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Olivenöl & Knoblauch', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Gnocchi in Olivenöl 6–8 Minuten goldbraun braten.',
@@ -1500,19 +1642,19 @@
           title: 'Zitronen-Lachsfilet mit Kartoffeln & Brokkoli',
           category: 'Fisch',
           cuisine: 'Nordisch',
-          group: 'Fisch',
+          group: 'pan-roast',
           time: 30,
           description: 'Zartes Lachsfilet vom Blech mit goldbraunen Kartoffeln, Brokkoli und frischen Zitronenscheiben.',
           ingredients: [
             { name: 'Kartoffeln', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Brokkoli', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Lachsfilet', amount: 280, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Lachsfilet', amount: 280, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Olivenöl & Dill', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Halbierte Kartoffeln mit Olivenöl und Salz bei 200 °C ca. 15 Minuten vorbacken.',
-            'Brokkoliröschen und Lachsfilets mit Zitronenscheiben aufs Blech geben und 12–14 Minuten fertig garen.'
+            'Brokkoliröschen und Lachsfilets mit Zitronenscheiben aufs Blech geben und 12–14 Minuten garen.'
           ]
         },
         {
@@ -1520,15 +1662,15 @@
           title: 'Forellenfilet mit Gurkensalat & Salzkartoffeln',
           category: 'Fisch',
           cuisine: 'Alpin',
-          group: 'Fisch',
+          group: 'pan-roast',
           time: 28,
           description: 'Auf der Haut knusprig gebratenes Forellenfilet mit Salzkartoffeln und Joghurt-Gurkensalat.',
           ingredients: [
             { name: 'Kartoffeln', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Salatgurke', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Naturjoghurt', amount: 120, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Forellenfilets', amount: 280, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Forellenfilets', amount: 280, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Olivenöl & Kräuter', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Kartoffeln in Salzwasser garen und Gurke fein hobeln und mit Joghurt anmachen.',
@@ -1540,15 +1682,15 @@
           title: 'Kabeljau auf Tomaten-Spinat-Gemüse mit Reis',
           category: 'Fisch',
           cuisine: 'Mediterran',
-          group: 'Fisch',
+          group: 'curry-stew',
           time: 25,
           description: 'Saftiges Kabeljaufilet auf geschmortem Spinat und Cherrytomaten mit duftendem Basmatireis.',
           ingredients: [
             { name: 'Babyspinat', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Cherrytomaten', amount: 200, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Kabeljaufilet', amount: 280, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Kabeljaufilet', amount: 280, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Knoblauch', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Basmatireis garen. Tomaten und Spinat in einer Pfanne mit Olivenöl kurz anbraten.',
@@ -1560,16 +1702,16 @@
           title: 'Zitronen-Kräuter-Poulet mit Quinoa & Gurke',
           category: 'Fleisch',
           cuisine: 'Mediterran',
-          group: 'Geflügel',
+          group: 'bowl-grain',
           time: 25,
           description: 'Saftig gebratene Pouletbruststreifen auf Quinoa mit Gurke, Cherrytomaten und Zitronendressing.',
           ingredients: [
             { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Cherrytomaten', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Pouletbrustfilet', amount: 260, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Pouletbrustfilet', amount: 260, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Rosmarin', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Quinoa 15 Minuten garen.',
@@ -1582,15 +1724,15 @@
           title: 'Rindsstreifen-Wok mit Paprika, Zucchini & Reis',
           category: 'Fleisch',
           cuisine: 'Asiatisch',
-          group: 'Rind',
+          group: 'pan-roast',
           time: 20,
           description: 'Kurz gebratene Rindsstreifen mit knackiger Paprika, Zucchini und duftendem Jasminreis.',
           ingredients: [
             { name: 'Rote Paprika', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Zucchini', amount: 200, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Rindsgeschnetzeltes', amount: 240, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Sojasauce & Rapsöl', amount: 3, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Rindsgeschnetzeltes', amount: 240, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Sojasauce & Rapsöl', amount: 3, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Jasminreis kochen. Rindsstreifen in heissem Öl 2 Minuten scharf anbraten und beiseitestellen.',
@@ -1602,14 +1744,14 @@
           title: 'Poulet-Karotten-Pfanne mit Zitronen-Couscous',
           category: 'Fleisch',
           cuisine: 'Orientalisch',
-          group: 'Geflügel',
+          group: 'bowl-grain',
           time: 22,
           description: 'Milde Pouletwürfel mit süssen Karotten und lockerem Couscous – ideal für schnelle Abende.',
           ingredients: [
             { name: 'Karotten', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Pouletbrustfilet', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Vollkorn-Couscous', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Paprikapulver', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Pouletbrustfilet', amount: 250, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Vollkorn-Couscous', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Paprikapulver', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Couscous mit heisser Brühe quellen lassen.',
@@ -1621,15 +1763,15 @@
           title: 'Rinds-Hackbällchen in Tomatensauce mit Vollkorn-Pasta',
           category: 'Fleisch',
           cuisine: 'Mediterran',
-          group: 'Rind',
+          group: 'pasta',
           time: 30,
           description: 'Saftige Rinds-Hackbällchen in fruchtiger Tomatensauce mit Vollkorn-Penne.',
           ingredients: [
             { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Rindshackfleisch', amount: 260, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Passierte Tomaten', amount: 350, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Vollkorn-Penne', amount: 220, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Rindshackfleisch', amount: 260, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Passierte Tomaten', amount: 350, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkorn-Penne', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Basilikum', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Pasta kochen. Aus dem Hackfleisch kleine Bällchen formen und in Olivenöl anbraten.',
@@ -1641,14 +1783,14 @@
           title: 'Geröstete Blumenkohl-Kichererbsen-Bowl mit Reis',
           category: 'Vegan',
           cuisine: 'Orientalisch',
-          group: 'Ofengemüse',
+          group: 'legumes',
           time: 30,
           description: 'Würziger Blumenkohl und Kichererbsen aus dem Ofen auf lockerem Basmatireis.',
           ingredients: [
             { name: 'Blumenkohl', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Basmatireis garen. Blumenkohlröschen und Kichererbsen mit Öl und Kreuzkümmel bei 200 °C ca. 22 Minuten rösten.',
@@ -1660,16 +1802,16 @@
           title: 'Halloumi-Pfirsich-Salat mit Rucola & Walnüssen',
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
-          group: 'Käse & Salat',
+          group: 'bowl-grain',
           time: 20,
           description: 'Goldbraun gegrillter Halloumi mit Pfirsichspalten, Rucola, Walnüssen und Vollkornbaguette.',
           ingredients: [
             { name: 'Rucola', amount: 100, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Pfirsiche (oder Nektarinen)', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Pfirsiche', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Halloumi', amount: 200, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Walnüsse', amount: 35, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Vollkornbaguette', amount: 0.5, unit: 'Stk.', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Balsamico', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Walnüsse', amount: 35, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkornbaguette', amount: 0.5, unit: 'Stk.', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Balsamico', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Halloumi und Pfirsichspalten in einer Pfanne mit Olivenöl je 2–3 Minuten anbraten.',
@@ -1681,7 +1823,7 @@
           title: 'Bunte Bibimbap-Bowl mit Spiegelei & Karotten',
           category: 'Vegetarisch',
           cuisine: 'Asiatisch',
-          group: 'Reis',
+          group: 'bowl-grain',
           time: 28,
           description: 'Koreanisch inspirierte Reis-Bowl mit geschwenktem Spinat, Karottenstreifen, Gurke und Spiegelei.',
           ingredients: [
@@ -1689,8 +1831,8 @@
             { name: 'Babyspinat', amount: 120, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Eier', amount: 2, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Jasminreis', amount: 150, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Sojasauce & Sesamöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Jasminreis', amount: 150, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Sojasauce & Sesamöl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Jasminreis garen. Karotten stiften und kurz in Sesamöl anbraten, Spinat ebenfalls kurz schwenken.',
@@ -1702,16 +1844,16 @@
           title: 'Kürbis-Kokos-Laksa mit Reisnudeln & Limette',
           category: 'Vegan',
           cuisine: 'Asiatisch',
-          group: 'Suppe & Curry',
+          group: 'curry-stew',
           time: 30,
           description: 'Duftende, cremige Kokos-Curry-Suppe mit Hokkaido-Kürbis, Reisnudeln und frischer Limette.',
           ingredients: [
             { name: 'Hokkaido-Kürbis', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Kokosmilch', amount: 250, unit: 'ml', aisle: 'Vorrat' },
-            { name: 'Reisnudeln', amount: 150, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Rote Currypaste & Öl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Kokosmilch', amount: 250, unit: 'ml', aisle: 'Vorrat & Trockenware' },
+            { name: 'Reisnudeln', amount: 150, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Rote Currypaste & Öl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Kürbis würfeln und in Öl mit Currypaste 3 Minuten anrösten.',
@@ -1724,20 +1866,20 @@
           title: 'Auberginen-Miso-Glaze mit Edamame & Sesamreis',
           category: 'Vegan',
           cuisine: 'Asiatisch',
-          group: 'Ofengemüse',
+          group: 'pan-roast',
           time: 32,
           description: 'Karamellisierte Auberginenhälften mit würziger Miso-Glasur, Edamame und Sesamreis.',
           ingredients: [
             { name: 'Auberginen', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Edamame (TK)', amount: 140, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Jasminreis', amount: 150, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Misopaste', amount: 2, unit: 'EL', aisle: 'Vorrat' },
-            { name: 'Sesamöl & Ahornsirup', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Jasminreis', amount: 150, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Misopaste', amount: 2, unit: 'EL', aisle: 'Vorrat & Trockenware' },
+            { name: 'Sesamöl & Ahornsirup', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Auberginen halbieren, rautenförmig einritzen und bei 200 °C ca. 20 Minuten backen.',
-            'Misopaste mit Ahornsirup, Sesamöl und etwas Wasser verrühren, Auberginen bestreichen und 5 Minuten überbacken.',
+            'Misopaste mit Ahornsirup, Sesamöl und etwas Wasser verrühren, bestreichen und 5 Minuten überbacken.',
             'Mit gegartem Reis, Edamame und Frühlingszwiebeln servieren.'
           ]
         },
@@ -1746,19 +1888,19 @@
           title: 'Schweizer Rösti-Gemüse-Pfanne mit Spiegelei',
           category: 'Vegetarisch',
           cuisine: 'Alpin',
-          group: 'Kartoffeln',
+          group: 'pan-roast',
           time: 30,
           description: 'Knusprige Kartoffelrösti mit Lauch, geriebenem Gruyère und goldgelbem Spiegelei.',
           ingredients: [
-            { name: 'Kartoffeln (festkochend)', amount: 400, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kartoffeln', amount: 400, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Lauch', amount: 1, unit: 'Stange', aisle: 'Gemüse & Kräuter' },
             { name: 'Eier', amount: 2, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Gruyère (gerieben)', amount: 40, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Rapsöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Gruyère', amount: 40, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Rapsöl & Muskat', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Kartoffeln grob raffeln, Lauch in feine Ringe schneiden und beides in Rapsöl 12–15 Minuten knusprig braten.',
-            'Gruyère über die Rösti streuen und kurz schmelzen lassen; Spiegeleier separat braten und darauf anrichten.'
+            'Gruyère über die Rösti streuen und kurz schmelzen lassen; Spiegeleier separat braten und anrichten.'
           ]
         },
         {
@@ -1766,15 +1908,15 @@
           title: 'Zitronen-Gnocchi mit grünen Bohnen & Pinienkernen',
           category: 'Vegan',
           cuisine: 'Mediterran',
-          group: 'Kartoffeln',
+          group: 'pasta',
           time: 22,
           description: 'Knusprig gebratene Gnocchi mit knackigen grünen Bohnen, Zitronenschale und Pinienkernen.',
           ingredients: [
             { name: 'Grüne Bohnen', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Gnocchi (Kühlregal)', amount: 400, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Pinienkerne', amount: 30, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Pinienkerne', amount: 30, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Pfeffer', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Grüne Bohnen 6 Minuten in Salzwasser bissfest blanchieren.',
@@ -1786,16 +1928,16 @@
           title: 'Lachs-Avocado-Bowl im Ceviche-Stil mit Reis',
           category: 'Fisch',
           cuisine: 'Mexikanisch',
-          group: 'Fisch',
+          group: 'bowl-grain',
           time: 22,
           description: 'In Limettensaft marinierte Lachswürfel auf warmem Jasminreis mit Avocado und Gurke.',
           ingredients: [
             { name: 'Avocado', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Limette', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Lachsfilet (Sashimi-Qualität)', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl', amount: 1, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Lachsfilet', amount: 250, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Chili', amount: 1, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Jasminreis garen und leicht abkühlen lassen.',
@@ -1807,16 +1949,16 @@
           title: 'Poulet-Satay-Spiesse mit Erdnusssauce & Gurke',
           category: 'Fleisch',
           cuisine: 'Asiatisch',
-          group: 'Geflügel',
+          group: 'pan-roast',
           time: 28,
           description: 'Zarte Poulet-Spiesse aus der Pfanne mit würziger Erdnusssauce, Reis und Gurkensalat.',
           ingredients: [
             { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Pouletbrustfilet', amount: 260, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Erdnussmus', amount: 3, unit: 'EL', aisle: 'Vorrat' },
-            { name: 'Sojasauce & Rapsöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Pouletbrustfilet', amount: 260, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Erdnussmus', amount: 3, unit: 'EL', aisle: 'Vorrat & Trockenware' },
+            { name: 'Sojasauce & Rapsöl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Reis garen. Poulet in Streifen auf Spiesse stecken und in Rapsöl 7–8 Minuten braten.',
@@ -1828,16 +1970,16 @@
           title: 'Belugalinsen-Salat mit Randen & Ziegenfrischkäse',
           category: 'Vegetarisch',
           cuisine: 'Alpin',
-          group: 'Hülsenfrüchte',
+          group: 'legumes',
           time: 25,
-          description: 'Lauwarmer Salat aus schwarzen Belugalinsen, gekochten Randen, Ziegenfrischkäse und Baumnüssen.',
+          description: 'Lauwarmer Salat aus schwarzen Belugalinsen, gekochten Randen, Ziegenfrischkäse und Walnüssen.',
           ingredients: [
-            { name: 'Randen (vorgekocht)', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Randen', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Rucola', amount: 80, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Ziegenfrischkäse', amount: 120, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Belugalinsen', amount: 150, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Walnüsse', amount: 30, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Apfelessig', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Belugalinsen', amount: 150, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Walnüsse', amount: 30, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Apfelessig', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Belugalinsen ca. 20 Minuten bissfest garen und abgiessen.',
@@ -1849,17 +1991,17 @@
           title: 'Mexikanische Quesadillas mit schwarzen Bohnen & Mais',
           category: 'Vegetarisch',
           cuisine: 'Mexikanisch',
-          group: 'Tortillas',
+          group: 'legumes',
           time: 20,
           description: 'Knusprig gebratene Vollkorn-Tortillas gefüllt mit schwarzen Bohnen, Mais, Reibkäse und Avocado.',
           ingredients: [
             { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Avocado', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Reibkäse', amount: 100, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Schwarze Bohnen', amount: 200, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Mais (Dose)', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Vollkorn-Tortillas', amount: 4, unit: 'Stk.', aisle: 'Vorrat' },
-            { name: 'Rapsöl', amount: 1, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Schwarze Bohnen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Mais', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkorn-Tortillas', amount: 4, unit: 'Stk.', aisle: 'Vorrat & Trockenware' },
+            { name: 'Rapsöl & Kreuzkümmel', amount: 1, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Bohnen, Mais, Frühlingszwiebeln und Reibkäse auf zwei Tortillas verteilen und zuklappen.',
@@ -1871,17 +2013,17 @@
           title: 'Falafel-Bowl mit Hummus, Petersilien-Bulgur & Gurke',
           category: 'Vegan',
           cuisine: 'Orientalisch',
-          group: 'Couscous',
+          group: 'bowl-grain',
           time: 25,
-          description: 'Knusprige Falafel mit frischem Taboulé-Bulgur, Hummus, Salatgurke und Cherrytomaten.',
+          description: 'Knusprige Falafel mit frischem Bulgur, Hummus, Salatgurke und Cherrytomaten.',
           ingredients: [
             { name: 'Salatgurke', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Cherrytomaten', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Petersilie', amount: 0.5, unit: 'Bund', aisle: 'Gemüse & Kräuter' },
             { name: 'Falafel (Kühlregal)', amount: 240, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Hummus', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Bulgur', amount: 120, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Zitronensaft', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Bulgur', amount: 120, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Zitronensaft', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Falafel in der Pfanne oder im Ofen knusprig backen.',
@@ -1893,20 +2035,20 @@
           title: 'Grünes Thai-Curry mit Tofu, Zuckerschoten & Reis',
           category: 'Vegan',
           cuisine: 'Asiatisch',
-          group: 'Suppe & Curry',
+          group: 'curry-stew',
           time: 25,
           description: 'Cremiges grünes Kokos-Curry mit goldbraunen Tofuwürfeln, knackigen Zuckerschoten und Duftreis.',
           ingredients: [
             { name: 'Zuckerschoten', amount: 180, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Zucchini', amount: 200, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Naturtofu', amount: 220, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Kokosmilch', amount: 250, unit: 'ml', aisle: 'Vorrat' },
-            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Grüne Currypaste & Öl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Kokosmilch', amount: 250, unit: 'ml', aisle: 'Vorrat & Trockenware' },
+            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Grüne Currypaste & Öl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Jasminreis garen. Tofuwürfel in etwas Öl goldbraun anbraten.',
-            'Grüne Currypaste kurz mitrösten, Kokosmilch angiessen und Zucchini sowie Zuckerschoten 6 Minuten bissfest garen.'
+            'Grüne Currypaste kurz mitrösten, Kokosmilch angiessen und Zucchini sowie Zuckerschoten 6 Minuten garen.'
           ]
         },
         {
@@ -1914,15 +2056,15 @@
           title: 'Cremige Polenta mit geschmorten Thymian-Pilzen',
           category: 'Vegetarisch',
           cuisine: 'Alpin',
-          group: 'Polenta',
+          group: 'bowl-grain',
           time: 30,
           description: 'Warme Maispolenta mit Parmesan und aromatischen Thymian-Champignons.',
           ingredients: [
             { name: 'Braune Champignons', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Parmesan', amount: 45, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Polenta (Maisgriess)', amount: 160, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Thymian', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Polenta', amount: 160, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Thymian', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Polenta in 650 ml Gemüsebrühe unter Rühren ca. 10 Minuten cremig garen und Parmesan unterziehen.',
@@ -1934,17 +2076,17 @@
           title: 'Ratatouille-Kichererbsen-Topf mit Vollkornbaguette',
           category: 'Vegan',
           cuisine: 'Mediterran',
-          group: 'Hülsenfrüchte',
+          group: 'curry-stew',
           time: 30,
-          description: 'Geschmortes französisches Sommergemüse aus Aubergine, Zucchini und Paprika mit Kichererbsen.',
+          description: 'Geschmortes Sommergemüse aus Aubergine, Zucchini und Paprika mit Kichererbsen.',
           ingredients: [
             { name: 'Aubergine', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Zucchini', amount: 200, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Rote Paprika', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Gehackte Tomaten', amount: 300, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Vollkornbaguette', amount: 0.5, unit: 'Stk.', aisle: 'Vorrat' },
-            { name: 'Olivenöl & Kräuter', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Gehackte Tomaten', amount: 300, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkornbaguette', amount: 0.5, unit: 'Stk.', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Kräuter', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Gemüse würfeln und in Olivenöl 6 Minuten anbraten.',
@@ -1956,7 +2098,7 @@
           title: 'Truten-Geschnetzeltes an Senf-Rahmsauce mit Spätzli',
           category: 'Fleisch',
           cuisine: 'Alpin',
-          group: 'Geflügel',
+          group: 'pasta',
           time: 25,
           description: 'Zartes Trutengeschnetzeltes in milder Senf-Rahmsauce mit goldbraunen Spätzli und Erbsen.',
           ingredients: [
@@ -1964,8 +2106,8 @@
             { name: 'Spätzli (Kühlregal)', amount: 350, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Halbrahm', amount: 150, unit: 'ml', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Erbsen (TK)', amount: 120, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Trutengeschnetzeltes', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Rapsöl & Senf', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Trutengeschnetzeltes', amount: 250, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Rapsöl & Senf', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Trutengeschnetzeltes in Rapsöl 4 Minuten anbraten, Zwiebel kurz mitdünsten.',
@@ -1977,56 +2119,117 @@
           title: 'Fajita-Pfanne mit Poulet, Paprika & schwarzen Bohnen',
           category: 'Fleisch',
           cuisine: 'Mexikanisch',
-          group: 'Tortillas',
+          group: 'legumes',
           time: 25,
           description: 'Würzige Pouletstreifen mit gebratenen Paprikastreifen, schwarzen Bohnen und warmen Tortillas.',
           ingredients: [
             { name: 'Rote Paprika', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Pouletbrustfilet', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Schwarze Bohnen', amount: 180, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Vollkorn-Tortillas', amount: 4, unit: 'Stk.', aisle: 'Vorrat' },
-            { name: 'Rapsöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            { name: 'Pouletbrustfilet', amount: 250, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Schwarze Bohnen', amount: 180, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkorn-Tortillas', amount: 4, unit: 'Stk.', aisle: 'Vorrat & Trockenware' },
+            { name: 'Rapsöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
-            'Poulet, Paprika und Zwiebel in Streifen schneiden und in Rapsöl mit Kreuzkümmel 8 Minuten kräftig anbraten.',
+            'Poulet, Paprika und Zwiebel in Streifen schneiden und in Rapsöl mit Kreuzkümmel 8 Minuten braten.',
             'Schwarze Bohnen kurz mitwärmen, mit Limettensaft abschmecken und in erwärmte Tortillas füllen.'
           ]
         }
       ];
 
-      // Speicher mit sicherem In-Memory-Fallback
-      const STORAGE_KEY = 'wochenplan_clean_state_v1';
-      let memoryStore = {};
+      // Speicher mit localStorage + In-Memory-Fallback
+      const STATE_KEY = 'wochenplan_2p_state_v2';
+      const SYNC_CFG_KEY = 'wochenplan_2p_sync_cfg_v2';
+      let memoryFallback = {};
 
-      function readStorage() {
+      function readItem(key) {
         try {
           if (typeof window !== 'undefined' && window.localStorage) {
-            const raw = window.localStorage.getItem(STORAGE_KEY);
+            const raw = window.localStorage.getItem(key);
             if (raw) return JSON.parse(raw);
           }
-        } catch (e) {
-          // Fallback auf memoryStore
+        } catch (err) {
+          // Fallback auf memoryFallback
         }
-        return memoryStore[STORAGE_KEY] || null;
+        return memoryFallback[key] || null;
       }
 
-      function writeStorage(data) {
-        memoryStore[STORAGE_KEY] = data;
+      function writeItem(key, val) {
+        memoryFallback[key] = val;
         try {
           if (typeof window !== 'undefined' && window.localStorage) {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            window.localStorage.setItem(key, JSON.stringify(val));
           }
-        } catch (e) {
-          // Ignorieren, falls Sandbox localStorage blockiert
+        } catch (err) {
+          // Sandbox blockiert ggf. localStorage
         }
+      }
+
+      function generateRandomRoomCode() {
+        const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+        const part = (len) =>
+          Array.from({ length: len }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+        return `heim-${part(4)}-${part(4)}`;
+      }
+
+      function resolveInitialRoomCode() {
+        try {
+          const params = new URLSearchParams(window.location.search || '');
+          const fromUrl = (params.get('haushalt') || '').trim();
+          if (fromUrl) return fromUrl;
+        } catch (err) {
+          // Ignorieren
+        }
+        const savedCfg = readItem(SYNC_CFG_KEY);
+        if (savedCfg && savedCfg.roomId) return String(savedCfg.roomId).trim();
+        return generateRandomRoomCode();
+      }
+
+      function getRoomUrl(roomId) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('haushalt', roomId);
+          return url.toString();
+        } catch (err) {
+          return `?haushalt=${encodeURIComponent(roomId)}`;
+        }
+      }
+
+      function ensureRoomInAddressBar(roomId) {
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.get('haushalt') !== roomId && window.history && window.history.replaceState) {
+            url.searchParams.set('haushalt', roomId);
+            window.history.replaceState({}, '', url.toString());
+          }
+        } catch (err) {
+          // In Sandbox ggf. nicht erlaubt
+        }
+      }
+
+      let syncConfig = (function initSyncCfg() {
+        const saved = readItem(SYNC_CFG_KEY) || {};
+        const roomId = resolveInitialRoomCode();
+        ensureRoomInAddressBar(roomId);
+        return {
+          projectUrl: String(saved.projectUrl || '').trim(),
+          apiKey: String(saved.apiKey || '').trim(),
+          roomId,
+          updatedAt: Number(saved.updatedAt || 0),
+          pendingPush: Boolean(saved.pendingPush)
+        };
+      })();
+
+      function saveSyncConfig() {
+        writeItem(SYNC_CFG_KEY, syncConfig);
+        ensureRoomInAddressBar(syncConfig.roomId);
       }
 
       function createDefaultState() {
         return {
           servings: 2,
-          dietMode: 'flex', // 'veg' | 'flex' | 'balanced'
+          dietMode: 'flex', // 'flex' | 'veg' | 'quick'
           max30Weekday: false,
           onlyFavorites: false,
           hidePantry: false,
@@ -2036,7 +2239,7 @@
           customRecipes: [],
           lastUsed: {},
           cookedWeeksCount: 0,
-          dayRhythms: {
+          dayStatus: {
             Mo: 'cook',
             Di: 'cook',
             Mi: 'cook',
@@ -2047,18 +2250,19 @@
           },
           weekPlan: {},
           checkedItems: {},
-          customShopItems: []
+          customShopItems: [],
+          updatedAt: Date.now()
         };
       }
 
       let state = (function initState() {
         const defaults = createDefaultState();
-        const saved = readStorage();
+        const saved = readItem(STATE_KEY);
         if (!saved || typeof saved !== 'object') return defaults;
         return {
           ...defaults,
           ...saved,
-          dayRhythms: { ...defaults.dayRhythms, ...(saved.dayRhythms || {}) },
+          dayStatus: { ...defaults.dayStatus, ...(saved.dayStatus || {}) },
           fridgeItems: Array.isArray(saved.fridgeItems) ? saved.fridgeItems : [],
           noGoItems: Array.isArray(saved.noGoItems) ? saved.noGoItems : [],
           favorites: Array.isArray(saved.favorites) ? saved.favorites : defaults.favorites,
@@ -2066,14 +2270,229 @@
           lastUsed: saved.lastUsed && typeof saved.lastUsed === 'object' ? saved.lastUsed : {},
           weekPlan: saved.weekPlan && typeof saved.weekPlan === 'object' ? saved.weekPlan : {},
           checkedItems: saved.checkedItems && typeof saved.checkedItems === 'object' ? saved.checkedItems : {},
-          customShopItems: Array.isArray(saved.customShopItems) ? saved.customShopItems : []
+          customShopItems: Array.isArray(saved.customShopItems) ? saved.customShopItems : [],
+          updatedAt: Number(saved.updatedAt || Date.now())
         };
       })();
 
-      let lastGeneratedRecipe = null;
+      let lastMixRecipe = null;
+      let syncStateView = {
+        mode: 'local', // 'local' | 'connected' | 'syncing' | 'error'
+        message: 'Lokal (Offline-Modus)'
+      };
 
-      function saveState() {
-        writeStorage(state);
+      function updateSyncBadge() {
+        const hasCloud = Boolean(syncConfig.projectUrl && syncConfig.apiKey && syncConfig.roomId);
+        let badgeClass = '';
+        let badgeText = 'Lokal (Offline-Modus)';
+
+        if (syncStateView.mode === 'syncing') {
+          badgeClass = 'syncing';
+          badgeText = 'Synchronisiere...';
+        } else if (syncStateView.mode === 'error') {
+          badgeClass = 'error';
+          badgeText = 'Fehler';
+        } else if (hasCloud && syncStateView.mode === 'connected') {
+          badgeClass = 'connected';
+          badgeText = 'Verbunden mit Supabase';
+        } else if (hasCloud && syncConfig.pendingPush) {
+          badgeClass = 'syncing';
+          badgeText = 'Offline-Puffer (wartet auf Sync)';
+        } else if (hasCloud) {
+          badgeClass = 'connected';
+          badgeText = 'Verbunden mit Supabase';
+        }
+
+        const hBadge = document.getElementById('headerSyncBadge');
+        hBadge.className = `sync-pill ${badgeClass}`;
+        hBadge.textContent = badgeText;
+
+        const mBadge = document.getElementById('modalSyncStatus');
+        if (mBadge) {
+          mBadge.className = `sync-pill ${badgeClass}`;
+          mBadge.textContent = badgeText;
+        }
+
+        const msgEl = document.getElementById('syncDetailMessage');
+        if (msgEl) {
+          msgEl.textContent = syncStateView.message;
+        }
+
+        const rBadge = document.getElementById('headerRoomBadge');
+        if (rBadge) {
+          rBadge.textContent = `Raum: ${syncConfig.roomId}`;
+        }
+      }
+
+      function normalizeRestEndpoint(rawUrl) {
+        const clean = String(rawUrl || '').trim().replace(/\/+$/, '');
+        if (!clean) return '';
+        if (clean.includes('/rest/v1/household_plans')) return clean;
+        if (clean.endsWith('/rest/v1')) return `${clean}/household_plans`;
+        return `${clean}/rest/v1/household_plans`;
+      }
+
+      async function pushToSupabase(force = false) {
+        if (!syncConfig.projectUrl || !syncConfig.apiKey || !syncConfig.roomId) {
+          syncStateView = {
+            mode: 'local',
+            message: 'Lokal (Offline-Modus) – Änderungen werden lokal gespeichert.'
+          };
+          updateSyncBadge();
+          return;
+        }
+
+        if (typeof navigator !== 'undefined' && navigator.onLine === false && !force) {
+          syncConfig.pendingPush = true;
+          saveSyncConfig();
+          syncStateView = {
+            mode: 'syncing',
+            message: 'Kein Netz – Änderung im Offline-Puffer gespeichert und wird beim nächsten Sync gesendet.'
+          };
+          updateSyncBadge();
+          return;
+        }
+
+        const endpoint = normalizeRestEndpoint(syncConfig.projectUrl);
+        syncStateView = {
+          mode: 'syncing',
+          message: `Synchronisiere Raum „${syncConfig.roomId}“ mit Supabase...`
+        };
+        updateSyncBadge();
+
+        try {
+          const res = await fetch(`${endpoint}?on_conflict=room_id`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: syncConfig.apiKey,
+              Authorization: `Bearer ${syncConfig.apiKey}`,
+              Prefer: 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify([
+              {
+                room_id: syncConfig.roomId,
+                payload: state,
+                updated_at: new Date(state.updatedAt || Date.now()).toISOString()
+              }
+            ])
+          });
+
+          if (!res.ok) {
+            const errTxt = await res.text().catch(() => '');
+            throw new Error(`HTTP ${res.status}${errTxt ? `: ${errTxt.slice(0, 120)}` : ''}`);
+          }
+
+          syncConfig.pendingPush = false;
+          syncConfig.updatedAt = Date.now();
+          saveSyncConfig();
+          syncStateView = {
+            mode: 'connected',
+            message: `Verbunden mit Supabase · Raum „${syncConfig.roomId}“ zuletzt gesendet um ${new Date().toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' })}.`
+          };
+          updateSyncBadge();
+        } catch (err) {
+          syncConfig.pendingPush = true;
+          saveSyncConfig();
+          syncStateView = {
+            mode: 'error',
+            message: `Fehler beim Senden (${err.message}). Daten bleiben lokal erhalten.`
+          };
+          updateSyncBadge();
+        }
+      }
+
+      async function pullFromSupabase(applyIfNewer = true) {
+        if (!syncConfig.projectUrl || !syncConfig.apiKey || !syncConfig.roomId) {
+          updateSyncBadge();
+          return;
+        }
+
+        const endpoint = normalizeRestEndpoint(syncConfig.projectUrl);
+        syncStateView = {
+          mode: 'syncing',
+          message: `Lade Raum „${syncConfig.roomId}“ von Supabase...`
+        };
+        updateSyncBadge();
+
+        try {
+          const url = `${endpoint}?room_id=eq.${encodeURIComponent(syncConfig.roomId)}&select=room_id,payload,updated_at`;
+          const res = await fetch(url, {
+            method: 'GET',
+            headers: {
+              apikey: syncConfig.apiKey,
+              Authorization: `Bearer ${syncConfig.apiKey}`
+            }
+          });
+
+          if (!res.ok) {
+            const errTxt = await res.text().catch(() => '');
+            throw new Error(`HTTP ${res.status}${errTxt ? `: ${errTxt.slice(0, 120)}` : ''}`);
+          }
+
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length > 0 && rows[0].payload && typeof rows[0].payload === 'object') {
+            const remotePayload = rows[0].payload;
+            const remoteUpdated = Number(remotePayload.updatedAt || Date.parse(rows[0].updated_at || '') || 0);
+            const localUpdated = Number(state.updatedAt || 0);
+
+            if (syncConfig.pendingPush && localUpdated > remoteUpdated) {
+              await pushToSupabase(true);
+              return;
+            }
+
+            if (applyIfNewer && remoteUpdated >= localUpdated) {
+              const defaults = createDefaultState();
+              state = {
+                ...defaults,
+                ...remotePayload,
+                dayStatus: { ...defaults.dayStatus, ...(remotePayload.dayStatus || {}) },
+                fridgeItems: Array.isArray(remotePayload.fridgeItems) ? remotePayload.fridgeItems : [],
+                noGoItems: Array.isArray(remotePayload.noGoItems) ? remotePayload.noGoItems : [],
+                favorites: Array.isArray(remotePayload.favorites) ? remotePayload.favorites : defaults.favorites,
+                customRecipes: Array.isArray(remotePayload.customRecipes) ? remotePayload.customRecipes : [],
+                lastUsed: remotePayload.lastUsed && typeof remotePayload.lastUsed === 'object' ? remotePayload.lastUsed : {},
+                weekPlan: remotePayload.weekPlan && typeof remotePayload.weekPlan === 'object' ? remotePayload.weekPlan : {},
+                checkedItems: remotePayload.checkedItems && typeof remotePayload.checkedItems === 'object' ? remotePayload.checkedItems : {},
+                customShopItems: Array.isArray(remotePayload.customShopItems) ? remotePayload.customShopItems : [],
+                updatedAt: remoteUpdated || Date.now()
+              };
+              syncConfig.pendingPush = false;
+              saveSyncConfig();
+              writeItem(STATE_KEY, state);
+              renderAll();
+            } else if (localUpdated > remoteUpdated) {
+              await pushToSupabase(true);
+              return;
+            }
+
+            syncStateView = {
+              mode: 'connected',
+              message: `Verbunden mit Supabase · Raum „${syncConfig.roomId}“ aktuell.`
+            };
+          } else {
+            // Raum existiert noch nicht in Supabase -> aktuellen Stand hochladen
+            await pushToSupabase(true);
+            return;
+          }
+          updateSyncBadge();
+        } catch (err) {
+          syncStateView = {
+            mode: 'error',
+            message: `Fehler beim Laden (${err.message}). Lokale Daten aktiv.`
+          };
+          updateSyncBadge();
+        }
+      }
+
+      function persistState(shouldSync = true) {
+        state.updatedAt = Date.now();
+        writeItem(STATE_KEY, state);
+        if (shouldSync) {
+          pushToSupabase(false);
+        } else {
+          updateSyncBadge();
+        }
       }
 
       function escapeHtml(str) {
@@ -2092,7 +2511,7 @@
       }
 
       function getAllRecipes() {
-        return [...state.customRecipes, ...INITIAL_RECIPES];
+        return [...state.customRecipes, ...RECIPES_40];
       }
 
       function findRecipeById(id) {
@@ -2100,37 +2519,35 @@
         return getAllRecipes().find((r) => r.id === id) || null;
       }
 
-      function isAnimalCategory(cat) {
+      function isAnimal(cat) {
         return cat === 'Fisch' || cat === 'Fleisch';
       }
 
-      function matchesNoGo(recipe) {
+      function hasNoGoIngredient(recipe) {
         if (!state.noGoItems.length) return false;
-        const haystack = [
+        const text = [
           recipe.title,
           recipe.description,
           ...(recipe.ingredients || []).map((i) => i.name)
         ]
           .join(' ')
           .toLowerCase();
-        return state.noGoItems.some((term) => {
-          const clean = term.trim().toLowerCase();
-          return clean && haystack.includes(clean);
+        return state.noGoItems.some((item) => {
+          const clean = item.trim().toLowerCase();
+          return clean && text.includes(clean);
         });
       }
 
-      function getFridgeHits(recipe) {
+      function getFridgeMatches(recipe) {
         if (!state.fridgeItems.length || !recipe) return [];
-        const hits = [];
+        const matches = [];
         state.fridgeItems.forEach((f) => {
           const clean = f.trim().toLowerCase();
           if (!clean) return;
-          const found = (recipe.ingredients || []).some((ing) =>
-            ing.name.toLowerCase().includes(clean)
-          );
-          if (found) hits.push(f);
+          const hit = (recipe.ingredients || []).some((ing) => ing.name.toLowerCase().includes(clean));
+          if (hit) matches.push(f);
         });
-        return hits;
+        return matches;
       }
 
       function showBanner(msg) {
@@ -2143,109 +2560,100 @@
         }, 3200);
       }
 
-      // Gewichtete Rezeptauswahl mit Anti-Wiederholungs-Logik
-      function pickRecipeWeighted(candidates, prevRecipe) {
-        if (!candidates.length) return null;
-        const now = Date.now();
-        const weighted = candidates.map((rec) => {
-          let score = 16;
-          const lastTs = Number(state.lastUsed[rec.id] || 0);
-          if (!lastTs) {
-            score += 14; // Noch nie genutzt
-          } else {
-            const daysAgo = (now - lastTs) / (1000 * 60 * 60 * 24);
-            if (daysAgo > 20) score += 10;
-            else if (daysAgo > 7) score += 4;
-            else score -= 10;
-          }
-
-          if (state.favorites.includes(rec.id)) score += 7;
-
-          const fridgeHits = getFridgeHits(rec);
-          if (fridgeHits.length) score += fridgeHits.length * 24;
-
-          if (prevRecipe) {
-            if (rec.group && prevRecipe.group && rec.group === prevRecipe.group) score -= 12;
-            if (rec.cuisine && prevRecipe.cuisine && rec.cuisine === prevRecipe.cuisine) score -= 8;
-          }
-
-          return { rec, score: Math.max(1, score) };
-        });
-
-        const total = weighted.reduce((acc, item) => acc + item.score, 0);
-        let r = Math.random() * total;
-        for (let i = 0; i < weighted.length; i += 1) {
-          r -= weighted[i].score;
-          if (r <= 0) return weighted[i].rec;
-        }
-        return weighted[weighted.length - 1].rec;
-      }
-
-      function getFilteredPool() {
+      function getFilteredPool(day) {
         const all = getAllRecipes();
-        let pool = all.filter((rec) => {
-          if (matchesNoGo(rec)) return false;
-          if (state.dietMode === 'veg' && isAnimalCategory(rec.category)) return false;
-          if (state.onlyFavorites && !state.favorites.includes(rec.id)) return false;
+        let pool = all.filter((r) => {
+          if (hasNoGoIngredient(r)) return false;
+          if (state.dietMode === 'veg' && isAnimal(r.category)) return false;
+          if (state.dietMode === 'quick' && Number(r.time) > 25) return false;
+          if (state.onlyFavorites && !state.favorites.includes(r.id)) return false;
           return true;
         });
 
-        if (!pool.length && state.onlyFavorites) {
-          pool = all.filter((rec) => {
-            if (matchesNoGo(rec)) return false;
-            if (state.dietMode === 'veg' && isAnimalCategory(rec.category)) return false;
-            return true;
-          });
+        if (day && !day.isWeekend && state.max30Weekday) {
+          const under30 = pool.filter((r) => Number(r.time) <= 30);
+          if (under30.length) pool = under30;
         }
+
         if (!pool.length) {
-          pool = all.filter((rec) => !(state.dietMode === 'veg' && isAnimalCategory(rec.category)));
+          pool = all.filter((r) => !hasNoGoIngredient(r) && !(state.dietMode === 'veg' && isAnimal(r.category)));
         }
-        return pool.length ? pool : all;
+        if (!pool.length) pool = all.slice();
+        return pool;
+      }
+
+      // Gewichtete Auswahl: bevorzugt nie genutzte und lange nicht genutzte Rezepte (lastUsed)
+      function selectWeightedRecipe(candidates, prevRecipe) {
+        if (!candidates.length) return null;
+        const now = Date.now();
+        const scored = candidates.map((rec) => {
+          let weight = 18;
+          const ts = Number(state.lastUsed[rec.id] || 0);
+          if (!ts) {
+            weight += 16; // Noch nie verwendet
+          } else {
+            const daysSince = (now - ts) / (1000 * 60 * 60 * 24);
+            if (daysSince >= 21) weight += 12;
+            else if (daysSince >= 7) weight += 5;
+            else weight -= 10;
+          }
+
+          if (state.favorites.includes(rec.id)) weight += 7;
+
+          const fridgeHits = getFridgeMatches(rec);
+          if (fridgeHits.length) weight += fridgeHits.length * 24;
+
+          if (prevRecipe && rec.group && prevRecipe.group && rec.group === prevRecipe.group) {
+            weight -= 12;
+          }
+
+          return { rec, weight: Math.max(1, weight) };
+        });
+
+        const total = scored.reduce((s, item) => s + item.weight, 0);
+        let rnd = Math.random() * total;
+        for (let i = 0; i < scored.length; i += 1) {
+          rnd -= scored[i].weight;
+          if (rnd <= 0) return scored[i].rec;
+        }
+        return scored[scored.length - 1].rec;
       }
 
       function generateWeekPlan() {
-        const pool = getFilteredPool();
-        const maxAnimal = state.dietMode === 'veg' ? 0 : state.dietMode === 'flex' ? 2 : 4;
-        let animalUsed = 0;
+        const maxAnimal = state.dietMode === 'veg' ? 0 : state.dietMode === 'quick' ? 1 : 2;
+        let animalCount = 0;
         const usedIds = new Set();
         let prevRecipe = null;
         const nextPlan = {};
 
         DAYS.forEach((day) => {
-          const rhythm = state.dayRhythms[day.key] || 'cook';
-          if (rhythm !== 'cook') {
+          const status = state.dayStatus[day.key] || 'cook';
+          if (status !== 'cook') {
             nextPlan[day.key] = null;
             return;
           }
 
-          let candidates = pool.filter((r) => !usedIds.has(r.id));
-          if (!candidates.length) candidates = pool.slice();
+          let candidates = getFilteredPool(day).filter((r) => !usedIds.has(r.id));
+          if (!candidates.length) candidates = getFilteredPool(day);
 
-          if (!day.isWeekend && state.max30Weekday) {
-            const quick = candidates.filter((r) => Number(r.time) <= 30);
-            if (quick.length) candidates = quick;
+          if (animalCount >= maxAnimal) {
+            const plantOnly = candidates.filter((r) => !isAnimal(r.category));
+            if (plantOnly.length) candidates = plantOnly;
           }
 
-          if (animalUsed >= maxAnimal) {
-            const plant = candidates.filter((r) => !isAnimalCategory(r.category));
-            if (plant.length) candidates = plant;
+          // Keine zwei aufeinanderfolgenden Tage mit derselben Hauptzutaten-Gruppe / Stil
+          if (prevRecipe && prevRecipe.group) {
+            const distinctGroup = candidates.filter((r) => r.group !== prevRecipe.group);
+            if (distinctGroup.length) candidates = distinctGroup;
           }
 
-          if (prevRecipe) {
-            const noSameGroup = candidates.filter((r) => !r.group || r.group !== prevRecipe.group);
-            if (noSameGroup.length) candidates = noSameGroup;
-
-            const noSameCuisine = candidates.filter((r) => !r.cuisine || r.cuisine !== prevRecipe.cuisine);
-            if (noSameCuisine.length) candidates = noSameCuisine;
-          }
-
-          const picked = pickRecipeWeighted(candidates, prevRecipe) || candidates[0];
-          if (picked) {
-            nextPlan[day.key] = picked.id;
-            usedIds.add(picked.id);
-            prevRecipe = picked;
-            if (isAnimalCategory(picked.category)) animalUsed += 1;
-            state.lastUsed[picked.id] = Date.now();
+          const chosen = selectWeightedRecipe(candidates, prevRecipe) || candidates[0];
+          if (chosen) {
+            nextPlan[day.key] = chosen.id;
+            usedIds.add(chosen.id);
+            prevRecipe = chosen;
+            if (isAnimal(chosen.category)) animalCount += 1;
+            state.lastUsed[chosen.id] = Date.now();
           } else {
             nextPlan[day.key] = null;
           }
@@ -2253,7 +2661,7 @@
 
         state.weekPlan = nextPlan;
         state.checkedItems = {};
-        saveState();
+        persistState(true);
         renderAll();
       }
 
@@ -2261,10 +2669,9 @@
         const idx = DAYS.findIndex((d) => d.key === dayKey);
         if (idx === -1) return;
         const day = DAYS[idx];
-        const pool = getFilteredPool();
         const currentId = state.weekPlan[dayKey];
 
-        const otherIds = new Set(
+        const otherWeekIds = new Set(
           DAYS.filter((d) => d.key !== dayKey)
             .map((d) => state.weekPlan[d.key])
             .filter(Boolean)
@@ -2273,68 +2680,65 @@
         const prevRec = idx > 0 ? findRecipeById(state.weekPlan[DAYS[idx - 1].key]) : null;
         const nextRec = idx < DAYS.length - 1 ? findRecipeById(state.weekPlan[DAYS[idx + 1].key]) : null;
 
-        const maxAnimal = state.dietMode === 'veg' ? 0 : state.dietMode === 'flex' ? 2 : 4;
-        const currentAnimals = DAYS.reduce((sum, d) => {
-          if (d.key === dayKey) return sum;
+        const maxAnimal = state.dietMode === 'veg' ? 0 : state.dietMode === 'quick' ? 1 : 2;
+        const otherAnimals = DAYS.reduce((acc, d) => {
+          if (d.key === dayKey) return acc;
           const r = findRecipeById(state.weekPlan[d.key]);
-          return sum + (r && isAnimalCategory(r.category) ? 1 : 0);
+          return acc + (r && isAnimal(r.category) ? 1 : 0);
         }, 0);
 
-        let candidates = pool.filter((r) => {
-          if (r.id === currentId || otherIds.has(r.id)) return false;
-          if (currentAnimals >= maxAnimal && isAnimalCategory(r.category)) return false;
+        let candidates = getFilteredPool(day).filter((r) => {
+          if (r.id === currentId || otherWeekIds.has(r.id)) return false;
+          if (otherAnimals >= maxAnimal && isAnimal(r.category)) return false;
           return true;
         });
 
-        if (!day.isWeekend && state.max30Weekday) {
-          const quick = candidates.filter((r) => Number(r.time) <= 30);
-          if (quick.length) candidates = quick;
-        }
-
-        const distinctNeighbors = candidates.filter((r) => {
+        const nonAdjacent = candidates.filter((r) => {
           if (prevRec && r.group && r.group === prevRec.group) return false;
           if (nextRec && r.group && r.group === nextRec.group) return false;
           return true;
         });
-        if (distinctNeighbors.length) candidates = distinctNeighbors;
+        if (nonAdjacent.length) candidates = nonAdjacent;
 
         if (!candidates.length) {
-          candidates = pool.filter((r) => r.id !== currentId);
+          candidates = getFilteredPool(day).filter((r) => r.id !== currentId);
         }
 
-        const chosen = pickRecipeWeighted(candidates, prevRec) || candidates[0];
+        const chosen = selectWeightedRecipe(candidates, prevRec) || candidates[0];
         if (chosen) {
           state.weekPlan[dayKey] = chosen.id;
           state.lastUsed[chosen.id] = Date.now();
-          saveState();
+          persistState(true);
           renderAll();
         }
       }
 
-      function cycleDayRhythm(dayKey) {
-        const order = ['cook', 'leftovers', 'out'];
-        const current = state.dayRhythms[dayKey] || 'cook';
+      function cycleDayStatus(dayKey) {
+        const order = ['cook', 'leftovers', 'free'];
+        const current = state.dayStatus[dayKey] || 'cook';
         const next = order[(order.indexOf(current) + 1) % order.length];
-        state.dayRhythms[dayKey] = next;
+        state.dayStatus[dayKey] = next;
 
+        const idx = DAYS.findIndex((d) => d.key === dayKey);
         if (next === 'cook' && !state.weekPlan[dayKey]) {
-          const pool = getFilteredPool();
           const used = new Set(Object.values(state.weekPlan).filter(Boolean));
+          const pool = getFilteredPool(DAYS[idx]);
           const avail = pool.filter((r) => !used.has(r.id));
-          const chosen = pickRecipeWeighted(avail.length ? avail : pool, null);
+          const chosen = selectWeightedRecipe(avail.length ? avail : pool, null);
           if (chosen) state.weekPlan[dayKey] = chosen.id;
         }
-        saveState();
+
+        persistState(true);
         renderAll();
       }
 
-      // Berechnet Portionen-Multiplikator pro Tag (verdoppelt automatisch bei Resten am Folgetag)
-      function getDayPortionMultiplier(dayIndex) {
+      // Multiplikator für "Kochen"-Tage, wenn Folgetage als "Reste" markiert sind
+      function getCookMultiplier(dayIndex) {
         const day = DAYS[dayIndex];
-        if (!day || (state.dayRhythms[day.key] || 'cook') !== 'cook') return 0;
+        if (!day || (state.dayStatus[day.key] || 'cook') !== 'cook') return 0;
         let mult = 1;
         for (let i = dayIndex + 1; i < DAYS.length; i += 1) {
-          if ((state.dayRhythms[DAYS[i].key] || 'cook') === 'leftovers') {
+          if ((state.dayStatus[DAYS[i].key] || 'cook') === 'leftovers') {
             mult += 1;
           } else {
             break;
@@ -2351,7 +2755,8 @@
       }
 
       /* RENDERING */
-      function renderControls() {
+      function renderHeaderAndControls() {
+        updateSyncBadge();
         document.getElementById('servingsValue').textContent = String(state.servings);
 
         document.querySelectorAll('.seg-btn[data-diet]').forEach((btn) => {
@@ -2370,7 +2775,7 @@
           chip.innerHTML = `<span>${escapeHtml(item)}</span><button type="button" aria-label="${escapeHtml(item)} entfernen">×</button>`;
           chip.querySelector('button').addEventListener('click', () => {
             state.fridgeItems.splice(idx, 1);
-            saveState();
+            persistState(true);
             renderAll();
           });
           fridgeEl.appendChild(chip);
@@ -2382,32 +2787,32 @@
         container.innerHTML = '';
 
         DAYS.forEach((day, idx) => {
-          const rhythm = state.dayRhythms[day.key] || 'cook';
+          const status = state.dayStatus[day.key] || 'cook';
           const card = document.createElement('article');
-          card.className = 'day-card' + (rhythm !== 'cook' ? ' inactive-mode' : '');
+          card.className = 'day-card' + (status !== 'cook' ? ' inactive-mode' : '');
 
-          const rhythmLabel =
-            rhythm === 'cook'
-              ? '🍳 Frisch kochen'
-              : rhythm === 'leftovers'
-                ? '♻️ Reste vom Vortag'
-                : '🍽️ Auswärts / Frei';
+          const statusLabel =
+            status === 'cook'
+              ? '🍳 Kochen'
+              : status === 'leftovers'
+                ? '♻️ Reste'
+                : '🕊️ Frei';
 
-          if (rhythm !== 'cook') {
+          if (status !== 'cook') {
             card.innerHTML = `
               <div class="day-top">
                 <div class="day-left-meta">
                   <span class="day-name">${escapeHtml(day.label)}</span>
-                  <button type="button" class="rhythm-btn ${rhythm}">${rhythmLabel}</button>
+                  <button type="button" class="rhythm-btn ${status}">${statusLabel}</button>
                 </div>
               </div>
               <p class="recipe-desc">${
-                rhythm === 'leftovers'
-                  ? 'Es werden die Reste vom Vortag gegessen – die Portionen des Vortags wurden automatisch erhöht.'
-                  : 'Heute wird nicht zu Hause gekocht – für diesen Tag werden keine Zutaten eingeplant.'
+                status === 'leftovers'
+                  ? 'Reste vom Vortag – die Portionen des vorherigen Kochtags werden automatisch angepasst.'
+                  : 'Freier Tag – kein Kochen und keine neuen Einkaufszutaten für diesen Tag.'
               }</p>
             `;
-            card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayRhythm(day.key));
+            card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayStatus(day.key));
             container.appendChild(card);
             return;
           }
@@ -2418,28 +2823,27 @@
               <div class="day-top">
                 <div class="day-left-meta">
                   <span class="day-name">${escapeHtml(day.label)}</span>
-                  <button type="button" class="rhythm-btn cook">${rhythmLabel}</button>
+                  <button type="button" class="rhythm-btn cook">${statusLabel}</button>
                 </div>
-                <button type="button" class="icon-btn">🔄 Gericht wählen</button>
+                <button type="button" class="icon-btn">🔄 Tauschen</button>
               </div>
             `;
-            card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayRhythm(day.key));
+            card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayStatus(day.key));
             card.querySelector('.icon-btn').addEventListener('click', () => swapDayRecipe(day.key));
             container.appendChild(card);
             return;
           }
 
-          const mult = getDayPortionMultiplier(idx);
+          const mult = getCookMultiplier(idx);
           const totalPortions = state.servings * mult;
           const isFav = state.favorites.includes(recipe.id);
-          const fridgeHits = getFridgeHits(recipe);
-          const catClass = getCategoryBadgeClass(recipe.category);
+          const fridgeHits = getFridgeMatches(recipe);
 
           card.innerHTML = `
             <div class="day-top">
               <div class="day-left-meta">
                 <span class="day-name">${escapeHtml(day.label)}</span>
-                <button type="button" class="rhythm-btn cook" title="Kochrhythmus wechseln">${rhythmLabel}</button>
+                <button type="button" class="rhythm-btn cook" title="Status wechseln">${statusLabel}</button>
                 ${
                   mult > 1
                     ? `<span class="badge double-portions">👥 ${totalPortions} Portionen (inkl. Reste)</span>`
@@ -2457,21 +2861,19 @@
             <h3 class="recipe-title">${escapeHtml(recipe.title)}</h3>
             <p class="recipe-desc">${escapeHtml(recipe.description)}</p>
             <div class="badge-row">
-              <span class="badge ${catClass}">${escapeHtml(recipe.category)}</span>
+              <span class="badge ${getCategoryBadgeClass(recipe.category)}">${escapeHtml(recipe.category)}</span>
               <span class="badge">⏱️ ${escapeHtml(recipe.time)} Min.</span>
               ${recipe.cuisine ? `<span class="badge">🧭 ${escapeHtml(recipe.cuisine)}</span>` : ''}
-              ${fridgeHits
-                .map((hit) => `<span class="badge fridge-hit">🧊 Nutzt: ${escapeHtml(hit)}</span>`)
-                .join('')}
+              ${fridgeHits.map((hit) => `<span class="badge fridge-hit">🧊 Nutzt: ${escapeHtml(hit)}</span>`).join('')}
             </div>
           `;
 
-          card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayRhythm(day.key));
+          card.querySelector('.rhythm-btn').addEventListener('click', () => cycleDayStatus(day.key));
           card.querySelector('.btn-fav').addEventListener('click', () => {
             const pos = state.favorites.indexOf(recipe.id);
             if (pos >= 0) state.favorites.splice(pos, 1);
             else state.favorites.push(recipe.id);
-            saveState();
+            persistState(true);
             renderWeekList();
           });
           card.querySelector('.btn-details').addEventListener('click', () => openDetailModal(recipe, totalPortions));
@@ -2482,45 +2884,43 @@
       }
 
       function computeShoppingItems() {
-        const grouped = {};
+        const map = {};
         const fridgeLower = state.fridgeItems.map((f) => f.trim().toLowerCase()).filter(Boolean);
 
         DAYS.forEach((day, idx) => {
-          const mult = getDayPortionMultiplier(idx);
+          const mult = getCookMultiplier(idx);
           if (mult <= 0) return;
           const recipe = findRecipeById(state.weekPlan[day.key]);
           if (!recipe) return;
 
-          const factor = (state.servings * mult) / 2;
+          const scale = (state.servings * mult) / 2;
           (recipe.ingredients || []).forEach((ing) => {
-            const nameClean = String(ing.name || '').trim();
-            if (!nameClean) return;
+            const name = String(ing.name || '').trim();
+            if (!name) return;
 
-            // Im Kühlschrank vorhandene Zutaten abziehen
-            const isInFridge = fridgeLower.some((f) => nameClean.toLowerCase().includes(f));
-            if (isInFridge) return;
+            if (fridgeLower.some((f) => name.toLowerCase().includes(f))) return;
 
-            const aisle = AISLE_ORDER.includes(ing.aisle) ? ing.aisle : 'Sonstiges';
-            if (state.hidePantry && aisle === 'Vorratsschrank') return;
+            const aisle = AISLES.includes(ing.aisle) ? ing.aisle : 'Sonstiges';
+            if (state.hidePantry && aisle === 'Gewürze & Öle') return;
 
-            const key = `${aisle}__${nameClean.toLowerCase()}__${String(ing.unit || '').toLowerCase()}`;
-            if (!grouped[key]) {
-              grouped[key] = {
+            const key = `${aisle}__${name.toLowerCase()}__${String(ing.unit || '').toLowerCase()}`;
+            if (!map[key]) {
+              map[key] = {
                 key,
-                name: nameClean,
+                name,
                 amount: 0,
                 unit: ing.unit || '',
                 aisle,
                 isCustom: false
               };
             }
-            grouped[key].amount += (Number(ing.amount) || 0) * factor;
+            map[key].amount += (Number(ing.amount) || 0) * scale;
           });
         });
 
         state.customShopItems.forEach((item, idx) => {
-          const key = `custom_shop_${idx}_${item.toLowerCase()}`;
-          grouped[key] = {
+          const key = `custom_${idx}_${item.toLowerCase()}`;
+          map[key] = {
             key,
             name: item,
             amount: 0,
@@ -2531,7 +2931,7 @@
           };
         });
 
-        return Object.values(grouped);
+        return Object.values(map);
       }
 
       function renderShoppingList() {
@@ -2544,11 +2944,11 @@
 
         if (!items.length) {
           body.innerHTML =
-            '<p style="margin: 8px 0 0; font-size: 0.85rem; color: var(--text-muted);">Keine offenen Einkaufsartikel vorhanden.</p>';
+            '<p style="margin: 8px 0 0; font-size: 0.85rem; color: var(--text-muted);">Keine Artikel auf der Einkaufsliste.</p>';
           return;
         }
 
-        AISLE_ORDER.forEach((aisle) => {
+        AISLES.forEach((aisle) => {
           const list = items.filter((i) => i.aisle === aisle);
           if (!list.length) return;
 
@@ -2560,32 +2960,31 @@
             const checked = Boolean(state.checkedItems[item.key]);
             const row = document.createElement('div');
             row.className = 'shop-item' + (checked ? ' checked' : '');
-            const qtyText =
-              item.amount > 0 ? `${formatAmount(item.amount)} ${item.unit}`.trim() : '';
+            const qty = item.amount > 0 ? `${formatAmount(item.amount)} ${item.unit}`.trim() : '';
 
             row.innerHTML = `
               <label class="shop-label">
                 <input type="checkbox" ${checked ? 'checked' : ''} />
                 <span class="shop-name">${escapeHtml(item.name)}</span>
               </label>
-              ${qtyText ? `<span class="shop-amount">${escapeHtml(qtyText)}</span>` : ''}
+              ${qty ? `<span class="shop-amount">${escapeHtml(qty)}</span>` : ''}
               ${
                 item.isCustom
-                  ? '<button type="button" class="icon-btn" style="padding:2px 6px;" title="Entfernen">×</button>'
+                  ? '<button type="button" class="icon-btn" style="padding: 2px 6px;" title="Entfernen">×</button>'
                   : ''
               }
             `;
 
             row.querySelector('input[type="checkbox"]').addEventListener('change', (ev) => {
               state.checkedItems[item.key] = ev.target.checked;
-              saveState();
+              persistState(true);
               renderShoppingList();
             });
 
             if (item.isCustom) {
               row.querySelector('button').addEventListener('click', () => {
                 state.customShopItems.splice(item.customIndex, 1);
-                saveState();
+                persistState(true);
                 renderShoppingList();
               });
             }
@@ -2597,49 +2996,71 @@
         });
       }
 
-      function renderModalPrefs() {
+      function renderPrefsAndHistory() {
         const noGoEl = document.getElementById('noGoChips');
         noGoEl.innerHTML = '';
         state.noGoItems.forEach((term, idx) => {
           const chip = document.createElement('span');
           chip.className = 'chip danger';
-          chip.innerHTML = `<span>${escapeHtml(term)}</span><button type="button" aria-label="Entfernen">×</button>`;
+          chip.innerHTML = `<span>${escapeHtml(term)}</span><button type="button" aria-label="${escapeHtml(term)} entfernen">×</button>`;
           chip.querySelector('button').addEventListener('click', () => {
             state.noGoItems.splice(idx, 1);
-            saveState();
-            renderModalPrefs();
+            persistState(true);
+            renderPrefsAndHistory();
           });
           noGoEl.appendChild(chip);
         });
 
-        const usedCount = Object.keys(state.lastUsed).length;
+        const entries = Object.entries(state.lastUsed || {})
+          .map(([id, ts]) => {
+            const rec = findRecipeById(id);
+            return rec ? { title: rec.title, ts: Number(ts || 0) } : null;
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.ts - a.ts);
+
         document.getElementById('historySummary').textContent =
-          `Aktuell sind ${usedCount} Gerichte im Wiederholungsschutz gespeichert (${state.cookedWeeksCount} gemerkte Wochen).`;
+          `${entries.length} Gerichte im Verlauf erfasst · ${state.cookedWeeksCount} gemerkte Wochen.`;
+
+        const histList = document.getElementById('historyList');
+        histList.innerHTML = '';
+        entries.slice(0, 12).forEach((entry) => {
+          const tag = document.createElement('span');
+          tag.className = 'badge';
+          const dateStr = entry.ts ? new Date(entry.ts).toLocaleDateString('de-CH') : '';
+          tag.textContent = `${entry.title}${dateStr ? ` (${dateStr})` : ''}`;
+          histList.appendChild(tag);
+        });
+      }
+
+      function renderSyncModal() {
+        updateSyncBadge();
+        document.getElementById('supabaseUrlInput').value = syncConfig.projectUrl || '';
+        document.getElementById('supabaseKeyInput').value = syncConfig.apiKey || '';
+        document.getElementById('roomCodeInput').value = syncConfig.roomId || '';
+        document.getElementById('inviteLinkInput').value = getRoomUrl(syncConfig.roomId);
       }
 
       function renderAll() {
-        renderControls();
+        renderHeaderAndControls();
         renderWeekList();
         renderShoppingList();
       }
 
       /* DETAIL MODAL */
-      function openDetailModal(recipe, totalPortions) {
+      function openDetailModal(recipe, portions) {
         document.getElementById('detailTitle').textContent = recipe.title;
         document.getElementById('detailDesc').textContent = recipe.description;
-
-        const badgesEl = document.getElementById('detailBadges');
-        badgesEl.innerHTML = `
+        document.getElementById('detailBadges').innerHTML = `
           <span class="badge ${getCategoryBadgeClass(recipe.category)}">${escapeHtml(recipe.category)}</span>
           <span class="badge">⏱️ ${escapeHtml(recipe.time)} Min.</span>
           ${recipe.cuisine ? `<span class="badge">🧭 ${escapeHtml(recipe.cuisine)}</span>` : ''}
-          <span class="badge double-portions">👥 Für ${totalPortions} ${totalPortions === 1 ? 'Person' : 'Portionen'}</span>
+          <span class="badge double-portions">👥 Für ${portions} ${portions === 1 ? 'Person' : 'Portionen'}</span>
         `;
-
         document.getElementById('detailIngredientsHeading').textContent =
-          `Zutaten (skaliert für ${totalPortions} ${totalPortions === 1 ? 'Person' : 'Portionen'})`;
+          `Zutaten (für ${portions} ${portions === 1 ? 'Person' : 'Portionen'})`;
 
-        const factor = totalPortions / 2;
+        const factor = portions / 2;
         const ingList = document.getElementById('detailIngredients');
         ingList.innerHTML = '';
         (recipe.ingredients || []).forEach((ing) => {
@@ -2660,61 +3081,58 @@
         document.getElementById('detailModal').classList.add('open');
       }
 
-      /* KREATIVER REZEPT-GENERATOR */
-      function buildCreativeRecipe() {
-        const wish = document.getElementById('genWishInput').value.trim();
-        const catChoice = document.getElementById('genCatSelect').value;
+      /* KREATIVER MIX-GENERATOR */
+      function generateMixRecipe() {
+        const focusText = document.getElementById('mixFocusInput').value.trim();
+        const chosenStyle = document.getElementById('mixStyleSelect').value;
 
-        let category = catChoice;
+        let category = chosenStyle;
         if (category === 'auto') {
           if (state.dietMode === 'veg') {
             category = Math.random() < 0.5 ? 'Vegan' : 'Vegetarisch';
-          } else if (state.dietMode === 'flex') {
-            const arr = ['Vegetarisch', 'Vegan', 'Vegetarisch', 'Fisch'];
-            category = arr[Math.floor(Math.random() * arr.length)];
           } else {
-            const arr = ['Vegetarisch', 'Vegan', 'Fisch', 'Fleisch'];
-            category = arr[Math.floor(Math.random() * arr.length)];
+            const pool = ['Vegetarisch', 'Vegan', 'Vegetarisch', 'Fisch', 'Fleisch'];
+            category = pool[Math.floor(Math.random() * pool.length)];
           }
         }
 
-        const allowed = (name) =>
+        const isAllowed = (name) =>
           !state.noGoItems.some((n) => {
             const t = n.trim().toLowerCase();
             return t && name.toLowerCase().includes(t);
           });
 
-        const bases = [
-          { name: 'Quinoa', group: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat', prep: 'in der doppelten Menge Salzwasser 15 Min. garen' },
-          { name: 'Vollkorn-Couscous', group: 'Couscous', amount: 140, unit: 'g', aisle: 'Vorrat', prep: 'mit heisser Gemüsebrühe übergießen und 5 Min. quellen lassen' },
-          { name: 'Jasminreis', group: 'Reis', amount: 140, unit: 'g', aisle: 'Vorrat', prep: 'nach Packungsanleitung locker garen' },
-          { name: 'Vollkorn-Penne', group: 'Pasta', amount: 220, unit: 'g', aisle: 'Vorrat', prep: 'in reichlich Salzwasser bissfest kochen' },
-          { name: 'Gnocchi (Kühlregal)', group: 'Kartoffeln', amount: 380, unit: 'g', aisle: 'Kühlregal & Milchprodukte', prep: 'in der Pfanne goldbraun anbraten' },
-          { name: 'Kleine Kartoffeln', group: 'Kartoffeln', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter', prep: 'halbieren und kross rösten' }
-        ].filter((b) => allowed(b.name));
+        const carbBases = [
+          { name: 'Quinoa', group: 'bowl-grain', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', step: 'in der doppelten Menge Salzwasser 15 Min. garen' },
+          { name: 'Vollkorn-Couscous', group: 'bowl-grain', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', step: 'mit heisser Gemüsebrühe übergießen und 5 Min. quellen lassen' },
+          { name: 'Jasminreis', group: 'bowl-grain', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', step: 'nach Packungsanleitung locker garen' },
+          { name: 'Vollkorn-Penne', group: 'pasta', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware', step: 'in reichlich Salzwasser bissfest kochen' },
+          { name: 'Gnocchi (Kühlregal)', group: 'pasta', amount: 380, unit: 'g', aisle: 'Kühlregal & Milchprodukte', step: 'in der Pfanne goldbraun anbraten' },
+          { name: 'Kleine Kartoffeln', group: 'pan-roast', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter', step: 'halbieren und kross rösten' }
+        ].filter((b) => isAllowed(b.name));
 
-        const proteins = {
+        const proteinsByCat = {
           Vegan: [
-            { name: 'Kichererbsen', amount: 220, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Räuchertofu', amount: 220, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Belugalinsen', amount: 150, unit: 'g', aisle: 'Vorrat' },
-            { name: 'Edamame (TK)', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' }
+            { name: 'Kichererbsen', group: 'legumes', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Räuchertofu', group: 'pan-roast', amount: 220, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Belugalinsen', group: 'legumes', amount: 150, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Edamame (TK)', group: 'bowl-grain', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' }
           ],
           Vegetarisch: [
-            { name: 'Feta', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Halloumi', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Ricotta', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Eier', amount: 4, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' }
+            { name: 'Feta', group: 'bowl-grain', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Halloumi', group: 'pan-roast', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Ricotta', group: 'pasta', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Eier', group: 'pan-roast', amount: 4, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' }
           ],
           Fisch: [
-            { name: 'Lachsfilet', amount: 260, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Forellenfilets', amount: 260, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Kabeljaufilet', amount: 280, unit: 'g', aisle: 'Fleisch & Fisch' }
+            { name: 'Lachsfilet', group: 'pan-roast', amount: 260, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Forellenfilets', group: 'pan-roast', amount: 260, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Kabeljaufilet', group: 'curry-stew', amount: 280, unit: 'g', aisle: 'Sonstiges' }
           ],
           Fleisch: [
-            { name: 'Pouletbrustfilet', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Trutengeschnetzeltes', amount: 250, unit: 'g', aisle: 'Fleisch & Fisch' },
-            { name: 'Rindsgeschnetzeltes', amount: 240, unit: 'g', aisle: 'Fleisch & Fisch' }
+            { name: 'Pouletbrustfilet', group: 'pan-roast', amount: 250, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Trutengeschnetzeltes', group: 'curry-stew', amount: 250, unit: 'g', aisle: 'Sonstiges' },
+            { name: 'Rindsgeschnetzeltes', group: 'pan-roast', amount: 240, unit: 'g', aisle: 'Sonstiges' }
           ]
         };
 
@@ -2727,94 +3145,125 @@
           { name: 'Hokkaido-Kürbis', amount: 280, unit: 'g', aisle: 'Gemüse & Kräuter' },
           { name: 'Grüne Bohnen', amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' },
           { name: 'Aubergine', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' }
-        ].filter((v) => allowed(v.name));
+        ].filter((v) => isAllowed(v.name));
 
-        const aromas = [
+        const flavorProfiles = [
           {
             cuisine: 'Mediterran',
-            spice: 'Zitrone, Oregano & Olivenöl',
-            fresh: { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            pantry: { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            spices: 'Zitrone, Oregano & Olivenöl',
+            citrus: { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            seasoning: { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           },
           {
             cuisine: 'Asiatisch',
-            spice: 'Ingwer, Sesam & Sojasauce',
-            fresh: { name: 'Frischer Ingwer', amount: 15, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            pantry: { name: 'Sojasauce & Sesamöl', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            spices: 'Ingwer, Sojasauce & Sesamöl',
+            citrus: { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            seasoning: { name: 'Sojasauce & Sesamöl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           },
           {
             cuisine: 'Orientalisch',
-            spice: 'Kreuzkümmel & Limette',
-            fresh: { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            pantry: { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            spices: 'Kreuzkümmel & Limette',
+            citrus: { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            seasoning: { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           },
           {
             cuisine: 'Alpin & Kräuter',
-            spice: 'Thymian, Frühlingszwiebeln & Rapsöl',
-            fresh: { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            pantry: { name: 'Rapsöl & Thymian', amount: 2, unit: 'EL', aisle: 'Vorratsschrank' }
+            spices: 'Thymian, Frühlingszwiebeln & Rapsöl',
+            citrus: { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            seasoning: { name: 'Rapsöl & Thymian', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           }
         ];
 
-        const methods = [
-          { name: 'Pfanne', time: 22, action: 'in einer grossen Pfanne kräftig anbraten' },
-          { name: 'Bowl', time: 24, action: 'bissfest garen und frisch in Schalen anrichten' },
-          { name: 'Ofenblech', time: 30, action: 'auf einem Backblech bei 200 °C Umluft ca. 20 Min. rösten' }
+        const cookMethods = [
+          { name: 'Pfanne', time: 20, verb: 'in einer grossen Pfanne kräftig anbraten' },
+          { name: 'Bowl', time: 22, verb: 'bissfest garen und frisch in Schalen anrichten' },
+          { name: 'Ofenblech', time: 28, verb: 'auf einem Backblech bei 200 °C ca. 20 Min. rösten' }
         ];
 
         const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
         const shuffledVeg = veggies.slice().sort(() => Math.random() - 0.5);
-        const chosenVeg = shuffledVeg.slice(0, 2);
+        const vegPair = shuffledVeg.slice(0, 2);
 
-        if (wish) {
-          const cleanWish = wish.split(',')[0].trim();
-          if (cleanWish && allowed(cleanWish)) {
-            chosenVeg[0] = { name: cleanWish, amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' };
+        if (focusText) {
+          const firstFocus = focusText.split(',')[0].trim();
+          if (firstFocus && isAllowed(firstFocus)) {
+            vegPair[0] = { name: firstFocus, amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' };
           }
         }
 
-        const base = pick(bases.length ? bases : [{ name: 'Quinoa', group: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat', prep: '15 Min. garen' }]);
-        const protPool = (proteins[category] || proteins.Vegetarisch).filter((p) => allowed(p.name));
-        const protein = pick(protPool.length ? protPool : proteins.Vegetarisch);
-        const aroma = pick(aromas);
-        const method = pick(methods);
+        const base = pick(
+          carbBases.length
+            ? carbBases
+            : [{ name: 'Quinoa', group: 'bowl-grain', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', step: '15 Min. garen' }]
+        );
+        const protPool = (proteinsByCat[category] || proteinsByCat.Vegetarisch).filter((p) => isAllowed(p.name));
+        const protein = pick(protPool.length ? protPool : proteinsByCat.Vegetarisch);
+        const flavor = pick(flavorProfiles);
+        const method = pick(cookMethods);
 
         const ingredients = [
-          ...chosenVeg,
+          ...vegPair,
           protein,
           { name: base.name, amount: base.amount, unit: base.unit, aisle: base.aisle },
-          ...(allowed(aroma.fresh.name) ? [aroma.fresh] : []),
-          aroma.pantry
+          ...(isAllowed(flavor.citrus.name) ? [flavor.citrus] : []),
+          flavor.seasoning
         ];
 
         return {
-          id: `gen_${Date.now()}`,
-          title: `${aroma.cuisine}: ${chosenVeg[0].name}-${protein.name}-${method.name} mit ${base.name}`,
+          id: `mix_${Date.now()}`,
+          title: `${flavor.cuisine}: ${vegPair[0].name}-${protein.name}-${method.name} mit ${base.name}`,
           category,
-          cuisine: aroma.cuisine,
-          group: base.group,
-          time: method.time,
-          description: `Kreativer Mix (${aroma.spice}) mit ${chosenVeg.map((v) => v.name).join(' & ')}, ${protein.name} und ${base.name}.`,
+          cuisine: flavor.cuisine,
+          group: base.group || protein.group || 'bowl-grain',
+          time: state.dietMode === 'quick' ? Math.min(method.time, 22) : method.time,
+          description: `Kreative Mix-Idee (${flavor.spices}) mit ${vegPair.map((v) => v.name).join(' & ')}, ${protein.name} und ${base.name}.`,
           ingredients,
           steps: [
-            `${base.name} vorbereiten (${base.prep}).`,
-            `${chosenVeg.map((v) => v.name).join(' und ')} klein schneiden und zusammen mit ${protein.name} und ${aroma.pantry.name} ${method.action}.`,
-            `Mit ${aroma.fresh.name} abschmecken und zusammen mit ${base.name} servieren.`
+            `${base.name} vorbereiten (${base.step}).`,
+            `${vegPair.map((v) => v.name).join(' und ')} klein schneiden und zusammen mit ${protein.name} und ${flavor.seasoning.name} ${method.verb}.`,
+            `Mit ${flavor.citrus.name} abschmecken und zusammen mit ${base.name} servieren.`
           ]
         };
       }
 
-      /* EVENT BINDINGS */
+      function copyTextWithFallback(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showBanner(successMsg),
+            () => execCopyFallback(text, successMsg)
+          );
+        } else {
+          execCopyFallback(text, successMsg);
+        }
+      }
+
+      function execCopyFallback(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showBanner(successMsg);
+        } catch (err) {
+          showBanner('Kopieren im Browser nicht erlaubt.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* EVENTS */
       function bindEvents() {
         document.getElementById('btnGenerateWeek').addEventListener('click', () => {
           generateWeekPlan();
-          showBanner('✨ Neuer abwechslungsreicher Wochenplan erstellt!');
+          showBanner('✨ Neuer Wochenplan ohne Doppelungen erstellt!');
         });
 
         document.getElementById('btnServingsMinus').addEventListener('click', () => {
           if (state.servings > 1) {
             state.servings -= 1;
-            saveState();
+            persistState(true);
             renderAll();
           }
         });
@@ -2822,7 +3271,7 @@
         document.getElementById('btnServingsPlus').addEventListener('click', () => {
           if (state.servings < 6) {
             state.servings += 1;
-            saveState();
+            persistState(true);
             renderAll();
           }
         });
@@ -2830,38 +3279,34 @@
         document.querySelectorAll('.seg-btn[data-diet]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.dietMode = btn.dataset.diet;
-            saveState();
             generateWeekPlan();
           });
         });
 
         document.getElementById('btnToggleMax30').addEventListener('click', () => {
           state.max30Weekday = !state.max30Weekday;
-          saveState();
-          renderControls();
+          persistState(true);
+          renderHeaderAndControls();
         });
 
         document.getElementById('btnToggleOnlyFav').addEventListener('click', () => {
           state.onlyFavorites = !state.onlyFavorites;
-          saveState();
-          renderControls();
+          persistState(true);
+          renderHeaderAndControls();
         });
 
         document.getElementById('btnTogglePantry').addEventListener('click', () => {
           state.hidePantry = !state.hidePantry;
-          saveState();
-          renderControls();
+          persistState(true);
+          renderHeaderAndControls();
           renderShoppingList();
         });
 
-        // Kühlschrank Form
+        // Kühlschrank "Was muss weg?"
         document.getElementById('fridgeForm').addEventListener('submit', (ev) => {
           ev.preventDefault();
           const input = document.getElementById('fridgeInput');
-          const parts = input.value
-            .split(',')
-            .map((s) => s.trim())
-            .filter(Boolean);
+          const parts = input.value.split(',').map((s) => s.trim()).filter(Boolean);
           if (!parts.length) return;
           parts.forEach((p) => {
             if (!state.fridgeItems.some((x) => x.toLowerCase() === p.toLowerCase())) {
@@ -2869,12 +3314,12 @@
             }
           });
           input.value = '';
-          saveState();
+          persistState(true);
           renderAll();
-          showBanner('🧊 Kühlschrank-Zutaten berücksichtigt und von der Einkaufsliste abgezogen.');
+          showBanner('🧊 Kühlschrank-Zutaten berücksichtigt.');
         });
 
-        // Einkaufsliste Tools
+        // Einkaufsliste
         document.getElementById('customShopForm').addEventListener('submit', (ev) => {
           ev.preventDefault();
           const input = document.getElementById('customShopInput');
@@ -2882,24 +3327,24 @@
           if (!val) return;
           state.customShopItems.push(val);
           input.value = '';
-          saveState();
+          persistState(true);
           renderShoppingList();
         });
 
         document.getElementById('btnClearChecks').addEventListener('click', () => {
           state.checkedItems = {};
-          saveState();
+          persistState(true);
           renderShoppingList();
         });
 
         document.getElementById('btnCopyList').addEventListener('click', () => {
           const items = computeShoppingItems();
           if (!items.length) {
-            showBanner('Die Einkaufsliste ist aktuell leer.');
+            showBanner('Die Einkaufsliste ist leer.');
             return;
           }
           const lines = [`Einkaufsliste (${state.servings} Personen):`, ''];
-          AISLE_ORDER.forEach((aisle) => {
+          AISLES.forEach((aisle) => {
             const sub = items.filter((i) => i.aisle === aisle);
             if (!sub.length) return;
             lines.push(`• ${aisle}:`);
@@ -2908,35 +3353,10 @@
               lines.push(`  - ${qty}${i.name}`);
             });
           });
-          const text = lines.join('\n');
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(
-              () => showBanner('📋 Einkaufsliste in die Zwischenablage kopiert!'),
-              () => fallbackCopy(text)
-            );
-          } else {
-            fallbackCopy(text);
-          }
+          copyTextWithFallback(lines.join('\n'), '📋 Einkaufsliste kopiert!');
         });
 
-        function fallbackCopy(text) {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand('copy');
-            showBanner('📋 Einkaufsliste kopiert!');
-          } catch (e) {
-            showBanner('Kopieren im Browser blockiert.');
-          }
-          document.body.removeChild(ta);
-        }
-
-        // Detail Modal schliessen
+        // Detail Modal
         document.getElementById('btnCloseDetail').addEventListener('click', () => {
           document.getElementById('detailModal').classList.remove('open');
         });
@@ -2944,35 +3364,63 @@
           if (ev.target === ev.currentTarget) ev.currentTarget.classList.remove('open');
         });
 
-        // Einstellungen & Ideen Modal
-        document.getElementById('btnOpenModal').addEventListener('click', () => {
-          renderModalPrefs();
+        // Einstellungen & Mix-Generator Modal
+        document.getElementById('btnOpenPrefs').addEventListener('click', () => {
+          renderPrefsAndHistory();
           document.getElementById('prefsModal').classList.add('open');
         });
-        document.getElementById('btnCloseModal').addEventListener('click', () => {
+        document.getElementById('btnClosePrefs').addEventListener('click', () => {
           document.getElementById('prefsModal').classList.remove('open');
         });
         document.getElementById('prefsModal').addEventListener('click', (ev) => {
           if (ev.target === ev.currentTarget) ev.currentTarget.classList.remove('open');
         });
 
-        // Tabs im Modal
-        document.querySelectorAll('.tab-btn').forEach((btn) => {
+        document.querySelectorAll('#prefsModal .tab-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const target = btn.dataset.tab;
-            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-            document.querySelectorAll('.tab-content').forEach((c) => c.classList.toggle('active', c.id === target));
+            document.querySelectorAll('#prefsModal .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('#prefsModal .tab-content').forEach((c) => c.classList.toggle('active', c.id === target));
           });
         });
 
-        // No-Go Form
+        // Mix-Generator
+        document.getElementById('btnCreateMix').addEventListener('click', () => {
+          lastMixRecipe = generateMixRecipe();
+          const box = document.getElementById('mixOutput');
+          box.style.display = 'flex';
+          box.innerHTML = `
+            <strong style="font-size: 1rem;">${escapeHtml(lastMixRecipe.title)}</strong>
+            <span style="font-size: 0.84rem; color: var(--text-secondary);">${escapeHtml(lastMixRecipe.description)}</span>
+            <div class="badge-row">
+              <span class="badge ${getCategoryBadgeClass(lastMixRecipe.category)}">${escapeHtml(lastMixRecipe.category)}</span>
+              <span class="badge">⏱️ ${escapeHtml(lastMixRecipe.time)} Min.</span>
+              <span class="badge">🧭 ${escapeHtml(lastMixRecipe.cuisine)}</span>
+            </div>
+            <div style="font-size: 0.84rem;">
+              <strong>Zutaten (2 Personen):</strong> ${escapeHtml(
+                lastMixRecipe.ingredients.map((i) => `${formatAmount(i.amount)} ${i.unit} ${i.name}`).join(', ')
+              )}
+            </div>
+          `;
+          document.getElementById('btnSaveMixRecipe').style.display = 'inline-flex';
+        });
+
+        document.getElementById('btnSaveMixRecipe').addEventListener('click', () => {
+          if (!lastMixRecipe) return;
+          state.customRecipes.unshift(lastMixRecipe);
+          state.favorites.push(lastMixRecipe.id);
+          persistState(true);
+          document.getElementById('btnSaveMixRecipe').style.display = 'none';
+          document.getElementById('prefsModal').classList.remove('open');
+          showBanner(`🎲 „${lastMixRecipe.title}“ in den Rezept-Pool übernommen!`);
+        });
+
+        // No-Gos & Verlauf
         document.getElementById('noGoForm').addEventListener('submit', (ev) => {
           ev.preventDefault();
           const input = document.getElementById('noGoInput');
-          const parts = input.value
-            .split(',')
-            .map((s) => s.trim())
-            .filter(Boolean);
+          const parts = input.value.split(',').map((s) => s.trim()).filter(Boolean);
           if (!parts.length) return;
           parts.forEach((p) => {
             if (!state.noGoItems.some((x) => x.toLowerCase() === p.toLowerCase())) {
@@ -2980,8 +3428,8 @@
             }
           });
           input.value = '';
-          saveState();
-          renderModalPrefs();
+          persistState(true);
+          renderPrefsAndHistory();
         });
 
         document.getElementById('btnMarkWeekCooked').addEventListener('click', () => {
@@ -2990,16 +3438,16 @@
             if (id) state.lastUsed[id] = now;
           });
           state.cookedWeeksCount += 1;
-          saveState();
-          renderModalPrefs();
-          showBanner('📌 Aktuelle Woche gemerkt – nächste Pläne bevorzugen andere Gerichte.');
+          persistState(true);
+          renderPrefsAndHistory();
+          showBanner('📌 Aktuelle Woche als gekocht im Verlauf gespeichert.');
         });
 
         document.getElementById('btnResetHistory').addEventListener('click', () => {
           state.lastUsed = {};
           state.cookedWeeksCount = 0;
-          saveState();
-          renderModalPrefs();
+          persistState(true);
+          renderPrefsAndHistory();
           showBanner('Verlauf zurückgesetzt.');
         });
 
@@ -3010,14 +3458,13 @@
           if (!title) return;
           const category = document.getElementById('customCategory').value;
           const time = Math.max(5, Number(document.getElementById('customTime').value) || 25);
-          const cuisine = document.getElementById('customCuisine').value.trim() || 'Eigenes';
-          const description =
-            document.getElementById('customDesc').value.trim() || 'Eigenes Lieblingsrezept.';
+          const group = document.getElementById('customGroup').value.trim() || title.toLowerCase();
+          const description = document.getElementById('customDesc').value.trim() || 'Eigenes gespeichertes Rezept.';
 
           const ingredients = document
             .getElementById('customIngredients')
             .value.split('\n')
-            .map((line) => line.trim())
+            .map((l) => l.trim())
             .filter(Boolean)
             .map((line) => {
               const parts = line.split('|').map((p) => p.trim());
@@ -3026,10 +3473,10 @@
                   amount: parseFloat(parts[0].replace(',', '.')) || 0,
                   unit: parts[1] || '',
                   name: parts[2],
-                  aisle: AISLE_ORDER.includes(parts[3]) ? parts[3] : 'Vorrat'
+                  aisle: AISLES.includes(parts[3]) ? parts[3] : 'Vorrat & Trockenware'
                 };
               }
-              return { amount: 0, unit: '', name: line, aisle: 'Vorrat' };
+              return { amount: 0, unit: '', name: line, aisle: 'Vorrat & Trockenware' };
             });
 
           const steps = document
@@ -3038,68 +3485,199 @@
             .map((s) => s.trim())
             .filter(Boolean);
 
-          const newRecipe = {
+          const created = {
             id: `custom_${Date.now()}`,
             title,
             category,
-            cuisine,
-            group: title,
+            cuisine: 'Eigenes',
+            group,
             time,
             description,
-            ingredients: ingredients.length ? ingredients : [{ name: title, amount: 1, unit: 'Port.', aisle: 'Vorrat' }],
-            steps: steps.length ? steps : ['Zutaten nach Wunsch vorbereiten und servieren.']
+            ingredients: ingredients.length ? ingredients : [{ name: title, amount: 1, unit: 'Port.', aisle: 'Vorrat & Trockenware' }],
+            steps: steps.length ? steps : ['Zutaten nach Wunsch zubereiten und servieren.']
           };
 
-          state.customRecipes.unshift(newRecipe);
-          state.favorites.push(newRecipe.id);
-          saveState();
-
+          state.customRecipes.unshift(created);
+          state.favorites.push(created.id);
+          persistState(true);
           ev.target.reset();
           document.getElementById('customTime').value = '25';
           document.getElementById('prefsModal').classList.remove('open');
-          showBanner(`✍️ „${newRecipe.title}“ gespeichert und als Favorit markiert!`);
+          showBanner(`✍️ „${created.title}“ gespeichert!`);
         });
 
-        // Kreativer Rezept-Generator
-        document.getElementById('btnRunGenerator').addEventListener('click', () => {
-          lastGeneratedRecipe = buildCreativeRecipe();
-          const out = document.getElementById('genOutput');
-          out.style.display = 'flex';
-          out.innerHTML = `
-            <strong style="font-size: 1rem;">${escapeHtml(lastGeneratedRecipe.title)}</strong>
-            <span style="font-size: 0.84rem; color: var(--text-secondary);">${escapeHtml(lastGeneratedRecipe.description)}</span>
-            <div class="badge-row">
-              <span class="badge ${getCategoryBadgeClass(lastGeneratedRecipe.category)}">${escapeHtml(lastGeneratedRecipe.category)}</span>
-              <span class="badge">⏱️ ${lastGeneratedRecipe.time} Min.</span>
-              <span class="badge">🧭 ${escapeHtml(lastGeneratedRecipe.cuisine)}</span>
-            </div>
-            <div style="font-size: 0.84rem;">
-              <strong>Zutaten (für 2 Personen):</strong> ${escapeHtml(
-                lastGeneratedRecipe.ingredients.map((i) => `${formatAmount(i.amount)} ${i.unit} ${i.name}`).join(', ')
-              )}
-            </div>
-          `;
-          document.getElementById('btnSaveGenRecipe').style.display = 'inline-flex';
+        // Cloud Sync & Backup Modal
+        document.getElementById('btnOpenSync').addEventListener('click', () => {
+          renderSyncModal();
+          document.getElementById('syncModal').classList.add('open');
+        });
+        document.getElementById('btnCloseSync').addEventListener('click', () => {
+          document.getElementById('syncModal').classList.remove('open');
+        });
+        document.getElementById('syncModal').addEventListener('click', (ev) => {
+          if (ev.target === ev.currentTarget) ev.currentTarget.classList.remove('open');
         });
 
-        document.getElementById('btnSaveGenRecipe').addEventListener('click', () => {
-          if (!lastGeneratedRecipe) return;
-          state.customRecipes.unshift(lastGeneratedRecipe);
-          state.favorites.push(lastGeneratedRecipe.id);
-          saveState();
-          document.getElementById('btnSaveGenRecipe').style.display = 'none';
-          document.getElementById('prefsModal').classList.remove('open');
-          showBanner(`🎉 „${lastGeneratedRecipe.title}“ zu euren Rezepten hinzugefügt!`);
+        document.getElementById('btnNewRoomCode').addEventListener('click', () => {
+          const code = generateRandomRoomCode();
+          document.getElementById('roomCodeInput').value = code;
+          document.getElementById('inviteLinkInput').value = getRoomUrl(code);
         });
+
+        document.getElementById('roomCodeInput').addEventListener('input', (ev) => {
+          const code = ev.target.value.trim() || syncConfig.roomId;
+          document.getElementById('inviteLinkInput').value = getRoomUrl(code);
+        });
+
+        document.getElementById('btnCopyInviteLink').addEventListener('click', () => {
+          const code = document.getElementById('roomCodeInput').value.trim() || syncConfig.roomId;
+          const link = getRoomUrl(code);
+          document.getElementById('inviteLinkInput').value = link;
+          copyTextWithFallback(link, '🔗 Einladungs-Link in die Zwischenablage kopiert!');
+        });
+
+        document.getElementById('syncConfigForm').addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const projUrl = document.getElementById('supabaseUrlInput').value.trim();
+          const key = document.getElementById('supabaseKeyInput').value.trim();
+          const room = document.getElementById('roomCodeInput').value.trim() || generateRandomRoomCode();
+
+          syncConfig.projectUrl = projUrl;
+          syncConfig.apiKey = key;
+          syncConfig.roomId = room;
+          saveSyncConfig();
+          renderHeaderAndControls();
+
+          if (projUrl && key) {
+            await pullFromSupabase(true);
+            showBanner(`☁️ Mit Raum „${room}“ verbunden.`);
+          } else {
+            syncStateView = {
+              mode: 'local',
+              message: `Raum-Code „${room}“ gesetzt (Lokal-Modus ohne Supabase-Keys).`
+            };
+            updateSyncBadge();
+            showBanner(`Raum-Code „${room}“ lokal gespeichert.`);
+          }
+        });
+
+        document.getElementById('btnSyncNow').addEventListener('click', async () => {
+          if (!syncConfig.projectUrl || !syncConfig.apiKey) {
+            showBanner('Bitte zuerst Supabase Project URL und API Key speichern.');
+            return;
+          }
+          await pullFromSupabase(true);
+        });
+
+        document.getElementById('btnClearCloudConfig').addEventListener('click', () => {
+          syncConfig.projectUrl = '';
+          syncConfig.apiKey = '';
+          syncConfig.pendingPush = false;
+          saveSyncConfig();
+          syncStateView = {
+            mode: 'local',
+            message: 'Lokal (Offline-Modus) – Cloud-Sync deaktiviert.'
+          };
+          renderSyncModal();
+          renderHeaderAndControls();
+          showBanner('Auf Lokal-Modus umgestellt.');
+        });
+
+        // JSON Export & Import
+        document.getElementById('btnExportJson').addEventListener('click', () => {
+          const bundle = {
+            app: 'wochenplan-2p',
+            exportedAt: new Date().toISOString(),
+            roomId: syncConfig.roomId,
+            data: state
+          };
+          const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `wochenplan-${syncConfig.roomId}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showBanner('⬇️ JSON-Backup heruntergeladen.');
+        });
+
+        document.getElementById('btnImportJsonTrigger').addEventListener('click', () => {
+          document.getElementById('importJsonFile').click();
+        });
+
+        document.getElementById('importJsonFile').addEventListener('change', (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              const incoming = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+              if (!incoming || typeof incoming !== 'object') {
+                throw new Error('Ungültige JSON-Struktur');
+              }
+              const defaults = createDefaultState();
+              state = {
+                ...defaults,
+                ...incoming,
+                dayStatus: { ...defaults.dayStatus, ...(incoming.dayStatus || {}) },
+                fridgeItems: Array.isArray(incoming.fridgeItems) ? incoming.fridgeItems : [],
+                noGoItems: Array.isArray(incoming.noGoItems) ? incoming.noGoItems : [],
+                favorites: Array.isArray(incoming.favorites) ? incoming.favorites : defaults.favorites,
+                customRecipes: Array.isArray(incoming.customRecipes) ? incoming.customRecipes : [],
+                lastUsed: incoming.lastUsed && typeof incoming.lastUsed === 'object' ? incoming.lastUsed : {},
+                weekPlan: incoming.weekPlan && typeof incoming.weekPlan === 'object' ? incoming.weekPlan : {},
+                checkedItems: incoming.checkedItems && typeof incoming.checkedItems === 'object' ? incoming.checkedItems : {},
+                customShopItems: Array.isArray(incoming.customShopItems) ? incoming.customShopItems : [],
+                updatedAt: Date.now()
+              };
+              persistState(true);
+              renderAll();
+              renderPrefsAndHistory();
+              showBanner('⬆️ JSON-Backup erfolgreich importiert!');
+            } catch (err) {
+              showBanner(`Import fehlgeschlagen: ${err.message}`);
+            }
+          };
+          reader.readAsText(file);
+          ev.target.value = '';
+        });
+
+        if (typeof window !== 'undefined') {
+          window.addEventListener('online', () => {
+            if (syncConfig.pendingPush && syncConfig.projectUrl && syncConfig.apiKey) {
+              pushToSupabase(true);
+            }
+          });
+
+          // Periodischer Live-Refresh alle 25 Sekunden, wenn mit Supabase verbunden
+          window.setInterval(() => {
+            if (
+              syncConfig.projectUrl &&
+              syncConfig.apiKey &&
+              !document.hidden &&
+              syncStateView.mode !== 'syncing'
+            ) {
+              pullFromSupabase(true);
+            }
+          }, 25000);
+        }
       }
 
-      /* INITIALISIERUNG */
+      /* START */
       bindEvents();
-      const hasExistingPlan = DAYS.some((d) => Boolean(state.weekPlan[d.key]));
-      if (!hasExistingPlan) {
+      const hasPlan = DAYS.some((d) => Boolean(state.weekPlan[d.key]));
+      if (!hasPlan) {
         generateWeekPlan();
       } else {
         renderAll();
+      }
+      if (syncConfig.projectUrl && syncConfig.apiKey) {
+        pullFromSupabase(true);
+      } else {
+        updateSyncBadge();
       }
     })();
   </script>
