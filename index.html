@@ -2213,8 +2213,8 @@
         const roomId = resolveInitialRoomCode();
         ensureRoomInAddressBar(roomId);
         return {
-          projectUrl: String(saved.projectUrl || '').trim(),
-          apiKey: String(saved.apiKey || '').trim(),
+          projectUrl: String(saved.projectUrl || 'https://gffnzfrxgtqowdko.supabase.co').trim(),
+          apiKey: String(saved.apiKey || 'HIER_DEINEN_SUPABASE_API_KEY_EINFUEGEN').trim(),
           roomId,
           updatedAt: Number(saved.updatedAt || 0),
           pendingPush: Boolean(saved.pendingPush)
