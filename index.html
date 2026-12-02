@@ -618,6 +618,12 @@
       color: var(--primary);
     }
 
+    .badge.season {
+      background: #f3f0e6;
+      color: #4f4632;
+      border: 1px solid #e2dac4;
+    }
+
     /* EINKAUFSLISTE (RECHTE SPALTE) */
     .shopping-panel {
       background: var(--bg-surface);
@@ -913,7 +919,7 @@
           <div>
             <h1>Topf &amp; Zufall</h1>
             <div class="brand-sub">
-              <span>2-Personen-Haushalt · Mo–So · 40 Rezepte + Mix-Generator</span>
+              <span>2-Personen-Haushalt · Mo–So · 64 Rezepte + Mix-Generator</span>
               <span class="sync-pill" id="headerSyncBadge">Lokal (Offline-Modus)</span>
               <span class="badge" id="headerRoomBadge">Raum: –</span>
             </div>
@@ -942,6 +948,18 @@
           <button type="button" class="seg-btn" data-diet="quick">⚡ Schnell &amp; Leicht</button>
         </div>
 
+        <div class="control-group">
+          <span class="control-label" id="seasonControlLabel">🧭 Saison:</span>
+          <select class="select-input" id="seasonFilterSelect" style="width: auto; padding: 5px 10px; font-weight: 600;" aria-label="Saison-Filter">
+            <option value="current">Aktuelle Saison bevorzugen</option>
+            <option value="all">Alle Jahreszeiten</option>
+            <option value="Frühling">🌱 Frühling</option>
+            <option value="Sommer">☀️ Sommer</option>
+            <option value="Herbst">🍂 Herbst</option>
+            <option value="Winter">❄️ Winter</option>
+          </select>
+        </div>
+
         <button type="button" class="toggle-pill" id="btnToggleMax30">⏱️ Unter der Woche max. 30 Min.</button>
         <button type="button" class="toggle-pill" id="btnToggleOnlyFav">❤️ Nur Favoriten</button>
       </div>
@@ -958,7 +976,7 @@
             type="text"
             class="text-input"
             id="fridgeInput"
-            placeholder="Vorhandene Zutat eintippen, z. B. Zucchini, Feta, Brokkoli..."
+            placeholder="Vorhandene Zutat eintippen, z. B. Zucchini, Mozzarella, Brokkoli..."
             aria-label="Vorhandene Zutat"
           />
           <button type="submit" class="btn-secondary">Einplanen</button>
@@ -1060,7 +1078,7 @@
           <div class="form-grid">
             <div>
               <label class="field-label" for="mixFocusInput">Wunsch-Zutat oder Fokus (optional)</label>
-              <input type="text" class="text-input" id="mixFocusInput" placeholder="z. B. Süsskartoffel, Halloumi, Lachs, Linsen" />
+              <input type="text" class="text-input" id="mixFocusInput" placeholder="z. B. Süsskartoffel, Mozzarella, Lachs, Linsen" />
             </div>
             <div>
               <label class="field-label" for="mixStyleSelect">Richtung / Stil</label>
@@ -1158,7 +1176,7 @@
               class="textarea-input"
               id="customIngredients"
               rows="4"
-              placeholder="200 | g | Kichererbsen | Vorrat &amp; Trockenware&#10;150 | g | Babyspinat | Gemüse &amp; Kräuter&#10;120 | g | Feta | Kühlregal &amp; Milchprodukte&#10;2 | EL | Olivenöl | Gewürze &amp; Öle"
+              placeholder="200 | g | Kichererbsen | Vorrat &amp; Trockenware&#10;150 | g | Babyspinat | Gemüse &amp; Kräuter&#10;120 | g | Mozzarella | Kühlregal &amp; Milchprodukte&#10;2 | EL | Olivenöl | Gewürze &amp; Öle"
             ></textarea>
             <div class="field-hint">
               Kategorien: Gemüse &amp; Kräuter · Kühlregal &amp; Milchprodukte · Vorrat &amp; Trockenware · Gewürze &amp; Öle · Sonstiges
@@ -1292,28 +1310,74 @@
         'Sonstiges'
       ];
 
-      // 40 abwechslungsreiche, gesunde Rezepte (Basis für 2 Personen)
+      // Automatische Saison-Erkennung anhand des Systemdatums
+      function getCurrentSeason() {
+        const month = new Date().getMonth() + 1; // 1..12
+        if (month >= 3 && month <= 5) return 'Frühling';
+        if (month >= 6 && month <= 8) return 'Sommer';
+        if (month >= 9 && month <= 11) return 'Herbst';
+        return 'Winter';
+      }
+
+      function getSeasonIcon(season) {
+        if (season === 'Frühling') return '🌱';
+        if (season === 'Sommer') return '☀️';
+        if (season === 'Herbst') return '🍂';
+        if (season === 'Winter') return '❄️';
+        return '🔄';
+      }
+
+      function formatSeasonLabel(seasons) {
+        if (!Array.isArray(seasons) || !seasons.length || seasons.includes('Ganzjährig')) {
+          return '🔄 Ganzjährig';
+        }
+        return seasons.map((s) => `${getSeasonIcon(s)} ${s}`).join(' · ');
+      }
+
+      // Strikter Filter gegen Zutaten von Ziege (Geiss), Schaf oder Lamm
+      const FORBIDDEN_OVINE_CAPRINE = [
+        'geiss',
+        'ziege',
+        'ziegen',
+        'schaf',
+        'lamm',
+        'feta',
+        'pecorino',
+        'halloumi',
+        'manchego',
+        'roquefort',
+        'chevre',
+        'chèvre'
+      ];
+
+      function containsForbiddenAnimalOrigin(text) {
+        const lower = String(text || '').toLowerCase();
+        return FORBIDDEN_OVINE_CAPRINE.some((term) => lower.includes(term));
+      }
+
+      // 64 abwechslungsreiche, saisonale & gesunde Rezepte (ohne Geiss-/Schaf-/Lamm-Zutaten, Basis für 2 Personen)
       const RECIPES_40 = [
         {
           id: 'r01',
-          title: 'Mediterrane Zucchini-Feta-Pfanne mit Couscous',
+          title: 'Mediterrane Zucchini-Mozzarella-Pfanne mit Couscous',
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
           group: 'bowl-grain',
+          seasons: ['Sommer', 'Frühling'],
           time: 22,
-          description: 'Knackige Zucchini, Cherrytomaten und cremiger Feta auf lockerem Zitronen-Couscous.',
+          description: 'Knackige Zucchini, Cherrytomaten und geschmolzene Mozzarella-Kugeln auf lockerem Zitronen-Couscous.',
           ingredients: [
             { name: 'Zucchini', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Cherrytomaten', amount: 180, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Bio-Zitrone', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Feta', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Mini-Mozzarella (Kuhmilch)', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Vollkorn-Couscous', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
             { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Couscous mit heisser Gemüsebrühe übergiessen und 5 Minuten zugedeckt quellen lassen.',
             'Zucchini in Halbmonde schneiden, Tomaten halbieren und in Olivenöl 7 Minuten anbraten.',
-            'Couscous auflockern, mit Gemüse anrichten, Feta darüber bröckeln und mit Zitronensaft verfeinern.'
+            'Couscous auflockern, mit Gemüse anrichten, Mozzarella untermischen und mit Zitronensaft verfeinern.'
           ]
         },
         {
@@ -1322,6 +1386,7 @@
           category: 'Vegan',
           cuisine: 'Orientalisch',
           group: 'legumes',
+          seasons: ['Ganzjährig'],
           time: 25,
           description: 'Wärmende rote Linsen in cremiger Kokos-Curry-Sauce mit frischem Babyspinat und Basmatireis.',
           ingredients: [
@@ -1340,17 +1405,18 @@
         },
         {
           id: 'r03',
-          title: 'Würzige Shakshuka mit Feta & Vollkornbrot',
+          title: 'Würzige Shakshuka mit Hüttenkäse & Vollkornbrot',
           category: 'Vegetarisch',
           cuisine: 'Orientalisch',
           group: 'curry-stew',
+          seasons: ['Ganzjährig'],
           time: 25,
-          description: 'In fruchtiger Paprika-Tomaten-Sauce pochierte Eier mit Feta, Kreuzkümmel und geröstetem Brot.',
+          description: 'In fruchtiger Paprika-Tomaten-Sauce pochierte Eier mit cremigem Hüttenkäse, Kreuzkümmel und geröstetem Brot.',
           ingredients: [
             { name: 'Rote Paprika', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Eier', amount: 4, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Feta', amount: 80, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Hüttenkäse', amount: 100, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Gehackte Tomaten', amount: 400, unit: 'g', aisle: 'Vorrat & Trockenware' },
             { name: 'Vollkornbrot', amount: 4, unit: 'Scheiben', aisle: 'Vorrat & Trockenware' },
             { name: 'Olivenöl & Kreuzkümmel', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
@@ -1358,7 +1424,7 @@
           steps: [
             'Paprika und Zwiebel würfeln und in Olivenöl 5 Minuten anbraten.',
             'Tomaten und Kreuzkümmel einrühren und 8 Minuten sanft einköcheln lassen.',
-            'Vier Mulden formen, Eier hineinschlagen, Feta streuen und zugedeckt stocken lassen.'
+            'Vier Mulden formen, Eier hineinschlagen, stocken lassen und mit Hüttenkäse toppen.'
           ]
         },
         {
@@ -1367,6 +1433,7 @@
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
           group: 'pasta',
+          seasons: ['Herbst', 'Winter'],
           time: 20,
           description: 'Sämiges grünes Pesto aus Brokkoli, gerösteten Walnüssen und Parmesan auf Vollkorn-Pasta.',
           ingredients: [
@@ -1388,6 +1455,7 @@
           category: 'Vegan',
           cuisine: 'Asiatisch',
           group: 'pan-roast',
+          seasons: ['Ganzjährig'],
           time: 25,
           description: 'Goldbraun gebratene Tofuwürfel in Soja-Sesam-Glasur mit knackigem Brokkoli und Duftreis.',
           ingredients: [
@@ -1410,6 +1478,7 @@
           category: 'Vegan',
           cuisine: 'Mexikanisch',
           group: 'pan-roast',
+          seasons: ['Herbst', 'Winter'],
           time: 28,
           description: 'Geröstete Süsskartoffelwürfel und schwarze Bohnen in warmen Tortillas mit Limetten-Avocado.',
           ingredients: [
@@ -1432,6 +1501,7 @@
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
           group: 'pasta',
+          seasons: ['Sommer'],
           time: 20,
           description: 'Leichte, cremige Pasta mit Zitronen-Ricotta, goldbraunen Zucchinischeiben und frischen Kräutern.',
           ingredients: [
@@ -1453,6 +1523,7 @@
           category: 'Vegan',
           cuisine: 'Orientalisch',
           group: 'curry-stew',
+          seasons: ['Ganzjährig'],
           time: 25,
           description: 'Aromatische Tomaten-Kokos-Sauce mit Kichererbsen und Garam Masala, serviert mit Vollkorn-Naan.',
           ingredients: [
@@ -1475,6 +1546,7 @@
           category: 'Vegan',
           cuisine: 'Asiatisch',
           group: 'bowl-grain',
+          seasons: ['Ganzjährig'],
           time: 20,
           description: 'Vollkorn-Nudeln in cremiger Erdnuss-Limetten-Sauce mit Edamame, knackigen Karotten und Gurke.',
           ingredients: [
@@ -1494,24 +1566,24 @@
         },
         {
           id: 'r10',
-          title: 'Buntes Ofengemüse mit Feta, Karotten & Kichererbsen',
+          title: 'Buntes Ofengemüse mit Mozzarella, Karotten & Kichererbsen',
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
           group: 'pan-roast',
+          seasons: ['Sommer', 'Herbst'],
           time: 30,
-          description: 'Geröstete Zucchini, Karotten und Paprika vom Blech mit cremig gebackenem Feta.',
+          description: 'Geröstete Zucchini, Karotten und Paprika vom Blech mit goldbraun überbackenem Mozzarella.',
           ingredients: [
             { name: 'Zucchini', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Karotten', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Rote Paprika', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Feta', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Mozzarella (Kuhmilch)', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Kichererbsen', amount: 180, unit: 'g', aisle: 'Vorrat & Trockenware' },
             { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
-            'Gemüse und Kichererbsen auf einem Backblech verteilen und mit Olivenöl und Oregano mischen.',
-            'Feta in die Mitte legen und bei 200 °C ca. 25 Minuten backen.',
-            'Feta leicht zerdrücken und direkt servieren.'
+            'Gemüse und Kichererbsen auf einem Backblech verteilen, mit Olivenöl und Oregano mischen und bei 200 °C 20 Minuten rösten.',
+            'Mozzarella in Scheiben darüber zupfen und weitere 5 Minuten schmelzen lassen.'
           ]
         },
         {
@@ -1520,6 +1592,7 @@
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
           group: 'bowl-grain',
+          seasons: ['Herbst', 'Winter'],
           time: 35,
           description: 'Sämiges Risotto mit kräftig angebratenen Champignons, frischer Petersilie und Parmesan.',
           ingredients: [
@@ -1542,6 +1615,7 @@
           category: 'Vegetarisch',
           cuisine: 'Alpin',
           group: 'pan-roast',
+          seasons: ['Frühling', 'Sommer'],
           time: 30,
           description: 'Saftige Eier-Kartoffel-Frittata mit süssen Erbsen, Bergkäse und knackigem Blattsalat.',
           ingredients: [
@@ -1564,6 +1638,7 @@
           category: 'Vegan',
           cuisine: 'Mediterran',
           group: 'legumes',
+          seasons: ['Ganzjährig'],
           time: 28,
           description: 'Vollmundige Bolognese aus braunen Linsen, Karotten und Tomaten auf Vollkorn-Spaghetti.',
           ingredients: [
@@ -1586,6 +1661,7 @@
           category: 'Vegetarisch',
           cuisine: 'Alpin',
           group: 'pan-roast',
+          seasons: ['Frühling', 'Ganzjährig'],
           time: 25,
           description: 'Goldbraune Bratkartoffeln mit jungem Spinat und cremigem, proteinreichem Hüttenkäse.',
           ingredients: [
@@ -1606,6 +1682,7 @@
           category: 'Vegan',
           cuisine: 'Orientalisch',
           group: 'bowl-grain',
+          seasons: ['Sommer', 'Frühling'],
           time: 18,
           description: 'Frische Bowl mit Gurke, Cherrytomaten, Kichererbsen, Quinoa und Tahini-Zitronen-Dressing.',
           ingredients: [
@@ -1628,6 +1705,7 @@
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
           group: 'pasta',
+          seasons: ['Sommer'],
           time: 20,
           description: 'Knusprig gebratene Gnocchi mit saftigen Cherrytomaten, Basilikum und geschmolzenem Mozzarella.',
           ingredients: [
@@ -1649,6 +1727,7 @@
           category: 'Fisch',
           cuisine: 'Nordisch',
           group: 'pan-roast',
+          seasons: ['Ganzjährig'],
           time: 30,
           description: 'Zartes Lachsfilet vom Blech mit goldbraunen Kartoffeln, Brokkoli und frischen Zitronenscheiben.',
           ingredients: [
@@ -1669,6 +1748,7 @@
           category: 'Fisch',
           cuisine: 'Alpin',
           group: 'pan-roast',
+          seasons: ['Frühling', 'Sommer'],
           time: 28,
           description: 'Auf der Haut knusprig gebratenes Forellenfilet mit Salzkartoffeln und Joghurt-Gurkensalat.',
           ingredients: [
@@ -1689,6 +1769,7 @@
           category: 'Fisch',
           cuisine: 'Mediterran',
           group: 'curry-stew',
+          seasons: ['Ganzjährig'],
           time: 25,
           description: 'Saftiges Kabeljaufilet auf geschmortem Spinat und Cherrytomaten mit duftendem Basmatireis.',
           ingredients: [
@@ -1709,6 +1790,7 @@
           category: 'Fleisch',
           cuisine: 'Mediterran',
           group: 'bowl-grain',
+          seasons: ['Sommer', 'Frühling'],
           time: 25,
           description: 'Saftig gebratene Pouletbruststreifen auf Quinoa mit Gurke, Cherrytomaten und Zitronendressing.',
           ingredients: [
@@ -1731,6 +1813,7 @@
           category: 'Fleisch',
           cuisine: 'Asiatisch',
           group: 'pan-roast',
+          seasons: ['Sommer', 'Herbst'],
           time: 20,
           description: 'Kurz gebratene Rindsstreifen mit knackiger Paprika, Zucchini und duftendem Jasminreis.',
           ingredients: [
@@ -1751,6 +1834,7 @@
           category: 'Fleisch',
           cuisine: 'Orientalisch',
           group: 'bowl-grain',
+          seasons: ['Ganzjährig'],
           time: 22,
           description: 'Milde Pouletwürfel mit süssen Karotten und lockerem Couscous – ideal für schnelle Abende.',
           ingredients: [
@@ -1770,6 +1854,7 @@
           category: 'Fleisch',
           cuisine: 'Mediterran',
           group: 'pasta',
+          seasons: ['Ganzjährig'],
           time: 30,
           description: 'Saftige Rinds-Hackbällchen in fruchtiger Tomatensauce mit Vollkorn-Penne.',
           ingredients: [
@@ -1790,6 +1875,7 @@
           category: 'Vegan',
           cuisine: 'Orientalisch',
           group: 'legumes',
+          seasons: ['Herbst', 'Winter'],
           time: 30,
           description: 'Würziger Blumenkohl und Kichererbsen aus dem Ofen auf lockerem Basmatireis.',
           ingredients: [
@@ -1805,23 +1891,24 @@
         },
         {
           id: 'r25',
-          title: 'Halloumi-Pfirsich-Salat mit Rucola & Walnüssen',
+          title: 'Grillkäse-Pfirsich-Salat mit Rucola & Walnüssen',
           category: 'Vegetarisch',
           cuisine: 'Mediterran',
           group: 'bowl-grain',
+          seasons: ['Sommer'],
           time: 20,
-          description: 'Goldbraun gegrillter Halloumi mit Pfirsichspalten, Rucola, Walnüssen und Vollkornbaguette.',
+          description: 'Goldbraun gebratener Kuhmilch-Grillkäse mit Pfirsichspalten, Rucola, Walnüssen und Vollkornbaguette.',
           ingredients: [
             { name: 'Rucola', amount: 100, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Pfirsiche', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Halloumi', amount: 200, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Kuhmilch-Grillkäse', amount: 200, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Walnüsse', amount: 35, unit: 'g', aisle: 'Vorrat & Trockenware' },
             { name: 'Vollkornbaguette', amount: 0.5, unit: 'Stk.', aisle: 'Vorrat & Trockenware' },
             { name: 'Olivenöl & Balsamico', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
-            'Halloumi und Pfirsichspalten in einer Pfanne mit Olivenöl je 2–3 Minuten anbraten.',
-            'Rucola mit Balsamico, Olivenöl, Salz und Pfeffer anmachen und mit Halloumi, Pfirsich und Walnüssen anrichten.'
+            'Grillkäse und Pfirsichspalten in einer Pfanne mit Olivenöl je 2–3 Minuten anbraten.',
+            'Rucola mit Balsamico, Olivenöl, Salz und Pfeffer anmachen und mit Grillkäse, Pfirsich und Walnüssen anrichten.'
           ]
         },
         {
@@ -1830,6 +1917,7 @@
           category: 'Vegetarisch',
           cuisine: 'Asiatisch',
           group: 'bowl-grain',
+          seasons: ['Ganzjährig'],
           time: 28,
           description: 'Koreanisch inspirierte Reis-Bowl mit geschwenktem Spinat, Karottenstreifen, Gurke und Spiegelei.',
           ingredients: [
@@ -1851,6 +1939,7 @@
           category: 'Vegan',
           cuisine: 'Asiatisch',
           group: 'curry-stew',
+          seasons: ['Herbst', 'Winter'],
           time: 30,
           description: 'Duftende, cremige Kokos-Curry-Suppe mit Hokkaido-Kürbis, Reisnudeln und frischer Limette.',
           ingredients: [
@@ -1873,6 +1962,7 @@
           category: 'Vegan',
           cuisine: 'Asiatisch',
           group: 'pan-roast',
+          seasons: ['Sommer', 'Herbst'],
           time: 32,
           description: 'Karamellisierte Auberginenhälften mit würziger Miso-Glasur, Edamame und Sesamreis.',
           ingredients: [
@@ -1895,6 +1985,7 @@
           category: 'Vegetarisch',
           cuisine: 'Alpin',
           group: 'pan-roast',
+          seasons: ['Herbst', 'Winter'],
           time: 30,
           description: 'Knusprige Kartoffelrösti mit Lauch, geriebenem Gruyère und goldgelbem Spiegelei.',
           ingredients: [
@@ -1915,6 +2006,7 @@
           category: 'Vegan',
           cuisine: 'Mediterran',
           group: 'pasta',
+          seasons: ['Sommer'],
           time: 22,
           description: 'Knusprig gebratene Gnocchi mit knackigen grünen Bohnen, Zitronenschale und Pinienkernen.',
           ingredients: [
@@ -1935,6 +2027,7 @@
           category: 'Fisch',
           cuisine: 'Mexikanisch',
           group: 'bowl-grain',
+          seasons: ['Sommer'],
           time: 22,
           description: 'In Limettensaft marinierte Lachswürfel auf warmem Jasminreis mit Avocado und Gurke.',
           ingredients: [
@@ -1956,6 +2049,7 @@
           category: 'Fleisch',
           cuisine: 'Asiatisch',
           group: 'pan-roast',
+          seasons: ['Ganzjährig'],
           time: 28,
           description: 'Zarte Poulet-Spiesse aus der Pfanne mit würziger Erdnusssauce, Reis und Gurkensalat.',
           ingredients: [
@@ -1973,23 +2067,24 @@
         },
         {
           id: 'r33',
-          title: 'Belugalinsen-Salat mit Randen & Ziegenfrischkäse',
+          title: 'Belugalinsen-Salat mit Randen & Hüttenkäse',
           category: 'Vegetarisch',
           cuisine: 'Alpin',
           group: 'legumes',
+          seasons: ['Herbst', 'Winter'],
           time: 25,
-          description: 'Lauwarmer Salat aus schwarzen Belugalinsen, gekochten Randen, Ziegenfrischkäse und Walnüssen.',
+          description: 'Lauwarmer Salat aus schwarzen Belugalinsen, gekochten Randen, cremigem Hüttenkäse und Walnüssen.',
           ingredients: [
             { name: 'Randen', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
             { name: 'Rucola', amount: 80, unit: 'g', aisle: 'Gemüse & Kräuter' },
-            { name: 'Ziegenfrischkäse', amount: 120, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Hüttenkäse', amount: 140, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Belugalinsen', amount: 150, unit: 'g', aisle: 'Vorrat & Trockenware' },
             { name: 'Walnüsse', amount: 30, unit: 'g', aisle: 'Vorrat & Trockenware' },
             { name: 'Olivenöl & Apfelessig', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
           ],
           steps: [
             'Belugalinsen ca. 20 Minuten bissfest garen und abgiessen.',
-            'Randen würfeln, mit Linsen, Rucola, Apfelessig und Olivenöl mischen und Ziegenfrischkäse darüber bröckeln.'
+            'Randen würfeln, mit Linsen, Rucola, Apfelessig und Olivenöl mischen und Hüttenkäse sowie Walnüsse darüber geben.'
           ]
         },
         {
@@ -1998,12 +2093,13 @@
           category: 'Vegetarisch',
           cuisine: 'Mexikanisch',
           group: 'legumes',
+          seasons: ['Ganzjährig'],
           time: 20,
           description: 'Knusprig gebratene Vollkorn-Tortillas gefüllt mit schwarzen Bohnen, Mais, Reibkäse und Avocado.',
           ingredients: [
             { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
             { name: 'Avocado', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-            { name: 'Reibkäse', amount: 100, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Reibkäse (Kuhmilch)', amount: 100, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Schwarze Bohnen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
             { name: 'Mais', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
             { name: 'Vollkorn-Tortillas', amount: 4, unit: 'Stk.', aisle: 'Vorrat & Trockenware' },
@@ -2020,6 +2116,7 @@
           category: 'Vegan',
           cuisine: 'Orientalisch',
           group: 'bowl-grain',
+          seasons: ['Frühling', 'Sommer'],
           time: 25,
           description: 'Knusprige Falafel mit frischem Bulgur, Hummus, Salatgurke und Cherrytomaten.',
           ingredients: [
@@ -2042,6 +2139,7 @@
           category: 'Vegan',
           cuisine: 'Asiatisch',
           group: 'curry-stew',
+          seasons: ['Frühling', 'Sommer'],
           time: 25,
           description: 'Cremiges grünes Kokos-Curry mit goldbraunen Tofuwürfeln, knackigen Zuckerschoten und Duftreis.',
           ingredients: [
@@ -2063,6 +2161,7 @@
           category: 'Vegetarisch',
           cuisine: 'Alpin',
           group: 'bowl-grain',
+          seasons: ['Herbst', 'Winter'],
           time: 30,
           description: 'Warme Maispolenta mit Parmesan und aromatischen Thymian-Champignons.',
           ingredients: [
@@ -2083,6 +2182,7 @@
           category: 'Vegan',
           cuisine: 'Mediterran',
           group: 'curry-stew',
+          seasons: ['Sommer'],
           time: 30,
           description: 'Geschmortes Sommergemüse aus Aubergine, Zucchini und Paprika mit Kichererbsen.',
           ingredients: [
@@ -2105,6 +2205,7 @@
           category: 'Fleisch',
           cuisine: 'Alpin',
           group: 'pasta',
+          seasons: ['Herbst', 'Winter'],
           time: 25,
           description: 'Zartes Trutengeschnetzeltes in milder Senf-Rahmsauce mit goldbraunen Spätzli und Erbsen.',
           ingredients: [
@@ -2126,6 +2227,7 @@
           category: 'Fleisch',
           cuisine: 'Mexikanisch',
           group: 'legumes',
+          seasons: ['Ganzjährig'],
           time: 25,
           description: 'Würzige Pouletstreifen mit gebratenen Paprikastreifen, schwarzen Bohnen und warmen Tortillas.',
           ingredients: [
@@ -2140,6 +2242,536 @@
           steps: [
             'Poulet, Paprika und Zwiebel in Streifen schneiden und in Rapsöl mit Kreuzkümmel 8 Minuten braten.',
             'Schwarze Bohnen kurz mitwärmen, mit Limettensaft abschmecken und in erwärmte Tortillas füllen.'
+          ]
+        },
+
+        // NEUE SAISONALE REZEPTE (r41 - r64)
+        {
+          id: 'r41',
+          title: 'Grünes Spargel-Risotto mit Parmesan & Zitrone',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'bowl-grain',
+          seasons: ['Frühling'],
+          time: 30,
+          description: 'Cremiges Frühlingsrisotto mit bissfest gebratenem grünem Spargel, Parmesan und Zitronenabrieb.',
+          ingredients: [
+            { name: 'Grüner Spargel', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Frühlingszwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Bio-Zitrone', amount: 0.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Parmesan', amount: 50, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Risottoreis', amount: 180, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Pfeffer', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Grünen Spargel in Stücke schneiden (Spitzen beiseitelegen) und mit Frühlingszwiebeln in Olivenöl 4 Minuten braten.',
+            'Risottoreis zugeben, nach und nach heisse Gemüsebrühe angiessen und ca. 18 Minuten sanft rühren.',
+            'Spargelspitzen die letzten 4 Minuten mitgaren, Parmesan und Zitronenabrieb unterheben.'
+          ]
+        },
+        {
+          id: 'r42',
+          title: 'Bärlauch-Gnocchi mit Pinienkernen & Parmesan',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'pasta',
+          seasons: ['Frühling'],
+          time: 18,
+          description: 'Goldbraune Pfannen-Gnocchi in aromatischem Bärlauch-Pesto mit gerösteten Pinienkernen.',
+          ingredients: [
+            { name: 'Frischer Bärlauch', amount: 60, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Cherrytomaten', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Gnocchi (Kühlregal)', amount: 400, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Parmesan', amount: 40, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Pinienkerne', amount: 30, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Salz', amount: 3, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Bärlauch mit Olivenöl, Parmesan und der Hälfte der Pinienkerne fein pürieren.',
+            'Gnocchi in einer Pfanne knusprig braten, halbierte Cherrytomaten kurz mitschwenken.',
+            'Vom Herd nehmen, Bärlauch-Pesto unterheben und mit restlichen Pinienkernen bestreuen.'
+          ]
+        },
+        {
+          id: 'r43',
+          title: 'Radieschen-Kartoffel-Salat mit Hüttenkäse & Schnittlauch',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'pan-roast',
+          seasons: ['Frühling', 'Sommer'],
+          time: 25,
+          description: 'Lauwarmer Frühlingskartoffelsalat mit knackigen Radieschen, Schnittlauch und cremigem Hüttenkäse.',
+          ingredients: [
+            { name: 'Frühkartoffeln', amount: 400, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Radieschen', amount: 1, unit: 'Bund', aisle: 'Gemüse & Kräuter' },
+            { name: 'Schnittlauch', amount: 0.5, unit: 'Bund', aisle: 'Gemüse & Kräuter' },
+            { name: 'Hüttenkäse', amount: 200, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Rapsöl & Apfelessig', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Frühkartoffeln in Salzwasser ca. 18 Minuten weich kochen, abgiessen und in Scheiben schneiden.',
+            'Radieschen fein hobeln und mit Schnittlauchröllchen, Apfelessig und Rapsöl unter die warmen Kartoffeln heben.',
+            'Mit cremigem Hüttenkäse und frisch gemahlenem Pfeffer anrichten.'
+          ]
+        },
+        {
+          id: 'r44',
+          title: 'Frühlings-Erbsen-Pasta mit Zitronen-Ricotta & Minze',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'pasta',
+          seasons: ['Frühling'],
+          time: 20,
+          description: 'Vollkorn-Tagliatelle mit süssen Erbsen, Zitronen-Ricotta und einem Hauch frischer Minze.',
+          ingredients: [
+            { name: 'Frische Minze', amount: 0.5, unit: 'Bund', aisle: 'Gemüse & Kräuter' },
+            { name: 'Bio-Zitrone', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Erbsen (TK)', amount: 220, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Ricotta', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Vollkorn-Tagliatelle', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Pfeffer', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Tagliatelle bissfest kochen und Erbsen in den letzten 3 Minuten mitgaren.',
+            'Ricotta mit Zitronenschale, Zitronensaft, Olivenöl und etwas Nudelkochwasser cremig rühren.',
+            'Pasta, Erbsen und gehackte Minze unter die Ricotta-Sauce heben und servieren.'
+          ]
+        },
+        {
+          id: 'r45',
+          title: 'Kohlrabi-Karotten-Curry mit Kichererbsen & Basmatireis',
+          category: 'Vegan',
+          cuisine: 'Orientalisch',
+          group: 'curry-stew',
+          seasons: ['Frühling'],
+          time: 28,
+          description: 'Zarter Kohlrabi und Karotten in milder Kokos-Kurkuma-Sauce mit Kichererbsen und Duftreis.',
+          ingredients: [
+            { name: 'Kohlrabi', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Karotten', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Kokosmilch', amount: 200, unit: 'ml', aisle: 'Vorrat & Trockenware' },
+            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Currypulver & Rapsöl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Basmatireis garen. Kohlrabi und Karotten in Stifte schneiden und in Öl 4 Minuten anbraten.',
+            'Currypulver kurz mitrösten, Kichererbsen und Kokosmilch zugeben und 12 Minuten sanft köcheln.'
+          ]
+        },
+        {
+          id: 'r46',
+          title: 'Spargel-Quiche-Pfanne mit Eier-Guss & Frühlingszwiebeln',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'pan-roast',
+          seasons: ['Frühling'],
+          time: 26,
+          description: 'Schnelle Pfannen-Frittata mit grünem Spargel, Frühlingszwiebeln und mildem Gruyère.',
+          ingredients: [
+            { name: 'Grüner Spargel', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Frühlingszwiebeln', amount: 3, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Eier', amount: 5, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Gruyère', amount: 45, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Vollkornbrot', amount: 4, unit: 'Scheiben', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Muskat', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Spargelstücke und Frühlingszwiebeln in Olivenöl 5 Minuten anbraten.',
+            'Verquirlte Eier mit geriebenem Gruyère und Muskat darüber giessen und zugedeckt 8 Minuten stocken lassen.'
+          ]
+        },
+        {
+          id: 'r47',
+          title: 'Knusprige Zucchini-Puffer mit Kräuterquark & Blattsalat',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'pan-roast',
+          seasons: ['Sommer'],
+          time: 28,
+          description: 'Goldbraun ausgebackene Zucchini-Kartoffel-Puffer mit frischem Schnittlauch-Quark und Blattsalat.',
+          ingredients: [
+            { name: 'Zucchini', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kartoffeln', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Blattsalat', amount: 100, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Magerquark (Kuhmilch)', amount: 200, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Eier', amount: 2, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Vollkornmehl', amount: 3, unit: 'EL', aisle: 'Vorrat & Trockenware' },
+            { name: 'Rapsöl & Kräuter', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Zucchini und Kartoffeln grob raffeln, gut ausdrücken und mit Eiern, Mehl und Gewürzen mischen.',
+            'In Rapsöl kleine Puffer von beiden Seiten goldbraun braten.',
+            'Quark mit Kräutern glatt rühren und zu den Puffern und dem Blattsalat servieren.'
+          ]
+        },
+        {
+          id: 'r48',
+          title: 'Caprese-Gnocchi-Pfanne mit Mozzarella & Basilikum',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'pasta',
+          seasons: ['Sommer'],
+          time: 18,
+          description: 'Sonnengereifte Tomaten, goldbraune Gnocchi, frisches Basilikum und zart schmelzender Mozzarella.',
+          ingredients: [
+            { name: 'Rispentomaten', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Frisches Basilikum', amount: 1, unit: 'Topf', aisle: 'Gemüse & Kräuter' },
+            { name: 'Gnocchi (Kühlregal)', amount: 400, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Mozzarella (Kuhmilch)', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Olivenöl & Balsamico', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Gnocchi in Olivenöl 7 Minuten knusprig braten.',
+            'Gewürfelte Tomaten zugeben, 2 Minuten mitwärmen, Mozzarella darüber zupfen und mit Basilikum servieren.'
+          ]
+        },
+        {
+          id: 'r49',
+          title: 'Kalte Gurken-Avocado-Suppe mit geröstetem Vollkornbrot',
+          category: 'Vegan',
+          cuisine: 'Mediterran',
+          group: 'curry-stew',
+          seasons: ['Sommer'],
+          time: 15,
+          description: 'Erfrischende, cremige Sommersuppe aus Salatgurke, Avocado, Limette und Dill mit Knusperbrot.',
+          ingredients: [
+            { name: 'Salatgurke', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Avocado', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Limette', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kichererbsen', amount: 150, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkornbrot', amount: 4, unit: 'Scheiben', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Dill', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Gurke grob schneiden, Avocado auslösen und beides mit Limettensaft, Dill, Olivenöl und 150 ml kaltem Wasser fein pürieren.',
+            'Mit abgetropften Kichererbsen garnieren und geröstetes Vollkornbrot dazu servieren.'
+          ]
+        },
+        {
+          id: 'r50',
+          title: 'Sommergemüse-Ratatouille mit cremiger Polenta',
+          category: 'Vegan',
+          cuisine: 'Mediterran',
+          group: 'bowl-grain',
+          seasons: ['Sommer'],
+          time: 30,
+          description: 'Aromatisches Pfannen-Ratatouille aus Aubergine, Zucchini und Paprika auf weicher Maispolenta.',
+          ingredients: [
+            { name: 'Aubergine', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zucchini', amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Rote Paprika', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Polenta', amount: 160, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Gehackte Tomaten', amount: 250, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Kräuter', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Gemüse würfeln, in Olivenöl 6 Minuten anbraten und mit Tomaten und Kräutern 15 Minuten schmoren.',
+            'Polenta in 650 ml Gemüsebrühe ca. 10 Minuten cremig garen und mit dem Ratatouille anrichten.'
+          ]
+        },
+        {
+          id: 'r51',
+          title: 'Bunter Linsensalat mit Pfirsich, Mozzarella & Rucola',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'legumes',
+          seasons: ['Sommer'],
+          time: 22,
+          description: 'Sommerlicher Salat aus Belugalinsen, saftigen Pfirsichspalten, Mini-Mozzarella und Rucola.',
+          ingredients: [
+            { name: 'Pfirsiche', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Rucola', amount: 80, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Mini-Mozzarella (Kuhmilch)', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Belugalinsen', amount: 150, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkornbaguette', amount: 0.5, unit: 'Stk.', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Balsamico', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Belugalinsen 20 Minuten bissfest kochen und abkühlen lassen.',
+            'Pfirsiche in Spalten schneiden, mit Linsen, Rucola, Mozzarella, Balsamico und Olivenöl vermengen.'
+          ]
+        },
+        {
+          id: 'r52',
+          title: 'Auberginen-Tomaten-Pasta mit gerösteten Pinienkernen',
+          category: 'Vegan',
+          cuisine: 'Mediterran',
+          group: 'pasta',
+          seasons: ['Sommer', 'Herbst'],
+          time: 25,
+          description: 'Vollkorn-Penne mit geschmorten Auberginenwürfeln, Cherrytomaten, Basilikum und Pinienkernen.',
+          ingredients: [
+            { name: 'Aubergine', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Cherrytomaten', amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Frisches Basilikum', amount: 0.5, unit: 'Topf', aisle: 'Gemüse & Kräuter' },
+            { name: 'Vollkorn-Penne', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Pinienkerne', amount: 30, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Knoblauch', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Pasta kochen. Aubergine würfeln und in Olivenöl 8 Minuten goldbraun braten.',
+            'Cherrytomaten zugeben, kurz mitschmoren und alles mit Pasta, Basilikum und Pinienkernen mischen.'
+          ]
+        },
+        {
+          id: 'r53',
+          title: 'Cremiges Kürbis-Kokos-Curry mit Kichererbsen & Reis',
+          category: 'Vegan',
+          cuisine: 'Asiatisch',
+          group: 'curry-stew',
+          seasons: ['Herbst', 'Winter'],
+          time: 28,
+          description: 'Samtiges Herbstcurry mit Hokkaido-Kürbis, Kichererbsen, Kokosmilch und duftendem Jasminreis.',
+          ingredients: [
+            { name: 'Hokkaido-Kürbis', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Kokosmilch', amount: 250, unit: 'ml', aisle: 'Vorrat & Trockenware' },
+            { name: 'Jasminreis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Currypulver & Rapsöl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Jasminreis garen. Kürbis würfeln und mit Zwiebel und Currypulver in Öl 4 Minuten anrösten.',
+            'Kichererbsen und Kokosmilch zugeben und 15 Minuten weich köcheln.'
+          ]
+        },
+        {
+          id: 'r54',
+          title: 'Würziges Pilz-Risotto mit Alpkäse & Thymian',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'bowl-grain',
+          seasons: ['Herbst'],
+          time: 35,
+          description: 'Herbstliches Risotto mit gemischten Pilzen, frischem Thymian und würzigem Bergkäse.',
+          ingredients: [
+            { name: 'Braune Champignons', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Bergkäse', amount: 55, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Risottoreis', amount: 180, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Thymian', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Pilze in Scheiben schneiden und mit Thymian in Olivenöl kräftig anbraten.',
+            'Zwiebel und Risottoreis andünsten, heisse Gemüsebrühe schöpfkellenweise einrühren (ca. 20 Min.) und Bergkäse unterziehen.'
+          ]
+        },
+        {
+          id: 'r55',
+          title: 'Ofen-Randen mit Meerrettich-Quark, Walnüssen & Kartoffeln',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'pan-roast',
+          seasons: ['Herbst', 'Winter'],
+          time: 35,
+          description: 'Im Ofen geröstete Randenspalten und Kartoffeln mit pikantem Meerrettich-Quark und Walnüssen.',
+          ingredients: [
+            { name: 'Randen (vorgekocht)', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kartoffeln', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Magerquark (Kuhmilch)', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Walnüsse', amount: 35, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Meerrettich', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Randen und Kartoffeln in Spalten schneiden, mit Olivenöl mischen und bei 200 °C ca. 25 Minuten backen.',
+            'Quark mit Meerrettich, Salz und Pfeffer verrühren und mit gerösteten Walnüssen zu den Ofen-Randen servieren.'
+          ]
+        },
+        {
+          id: 'r56',
+          title: 'Marroni-Pilz-Pfanne mit knusprigen Spätzli',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'pasta',
+          seasons: ['Herbst'],
+          time: 24,
+          description: 'Goldbraune Spätzli mit gebratenen Champignons, Marroni, Petersilie und einem Schuss Rahm.',
+          ingredients: [
+            { name: 'Braune Champignons', amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Petersilie', amount: 0.5, unit: 'Bund', aisle: 'Gemüse & Kräuter' },
+            { name: 'Spätzli (Kühlregal)', amount: 360, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Halbrahm', amount: 100, unit: 'ml', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Gekochte Marroni', amount: 160, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Rapsöl & Pfeffer', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Spätzli in einer Pfanne mit Rapsöl goldbraun anbraten und beiseitestellen.',
+            'Pilze und grob gehackte Marroni anbraten, mit Halbrahm ablöschen, Spätzli und Petersilie untermischen.'
+          ]
+        },
+        {
+          id: 'r57',
+          title: 'Kürbis-Ricotta-Lasagne-Pfanne mit Spinat',
+          category: 'Vegetarisch',
+          cuisine: 'Mediterran',
+          group: 'pasta',
+          seasons: ['Herbst'],
+          time: 30,
+          description: 'Schnelle Pfannen-Lasagne mit zartem Hokkaido-Kürbis, Babyspinat, Ricotta und Parmesan.',
+          ingredients: [
+            { name: 'Hokkaido-Kürbis', amount: 280, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Babyspinat', amount: 120, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Ricotta', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Parmesan', amount: 40, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Lasagneblätter (gebrochen)', amount: 180, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Passierte Tomaten', amount: 250, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Oregano', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Kürbis klein würfeln, in Olivenöl 5 Minuten anbraten und mit Tomaten und 200 ml Gemüsebrühe ablöschen.',
+            'Gebrochene Lasagneblätter einlegen und zugedeckt 12 Minuten weich köcheln.',
+            'Spinat unterheben, Ricotta-Kleckse und Parmesan darauf verteilen und kurz schmelzen lassen.'
+          ]
+        },
+        {
+          id: 'r58',
+          title: 'Fenchel-Orangen-Pasta mit gerösteten Mandeln',
+          category: 'Vegan',
+          cuisine: 'Mediterran',
+          group: 'pasta',
+          seasons: ['Herbst', 'Winter'],
+          time: 24,
+          description: 'Fein geschmorter Fenchel mit fruchtiger Orangensauce, Vollkorn-Spaghetti und Mandelblättchen.',
+          ingredients: [
+            { name: 'Fenchel', amount: 1.5, unit: 'Knollen', aisle: 'Gemüse & Kräuter' },
+            { name: 'Bio-Orange', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Vollkorn-Spaghetti', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Mandelblättchen', amount: 30, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Pfeffer', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Spaghetti bissfest kochen. Fenchel fein hobeln und in Olivenöl 8 Minuten sanft braten.',
+            'Mit frisch gepresstem Orangensaft und etwas Nudelkochwasser ablöschen, Pasta und geröstete Mandeln untermischen.'
+          ]
+        },
+        {
+          id: 'r59',
+          title: 'Lauch-Kartoffel-Gratin mit Gruyère & Blattsalat',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'pan-roast',
+          seasons: ['Winter', 'Herbst'],
+          time: 35,
+          description: 'Herzhafter Winterauflauf aus Kartoffelscheiben, Lauch, Halbrahm und würzigem Gruyère.',
+          ingredients: [
+            { name: 'Kartoffeln', amount: 400, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Lauch', amount: 1.5, unit: 'Stangen', aisle: 'Gemüse & Kräuter' },
+            { name: 'Blattsalat', amount: 80, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Gruyère', amount: 70, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Halbrahm', amount: 150, unit: 'ml', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Rapsöl & Muskat', amount: 1, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Kartoffeln in dünne Scheiben schneiden und Lauch in Ringe schneiden; beides in eine Auflaufform schichten.',
+            'Halbrahm mit Muskat, Salz und Pfeffer darüber giessen, Gruyère streuen und bei 200 °C ca. 28 Minuten backen.'
+          ]
+        },
+        {
+          id: 'r60',
+          title: 'Rosenkohl-Orangen-Pfanne mit Kichererbsen & Quinoa',
+          category: 'Vegan',
+          cuisine: 'Orientalisch',
+          group: 'legumes',
+          seasons: ['Winter'],
+          time: 28,
+          description: 'Goldbraun gerösteter Rosenkohl und Kichererbsen mit fruchtiger Orangenglasur auf Quinoa.',
+          ingredients: [
+            { name: 'Rosenkohl', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Bio-Orange', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kichererbsen', amount: 200, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Quinoa', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Ahornsirup', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Quinoa 15 Minuten garen. Rosenkohl halbieren und mit Kichererbsen in Olivenöl 10 Minuten kräftig anbraten.',
+            'Mit Orangensaft und etwas Ahornsirup ablöschen, glasieren und auf dem Quinoa anrichten.'
+          ]
+        },
+        {
+          id: 'r61',
+          title: 'Grünkohl-Süsskartoffel-Eintopf mit weissen Bohnen',
+          category: 'Vegan',
+          cuisine: 'Nordisch',
+          group: 'curry-stew',
+          seasons: ['Winter'],
+          time: 30,
+          description: 'Wärmender Wintereintopf mit Süsskartoffeln, frischem Grünkohl, weissen Bohnen und Vollkornbrot.',
+          ingredients: [
+            { name: 'Süsskartoffeln', amount: 300, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Grünkohl', amount: 150, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Weisse Bohnen', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkornbrot', amount: 4, unit: 'Scheiben', aisle: 'Vorrat & Trockenware' },
+            { name: 'Olivenöl & Paprikapulver', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Süsskartoffeln würfeln und in Olivenöl mit Paprikapulver 4 Minuten anbraten.',
+            'Mit 450 ml Gemüsebrühe 12 Minuten köcheln, gezupften Grünkohl und weisse Bohnen 6 Minuten mitgaren.'
+          ]
+        },
+        {
+          id: 'r62',
+          title: 'Käsespätzle mit Röstzwiebeln, Bergkäse & Blattsalat',
+          category: 'Vegetarisch',
+          cuisine: 'Alpin',
+          group: 'pasta',
+          seasons: ['Winter', 'Herbst'],
+          time: 25,
+          description: 'Herzhafte Pfannen-Spätzle mit geschmolzenem Schweizer Bergkäse, knusprigen Zwiebeln und Salat.',
+          ingredients: [
+            { name: 'Zwiebeln', amount: 2, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Blattsalat', amount: 100, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Spätzli (Kühlregal)', amount: 400, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Bergkäse (gerieben)', amount: 110, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Rapsöl & Essig', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Zwiebeln in Ringe schneiden und in Rapsöl goldbraun und knusprig braten.',
+            'Spätzli erhitzen, Bergkäse schichtweise unterheben bis er Fäden zieht und mit Röstzwiebeln und Salat servieren.'
+          ]
+        },
+        {
+          id: 'r63',
+          title: 'Pastinaken-Apfel-Cremesuppe mit gerösteten Kürbiskernen',
+          category: 'Vegan',
+          cuisine: 'Alpin',
+          group: 'curry-stew',
+          seasons: ['Winter'],
+          time: 28,
+          description: 'Samtige Wintersuppe aus Pastinaken und leicht säuerlichem Apfel mit Kürbiskernen und Vollkornbrot.',
+          ingredients: [
+            { name: 'Pastinaken', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Apfel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kürbiskerne', amount: 30, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Vollkornbrot', amount: 4, unit: 'Scheiben', aisle: 'Vorrat & Trockenware' },
+            { name: 'Rapsöl & Muskat', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Pastinaken, Apfel und Zwiebel würfeln und in Rapsöl 4 Minuten andünsten.',
+            'Mit 550 ml Gemüsebrühe 16 Minuten weich kochen, fein pürieren und mit gerösteten Kürbiskernen servieren.'
+          ]
+        },
+        {
+          id: 'r64',
+          title: 'Blumenkohl-Tikka-Masala mit Naturjoghurt & Basmatireis',
+          category: 'Vegetarisch',
+          cuisine: 'Orientalisch',
+          group: 'curry-stew',
+          seasons: ['Winter', 'Herbst'],
+          time: 30,
+          description: 'Würzig geschmorter Blumenkohl in cremiger Tomaten-Joghurt-Masala-Sauce mit duftendem Basmatireis.',
+          ingredients: [
+            { name: 'Blumenkohl', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Zwiebel', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Naturjoghurt (Kuhmilch)', amount: 120, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Passierte Tomaten', amount: 300, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Basmatireis', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware' },
+            { name: 'Garam Masala & Rapsöl', amount: 2, unit: 'EL', aisle: 'Gewürze & Öle' }
+          ],
+          steps: [
+            'Basmatireis garen. Blumenkohlröschen und Zwiebel in Öl mit Garam Masala 5 Minuten anrösten.',
+            'Passierte Tomaten zugeben, 14 Minuten weich köcheln, Naturjoghurt einrühren und mit Reis servieren.'
           ]
         }
       ];
@@ -2236,12 +2868,13 @@
         return {
           servings: 2,
           dietMode: 'flex', // 'flex' | 'veg' | 'quick'
+          seasonFilter: 'current', // 'current' | 'all' | 'Frühling' | 'Sommer' | 'Herbst' | 'Winter'
           max30Weekday: false,
           onlyFavorites: false,
           hidePantry: false,
           fridgeItems: [],
           noGoItems: [],
-          favorites: ['r01', 'r02', 'r25'],
+          favorites: ['r01', 'r02', 'r41', 'r53'],
           customRecipes: [],
           lastUsed: {},
           cookedWeeksCount: 0,
@@ -2530,7 +3163,6 @@
       }
 
       function hasNoGoIngredient(recipe) {
-        if (!state.noGoItems.length) return false;
         const text = [
           recipe.title,
           recipe.description,
@@ -2538,10 +3170,21 @@
         ]
           .join(' ')
           .toLowerCase();
+
+        // Striktes Ausschlusskriterium: niemals Geiss, Schaf oder Lamm
+        if (containsForbiddenAnimalOrigin(text)) return true;
+
+        if (!state.noGoItems.length) return false;
         return state.noGoItems.some((item) => {
           const clean = item.trim().toLowerCase();
           return clean && text.includes(clean);
         });
+      }
+
+      function matchesTargetSeason(recipe, targetSeason) {
+        const seasons = Array.isArray(recipe.seasons) && recipe.seasons.length ? recipe.seasons : ['Ganzjährig'];
+        if (seasons.includes('Ganzjährig')) return true;
+        return seasons.includes(targetSeason);
       }
 
       function getFridgeMatches(recipe) {
@@ -2568,11 +3211,14 @@
 
       function getFilteredPool(day) {
         const all = getAllRecipes();
+        const activeSeason = state.seasonFilter === 'current' ? getCurrentSeason() : state.seasonFilter;
+
         let pool = all.filter((r) => {
           if (hasNoGoIngredient(r)) return false;
           if (state.dietMode === 'veg' && isAnimal(r.category)) return false;
           if (state.dietMode === 'quick' && Number(r.time) > 25) return false;
           if (state.onlyFavorites && !state.favorites.includes(r.id)) return false;
+          if (activeSeason !== 'all' && !matchesTargetSeason(r, activeSeason)) return false;
           return true;
         });
 
@@ -2584,14 +3230,16 @@
         if (!pool.length) {
           pool = all.filter((r) => !hasNoGoIngredient(r) && !(state.dietMode === 'veg' && isAnimal(r.category)));
         }
-        if (!pool.length) pool = all.slice();
+        if (!pool.length) pool = all.filter((r) => !hasNoGoIngredient(r));
         return pool;
       }
 
-      // Gewichtete Auswahl: bevorzugt nie genutzte und lange nicht genutzte Rezepte (lastUsed)
+      // Gewichtete Auswahl: bevorzugt nie genutzte und lange nicht genutzte Rezepte (lastUsed) sowie passende Saison-Rezepte
       function selectWeightedRecipe(candidates, prevRecipe) {
         if (!candidates.length) return null;
         const now = Date.now();
+        const targetSeason = state.seasonFilter === 'current' ? getCurrentSeason() : state.seasonFilter;
+
         const scored = candidates.map((rec) => {
           let weight = 18;
           const ts = Number(state.lastUsed[rec.id] || 0);
@@ -2602,6 +3250,10 @@
             if (daysSince >= 21) weight += 12;
             else if (daysSince >= 7) weight += 5;
             else weight -= 10;
+          }
+
+          if (targetSeason !== 'all' && Array.isArray(rec.seasons) && rec.seasons.includes(targetSeason)) {
+            weight += 14; // Explizite Saison-Rezepte gegenüber Ganzjährig bevorzugen
           }
 
           if (state.favorites.includes(rec.id)) weight += 7;
@@ -2765,6 +3417,16 @@
         updateSyncBadge();
         document.getElementById('servingsValue').textContent = String(state.servings);
 
+        const currentSeason = getCurrentSeason();
+        const seasonSelect = document.getElementById('seasonFilterSelect');
+        if (seasonSelect) {
+          const currentOpt = seasonSelect.querySelector('option[value="current"]');
+          if (currentOpt) {
+            currentOpt.textContent = `Aktuelle Saison (${getSeasonIcon(currentSeason)} ${currentSeason})`;
+          }
+          seasonSelect.value = state.seasonFilter || 'current';
+        }
+
         document.querySelectorAll('.seg-btn[data-diet]').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.diet === state.dietMode);
         });
@@ -2869,6 +3531,7 @@
             <div class="badge-row">
               <span class="badge ${getCategoryBadgeClass(recipe.category)}">${escapeHtml(recipe.category)}</span>
               <span class="badge">⏱️ ${escapeHtml(recipe.time)} Min.</span>
+              <span class="badge season">${escapeHtml(formatSeasonLabel(recipe.seasons))}</span>
               ${recipe.cuisine ? `<span class="badge">🧭 ${escapeHtml(recipe.cuisine)}</span>` : ''}
               ${fridgeHits.map((hit) => `<span class="badge fridge-hit">🧊 Nutzt: ${escapeHtml(hit)}</span>`).join('')}
             </div>
@@ -3060,6 +3723,7 @@
         document.getElementById('detailBadges').innerHTML = `
           <span class="badge ${getCategoryBadgeClass(recipe.category)}">${escapeHtml(recipe.category)}</span>
           <span class="badge">⏱️ ${escapeHtml(recipe.time)} Min.</span>
+          <span class="badge season">${escapeHtml(formatSeasonLabel(recipe.seasons))}</span>
           ${recipe.cuisine ? `<span class="badge">🧭 ${escapeHtml(recipe.cuisine)}</span>` : ''}
           <span class="badge double-portions">👥 Für ${portions} ${portions === 1 ? 'Person' : 'Portionen'}</span>
         `;
@@ -3091,6 +3755,9 @@
       function generateMixRecipe() {
         const focusText = document.getElementById('mixFocusInput').value.trim();
         const chosenStyle = document.getElementById('mixStyleSelect').value;
+        const activeSeason = state.seasonFilter === 'current' || state.seasonFilter === 'all'
+          ? getCurrentSeason()
+          : state.seasonFilter;
 
         let category = chosenStyle;
         if (category === 'auto') {
@@ -3102,11 +3769,13 @@
           }
         }
 
-        const isAllowed = (name) =>
-          !state.noGoItems.some((n) => {
+        const isAllowed = (name) => {
+          if (containsForbiddenAnimalOrigin(name)) return false;
+          return !state.noGoItems.some((n) => {
             const t = n.trim().toLowerCase();
             return t && name.toLowerCase().includes(t);
           });
+        };
 
         const carbBases = [
           { name: 'Quinoa', group: 'bowl-grain', amount: 140, unit: 'g', aisle: 'Vorrat & Trockenware', step: 'in der doppelten Menge Salzwasser 15 Min. garen' },
@@ -3117,6 +3786,7 @@
           { name: 'Kleine Kartoffeln', group: 'pan-roast', amount: 350, unit: 'g', aisle: 'Gemüse & Kräuter', step: 'halbieren und kross rösten' }
         ].filter((b) => isAllowed(b.name));
 
+        // Ausschliesslich Kuhmilch-, pflanzliche, Fisch- oder Geflügel-/Rinds-Proteine (kein Schaf/Geiss/Lamm)
         const proteinsByCat = {
           Vegan: [
             { name: 'Kichererbsen', group: 'legumes', amount: 220, unit: 'g', aisle: 'Vorrat & Trockenware' },
@@ -3125,9 +3795,10 @@
             { name: 'Edamame (TK)', group: 'bowl-grain', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' }
           ],
           Vegetarisch: [
-            { name: 'Feta', group: 'bowl-grain', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
-            { name: 'Halloumi', group: 'pan-roast', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Mozzarella (Kuhmilch)', group: 'bowl-grain', amount: 150, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Hüttenkäse', group: 'pan-roast', amount: 180, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Ricotta', group: 'pasta', amount: 160, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
+            { name: 'Bergkäse', group: 'pan-roast', amount: 90, unit: 'g', aisle: 'Kühlregal & Milchprodukte' },
             { name: 'Eier', group: 'pan-roast', amount: 4, unit: 'Stk.', aisle: 'Kühlregal & Milchprodukte' }
           ],
           Fisch: [
@@ -3142,16 +3813,34 @@
           ]
         };
 
-        const veggies = [
-          { name: 'Zucchini', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
-          { name: 'Brokkoli', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
-          { name: 'Rote Paprika', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
-          { name: 'Babyspinat', amount: 120, unit: 'g', aisle: 'Gemüse & Kräuter' },
-          { name: 'Cherrytomaten', amount: 180, unit: 'g', aisle: 'Gemüse & Kräuter' },
-          { name: 'Hokkaido-Kürbis', amount: 280, unit: 'g', aisle: 'Gemüse & Kräuter' },
-          { name: 'Grüne Bohnen', amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' },
-          { name: 'Aubergine', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' }
-        ].filter((v) => isAllowed(v.name));
+        const seasonalVeggies = {
+          Frühling: [
+            { name: 'Grüner Spargel', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Kohlrabi', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Babyspinat', amount: 120, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Frühlingszwiebeln', amount: 3, unit: 'Stk.', aisle: 'Gemüse & Kräuter' }
+          ],
+          Sommer: [
+            { name: 'Zucchini', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Cherrytomaten', amount: 180, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Aubergine', amount: 1, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Grüne Bohnen', amount: 220, unit: 'g', aisle: 'Gemüse & Kräuter' }
+          ],
+          Herbst: [
+            { name: 'Hokkaido-Kürbis', amount: 280, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Braune Champignons', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Rote Paprika', amount: 1.5, unit: 'Stk.', aisle: 'Gemüse & Kräuter' },
+            { name: 'Fenchel', amount: 1, unit: 'Knolle', aisle: 'Gemüse & Kräuter' }
+          ],
+          Winter: [
+            { name: 'Rosenkohl', amount: 260, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Brokkoli', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' },
+            { name: 'Lauch', amount: 1.5, unit: 'Stangen', aisle: 'Gemüse & Kräuter' },
+            { name: 'Pastinaken', amount: 250, unit: 'g', aisle: 'Gemüse & Kräuter' }
+          ]
+        };
+
+        const veggies = (seasonalVeggies[activeSeason] || seasonalVeggies.Winter).filter((v) => isAllowed(v.name));
 
         const flavorProfiles = [
           {
@@ -3221,8 +3910,9 @@
           category,
           cuisine: flavor.cuisine,
           group: base.group || protein.group || 'bowl-grain',
+          seasons: [activeSeason],
           time: state.dietMode === 'quick' ? Math.min(method.time, 22) : method.time,
-          description: `Kreative Mix-Idee (${flavor.spices}) mit ${vegPair.map((v) => v.name).join(' & ')}, ${protein.name} und ${base.name}.`,
+          description: `Kreative ${activeSeason}-Mix-Idee (${flavor.spices}) mit ${vegPair.map((v) => v.name).join(' & ')}, ${protein.name} und ${base.name}.`,
           ingredients,
           steps: [
             `${base.name} vorbereiten (${base.step}).`,
@@ -3287,6 +3977,17 @@
             state.dietMode = btn.dataset.diet;
             generateWeekPlan();
           });
+        });
+
+        document.getElementById('seasonFilterSelect').addEventListener('change', (ev) => {
+          state.seasonFilter = ev.target.value;
+          generateWeekPlan();
+          const label = state.seasonFilter === 'current'
+            ? `Aktuelle Saison (${getCurrentSeason()})`
+            : state.seasonFilter === 'all'
+              ? 'Alle Jahreszeiten'
+              : state.seasonFilter;
+          showBanner(`🧭 Saison-Filter: ${label}`);
         });
 
         document.getElementById('btnToggleMax30').addEventListener('click', () => {
@@ -3401,6 +4102,7 @@
             <div class="badge-row">
               <span class="badge ${getCategoryBadgeClass(lastMixRecipe.category)}">${escapeHtml(lastMixRecipe.category)}</span>
               <span class="badge">⏱️ ${escapeHtml(lastMixRecipe.time)} Min.</span>
+              <span class="badge season">${escapeHtml(formatSeasonLabel(lastMixRecipe.seasons))}</span>
               <span class="badge">🧭 ${escapeHtml(lastMixRecipe.cuisine)}</span>
             </div>
             <div style="font-size: 0.84rem;">
@@ -3497,6 +4199,7 @@
             category,
             cuisine: 'Eigenes',
             group,
+            seasons: ['Ganzjährig'],
             time,
             description,
             ingredients: ingredients.length ? ingredients : [{ name: title, amount: 1, unit: 'Port.', aisle: 'Vorrat & Trockenware' }],
